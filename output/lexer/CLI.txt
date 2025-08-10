@@ -1,0 +1,43 @@
+┌───────────────────────┬───────────────────────────┬───────────┬───────────┐
+│  Lexeme               │ Token                     │ Line_no   │ Column_no │
+├───────────────────────┼───────────────────────────┼───────────┼───────────┤
+│  int                  │ KEYWORD                   │ 1         │ 1         │
+│  main                 │ IDENTIFIER                │ 1         │ 5         │
+│  (                    │ LEFT_PAREN                │ 1         │ 9         │
+│  int                  │ KEYWORD                   │ 1         │ 10        │
+│  argc                 │ IDENTIFIER                │ 1         │ 14        │
+│  ,                    │ COMMA                     │ 1         │ 18        │
+│  char                 │ KEYWORD                   │ 1         │ 20        │
+│  *                    │ MULTIPLY                  │ 1         │ 25        │
+│  argv                 │ IDENTIFIER                │ 1         │ 26        │
+│  [                    │ LEFT_BRACKET              │ 1         │ 30        │
+│  ]                    │ RIGHT_BRACKET             │ 1         │ 31        │
+│  )                    │ RIGHT_PAREN               │ 1         │ 32        │
+│  {                    │ LEFT_BRACE                │ 1         │ 34        │
+│  if                   │ KEYWORD                   │ 2         │ 5         │
+│  (                    │ LEFT_PAREN                │ 2         │ 8         │
+│  argc                 │ IDENTIFIER                │ 2         │ 9         │
+│  >                    │ GREATER_THAN              │ 2         │ 14        │
+│  1                    │ DECIMAL_LITERAL           │ 2         │ 16        │
+│  )                    │ RIGHT_PAREN               │ 2         │ 17        │
+│  printf               │ IDENTIFIER                │ 3         │ 9         │
+│  (                    │ LEFT_PAREN                │ 3         │ 15        │
+│  "First argument: %s\n" │ STRING_LITERAL            │ 3         │ 16        │
+│  ,                    │ COMMA                     │ 3         │ 38        │
+│  argv                 │ IDENTIFIER                │ 3         │ 40        │
+│  [                    │ LEFT_BRACKET              │ 3         │ 44        │
+│  1                    │ DECIMAL_LITERAL           │ 3         │ 45        │
+│  ]                    │ RIGHT_BRACKET             │ 3         │ 46        │
+│  )                    │ RIGHT_PAREN               │ 3         │ 47        │
+│  ;                    │ SEMICOLON                 │ 3         │ 48        │
+│  else                 │ KEYWORD                   │ 4         │ 5         │
+│  printf               │ IDENTIFIER                │ 5         │ 9         │
+│  (                    │ LEFT_PAREN                │ 5         │ 15        │
+│  "No arguments passed.\n" │ STRING_LITERAL            │ 5         │ 16        │
+│  )                    │ RIGHT_PAREN               │ 5         │ 40        │
+│  ;                    │ SEMICOLON                 │ 5         │ 41        │
+│  return               │ KEYWORD                   │ 6         │ 5         │
+│  0                    │ DECIMAL_LITERAL           │ 6         │ 12        │
+│  ;                    │ SEMICOLON                 │ 6         │ 13        │
+│  }                    │ RIGHT_BRACE               │ 7         │ 1         │
+└───────────────────────┴───────────────────────────┴───────────┴───────────┘

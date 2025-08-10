@@ -1,0 +1,42 @@
+┌───────────────────────┬───────────────────────────┬───────────┬───────────┐
+│  Lexeme               │ Token                     │ Line_no   │ Column_no │
+├───────────────────────┼───────────────────────────┼───────────┼───────────┤
+│  int                  │ KEYWORD                   │ 2         │ 1         │
+│  main                 │ IDENTIFIER                │ 2         │ 5         │
+│  (                    │ LEFT_PAREN                │ 2         │ 9         │
+│  )                    │ RIGHT_PAREN               │ 2         │ 10        │
+│  {                    │ LEFT_BRACE                │ 2         │ 12        │
+│  int                  │ KEYWORD                   │ 3         │ 5         │
+│  x                    │ IDENTIFIER                │ 3         │ 9         │
+│  =                    │ ASSIGN                    │ 3         │ 11        │
+│  42                   │ DECIMAL_LITERAL           │ 3         │ 13        │
+│  ;                    │ SEMICOLON                 │ 3         │ 15        │
+│  int                  │ KEYWORD                   │ 4         │ 5         │
+│  *                    │ MULTIPLY                  │ 4         │ 9         │
+│  p                    │ IDENTIFIER                │ 4         │ 10        │
+│  =                    │ ASSIGN                    │ 4         │ 12        │
+│  &                    │ AMPERSAND                 │ 4         │ 14        │
+│  x                    │ IDENTIFIER                │ 4         │ 15        │
+│  ;                    │ SEMICOLON                 │ 4         │ 16        │
+│  int                  │ KEYWORD                   │ 5         │ 5         │
+│  *                    │ MULTIPLY                  │ 5         │ 9         │
+│  *                    │ MULTIPLY                  │ 5         │ 10        │
+│  pp                   │ IDENTIFIER                │ 5         │ 11        │
+│  =                    │ ASSIGN                    │ 5         │ 14        │
+│  &                    │ AMPERSAND                 │ 5         │ 16        │
+│  p                    │ IDENTIFIER                │ 5         │ 17        │
+│  ;                    │ SEMICOLON                 │ 5         │ 18        │
+│  printf               │ IDENTIFIER                │ 6         │ 5         │
+│  (                    │ LEFT_PAREN                │ 6         │ 11        │
+│  "%d\n"               │ STRING_LITERAL            │ 6         │ 12        │
+│  ,                    │ COMMA                     │ 6         │ 18        │
+│  *                    │ MULTIPLY                  │ 6         │ 20        │
+│  *                    │ MULTIPLY                  │ 6         │ 21        │
+│  pp                   │ IDENTIFIER                │ 6         │ 22        │
+│  )                    │ RIGHT_PAREN               │ 6         │ 24        │
+│  ;                    │ SEMICOLON                 │ 6         │ 25        │
+│  return               │ KEYWORD                   │ 7         │ 5         │
+│  0                    │ DECIMAL_LITERAL           │ 7         │ 12        │
+│  ;                    │ SEMICOLON                 │ 7         │ 13        │
+│  }                    │ RIGHT_BRACE               │ 8         │ 1         │
+└───────────────────────┴───────────────────────────┴───────────┴───────────┘
