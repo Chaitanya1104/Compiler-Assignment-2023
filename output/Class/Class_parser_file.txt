@@ -1,0 +1,6 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+Geeks                | CLASS                                             
+main                 | Function with return type INT, Parameters: ()     
+obj1                 | class Geeks                                       

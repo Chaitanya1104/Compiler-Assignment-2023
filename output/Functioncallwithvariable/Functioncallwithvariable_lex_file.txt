@@ -7,10 +7,10 @@
 │  int                  │ KEYWORD                   │ 2         │ 12        │
 │  n                    │ IDENTIFIER                │ 2         │ 16        │
 │  ,                    │ COMMA                     │ 2         │ 17        │
-│  ...                  │ ELLIPSIS TOKEN            │ 2         │ 19        │
+│  ...                  │ ELLIPSIS                  │ 2         │ 19        │
 │  )                    │ RIGHT_PAREN               │ 2         │ 22        │
 │  {                    │ LEFT_BRACE                │ 2         │ 24        │
-│  va_list              │ IDENTIFIER                │ 3         │ 5         │
+│  va_list              │ KEYWORD                   │ 3         │ 5         │
 │  args                 │ IDENTIFIER                │ 3         │ 13        │
 │  ;                    │ SEMICOLON                 │ 3         │ 17        │
 │  va_start             │ IDENTIFIER                │ 4         │ 5         │

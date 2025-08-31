@@ -1,0 +1,8 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+main                 | Function with return type INT, Parameters: ()     
+n                    | INT                                               
+printf               | function defined in c library                     
+x                    | INT                                               
+y                    | INT                                               

@@ -1,0 +1,7 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+factorial            | Function with return type INT, Parameters: (INT n)
+main                 | Function with return type INT, Parameters: ()     
+a                    | INT                                               
+printf               | function defined in c library                     

@@ -1,0 +1,8 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+main                 | Function with return type INT, Parameters: ()     
+arr                  | 2-d Array of type INT                             
+i                    | INT                                               
+j                    | INT                                               
+printf               | function defined in c library                     

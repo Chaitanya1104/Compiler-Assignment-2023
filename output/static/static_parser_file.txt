@@ -1,0 +1,7 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+fun                  | Function with return type INT, Parameters: ()     
+count                | static INT                                        
+main                 | Function with return type INT, Parameters: ()     
+printf               | function defined in c library                     

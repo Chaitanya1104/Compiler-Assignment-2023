@@ -1,0 +1,7 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+uint                 | typedef                                           
+main                 | Function with return type INT, Parameters: ()     
+age                  | INT                                               
+printf               | function defined in c library                     

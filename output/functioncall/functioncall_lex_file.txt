@@ -1,0 +1,56 @@
+┌───────────────────────┬───────────────────────────┬───────────┬───────────┐
+│  Lexeme               │ Token                     │ Line_no   │ Column_no │
+├───────────────────────┼───────────────────────────┼───────────┼───────────┤
+│  void                 │ KEYWORD                   │ 2         │ 1         │
+│  hello                │ IDENTIFIER                │ 2         │ 6         │
+│  (                    │ LEFT_PAREN                │ 2         │ 11        │
+│  )                    │ RIGHT_PAREN               │ 2         │ 12        │
+│  {                    │ LEFT_BRACE                │ 2         │ 14        │
+│  printf               │ IDENTIFIER                │ 3         │ 5         │
+│  (                    │ LEFT_PAREN                │ 3         │ 11        │
+│  "GeeksforGeeks\n"    │ STRING_LITERAL            │ 3         │ 12        │
+│  )                    │ RIGHT_PAREN               │ 3         │ 29        │
+│  ;                    │ SEMICOLON                 │ 3         │ 30        │
+│  }                    │ RIGHT_BRACE               │ 4         │ 1         │
+│  int                  │ KEYWORD                   │ 7         │ 1         │
+│  square               │ IDENTIFIER                │ 7         │ 5         │
+│  (                    │ LEFT_PAREN                │ 7         │ 11        │
+│  int                  │ KEYWORD                   │ 7         │ 12        │
+│  x                    │ IDENTIFIER                │ 7         │ 16        │
+│  )                    │ RIGHT_PAREN               │ 7         │ 17        │
+│  {                    │ LEFT_BRACE                │ 7         │ 19        │
+│  return               │ KEYWORD                   │ 8         │ 5         │
+│  x                    │ IDENTIFIER                │ 8         │ 12        │
+│  *                    │ MULTIPLY                  │ 8         │ 14        │
+│  x                    │ IDENTIFIER                │ 8         │ 16        │
+│  ;                    │ SEMICOLON                 │ 8         │ 17        │
+│  }                    │ RIGHT_BRACE               │ 9         │ 1         │
+│  int                  │ KEYWORD                   │ 11        │ 1         │
+│  main                 │ IDENTIFIER                │ 11        │ 5         │
+│  (                    │ LEFT_PAREN                │ 11        │ 9         │
+│  )                    │ RIGHT_PAREN               │ 11        │ 10        │
+│  {                    │ LEFT_BRACE                │ 11        │ 12        │
+│  hello                │ IDENTIFIER                │ 14        │ 5         │
+│  (                    │ LEFT_PAREN                │ 14        │ 10        │
+│  )                    │ RIGHT_PAREN               │ 14        │ 11        │
+│  ;                    │ SEMICOLON                 │ 14        │ 12        │
+│  int                  │ KEYWORD                   │ 17        │ 5         │
+│  result               │ IDENTIFIER                │ 17        │ 9         │
+│  =                    │ ASSIGN                    │ 17        │ 16        │
+│  square               │ IDENTIFIER                │ 17        │ 18        │
+│  (                    │ LEFT_PAREN                │ 17        │ 24        │
+│  5                    │ DECIMAL_LITERAL           │ 17        │ 25        │
+│  )                    │ RIGHT_PAREN               │ 17        │ 26        │
+│  ;                    │ SEMICOLON                 │ 17        │ 27        │
+│  printf               │ IDENTIFIER                │ 18        │ 5         │
+│  (                    │ LEFT_PAREN                │ 18        │ 11        │
+│  "Square of 5 is: %d" │ STRING_LITERAL            │ 18        │ 12        │
+│  ,                    │ COMMA                     │ 18        │ 32        │
+│  result               │ IDENTIFIER                │ 18        │ 34        │
+│  )                    │ RIGHT_PAREN               │ 18        │ 40        │
+│  ;                    │ SEMICOLON                 │ 18        │ 41        │
+│  return               │ KEYWORD                   │ 20        │ 5         │
+│  0                    │ DECIMAL_LITERAL           │ 20        │ 12        │
+│  ;                    │ SEMICOLON                 │ 20        │ 13        │
+│  }                    │ RIGHT_BRACE               │ 21        │ 1         │
+└───────────────────────┴───────────────────────────┴───────────┴───────────┘

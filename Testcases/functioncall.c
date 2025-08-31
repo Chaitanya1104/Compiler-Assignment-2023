@@ -1,5 +1,3 @@
-#include <stdio.h>
-
 // Void function definition
 void hello() {
     printf("GeeksforGeeks\n");

@@ -1,0 +1,7 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+multiply             | Function with return type INT, Parameters: (INT a, INT b)
+main                 | Function with return type INT, Parameters: ()     
+funcPtr              | Function with return type INT, Parameters: (INT , INT )
+printf               | function defined in c library                     

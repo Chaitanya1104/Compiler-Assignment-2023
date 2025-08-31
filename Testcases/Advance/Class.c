@@ -1,41 +1,21 @@
 // Base class
-class Person {
+class Geeks {
 private:
-    string ssn; 
-protected:
-    int age;
+    char* geekname;
 public:
-    string name;
-    Person(string n, int a, string s) {
-        name = n;
-        age = a;
-        ssn = s;
-    }
-    void displayPublic() {
-        cout << "Name: " << name << endl;
-    }
-    void displayPrivate() {
-        cout << "SSN: " << ssn << endl;
-    }
+
+    void setName(char* name) { geekname = name; }
+    void printname() { printf("Geekname is: %s", geekname); }
 };
 
-// Derived class
-class Student : public Person {
-public:
-    int rollNo;
-    Student(string n, int a, string s, int r) : Person(n, a, s) {
-        rollNo = r;
-    }
-    void displayProtected() {
-        cout << "Age: " << age << endl;
-    }
-};
-
-int main() {
-    Student s1("John", 20, "123-45-6789", 101);
-    s1.displayPublic();
-    cout << "Roll No: " << s1.rollNo << endl;
-    s1.displayProtected();
-    s1.displayPrivate();
+int main()
+{
+    class Geeks obj1;
+    obj1.setName("Abhi");
+    obj1.printname();
     return 0;
 }
+
+
+
+

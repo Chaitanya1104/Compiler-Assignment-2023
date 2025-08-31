@@ -12,17 +12,15 @@
 │  10                   │ DECIMAL_LITERAL           │ 2         │ 13        │
 │  ;                    │ SEMICOLON                 │ 2         │ 15        │
 │  int                  │ KEYWORD                   │ 3         │ 5         │
-│  *                    │ MULTIPLY                  │ 3         │ 9         │
+│  &                    │ AMPERSAND                 │ 3         │ 8         │
 │  ref                  │ IDENTIFIER                │ 3         │ 10        │
 │  =                    │ ASSIGN                    │ 3         │ 14        │
-│  &                    │ AMPERSAND                 │ 3         │ 16        │
-│  a                    │ IDENTIFIER                │ 3         │ 17        │
-│  ;                    │ SEMICOLON                 │ 3         │ 18        │
-│  *                    │ MULTIPLY                  │ 4         │ 5         │
-│  ref                  │ IDENTIFIER                │ 4         │ 6         │
-│  =                    │ ASSIGN                    │ 4         │ 10        │
-│  20                   │ DECIMAL_LITERAL           │ 4         │ 12        │
-│  ;                    │ SEMICOLON                 │ 4         │ 14        │
+│  a                    │ IDENTIFIER                │ 3         │ 16        │
+│  ;                    │ SEMICOLON                 │ 3         │ 17        │
+│  ref                  │ IDENTIFIER                │ 4         │ 5         │
+│  =                    │ ASSIGN                    │ 4         │ 9         │
+│  20                   │ DECIMAL_LITERAL           │ 4         │ 11        │
+│  ;                    │ SEMICOLON                 │ 4         │ 13        │
 │  printf               │ IDENTIFIER                │ 5         │ 5         │
 │  (                    │ LEFT_PAREN                │ 5         │ 11        │
 │  "a = %d\n"           │ STRING_LITERAL            │ 5         │ 12        │

@@ -10,26 +10,24 @@ for file in ./Testcases/*.c; do
     filename=$(basename "$file" .c)
 
     # Output path
-    output_file="./output/lexer/${filename}.txt"
+    output_file="./output/parser/${filename}.txt"
 
     echo "Processing $file -> $output_file"
 
-    # Run the lexer
-    ./bin/lexer --input="$file" -l --output="$output_file"
+    ./bin/parser --input="$file" -all --output="./output/"
 done
 
 for file in ./Testcases/Advance/*.c; do
     # Extract base filename without extension
     filename=$(basename "$file" .c)
 
-    # Output path
-    output_file="./output/lexer/${filename}.txt"
+    # echo "Processing $file -> $output_file"
 
-    echo "Processing $file -> $output_file"
-
-    # Run the lexer
-    ./bin/lexer --input="$file" -l --output="$output_file"
+    ./bin/parser --input="$file" -all --output="./output/"
 done
+
+# ./bin/parser --input="./Testcases/Errors/test1_syntaxError.cpp" -p --output="./output/"
+# ./bin/parser --input="./Testcases/Errors/test2_syntax_Error.cpp" -p --output="./output/"
 
 # Step 3: Clean build files
 make clean

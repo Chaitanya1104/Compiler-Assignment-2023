@@ -1,4 +1,4 @@
-typedef unsigned int uint;
+typedef int uint;
 
 int main() {
     uint age = 25;

@@ -1,0 +1,6 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+main                 | Function with return type INT, Parameters: ()     
+var                  | INT                                               
+printf               | function defined in c library                     

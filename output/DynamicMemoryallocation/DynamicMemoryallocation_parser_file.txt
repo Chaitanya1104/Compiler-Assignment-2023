@@ -1,0 +1,8 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+main                 | Function with return type INT, Parameters: ()     
+malloc               | function defined in c library                     
+arr                  | INT*                                              
+i                    | INT                                               
+printf               | function defined in c library                     

@@ -2,10 +2,9 @@
 │  Lexeme               │ Token                     │ Line_no   │ Column_no │
 ├───────────────────────┼───────────────────────────┼───────────┼───────────┤
 │  typedef              │ KEYWORD                   │ 1         │ 1         │
-│  unsigned             │ KEYWORD                   │ 1         │ 9         │
-│  int                  │ KEYWORD                   │ 1         │ 18        │
-│  uint                 │ IDENTIFIER                │ 1         │ 22        │
-│  ;                    │ SEMICOLON                 │ 1         │ 26        │
+│  int                  │ KEYWORD                   │ 1         │ 9         │
+│  uint                 │ IDENTIFIER                │ 1         │ 13        │
+│  ;                    │ SEMICOLON                 │ 1         │ 17        │
 │  int                  │ KEYWORD                   │ 3         │ 1         │
 │  main                 │ IDENTIFIER                │ 3         │ 5         │
 │  (                    │ LEFT_PAREN                │ 3         │ 9         │

@@ -1,0 +1,8 @@
+
+Name                 | Details                                           
+--------------------+--------------------------------------------------
+hello                | Function with return type VOID, Parameters: ()    
+printf               | function defined in c library                     
+square               | Function with return type INT, Parameters: (INT x)
+main                 | Function with return type INT, Parameters: ()     
+result               | INT                                               

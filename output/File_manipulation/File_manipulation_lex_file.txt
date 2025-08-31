@@ -6,7 +6,7 @@
 │  (                    │ LEFT_PAREN                │ 1         │ 9         │
 │  )                    │ RIGHT_PAREN               │ 1         │ 10        │
 │  {                    │ LEFT_BRACE                │ 1         │ 12        │
-│  FILE                 │ IDENTIFIER                │ 2         │ 5         │
+│  FILE                 │ KEYWORD                   │ 2         │ 5         │
 │  *                    │ MULTIPLY                  │ 2         │ 10        │
 │  fp                   │ IDENTIFIER                │ 2         │ 11        │
 │  =                    │ ASSIGN                    │ 2         │ 14        │
