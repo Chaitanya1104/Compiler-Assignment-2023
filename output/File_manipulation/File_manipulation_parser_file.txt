@@ -1,9 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-main                 | Function with return type INT, Parameters: ()     
-fopen                | function defined in c library                     
-fp                   | FILES*                                            
-fclose               | function defined in c library                     
-str                  | 1-d Array of type CHAR                            
-printf               | function defined in c library                     

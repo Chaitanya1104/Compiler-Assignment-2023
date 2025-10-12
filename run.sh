@@ -14,7 +14,7 @@ for file in ./Testcases/*.c; do
 
     echo "Processing $file -> $output_file"
 
-    ./bin/parser --input="$file" -all --output="./output/"
+    ./bin/tac_generator --input="$file" --output="./output/"
 done
 
 for file in ./Testcases/Advance/*.c; do
@@ -23,7 +23,7 @@ for file in ./Testcases/Advance/*.c; do
 
     # echo "Processing $file -> $output_file"
 
-    ./bin/parser --input="$file" -all --output="./output/"
+    ./bin/tac_generator --input="$file" --output="./output/"
 done
 
 # ./bin/parser --input="./Testcases/Errors/test1_syntaxError.cpp" -p --output="./output/"

@@ -1,6 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-main                 | Function with return type INT, Parameters: ()     
-arr                  | 1-d Array of type INT                             
-printf               | function defined in c library                     

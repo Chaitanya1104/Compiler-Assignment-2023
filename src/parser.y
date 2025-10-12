@@ -1,640 +1,638 @@
 %{
 	#include <iostream>
-	#include <cstdlib>
-	#include <cstring>
-	#include <cstdio>
-	#include <vector>
-	#include <string>
-	#include <fstream>
+    #include <fstream>
+    #include <string>
+    #include <cstdlib>
+    #include "code.h"
 	using namespace std;
-	#define RED     "\033[31m"
-	#define RESET   "\033[0m"
 
 	extern int line_no;
 	extern int col_no;
 	extern int prev_line_no;
 	extern int prev_col_no;
-	extern FILE* yyout;
-	extern "C" {
-		int yylex(void);
-		int yyparse(void);
-	}
-	extern char yytext[];
+    extern "C" int yylex();
+    extern string input_file;
+	extern char *yytext;
 	extern string input_file;
-	void yyerror(const char *s);
-
-    typedef struct {
-        char name[100];
-        char details[200];
-        int pointer_level;
-        int array_dims;
-        char type[50];        
-        int is_struct;      
-        int is_union;         
-        int is_enum;          
-        int is_library_func; 
-                int is_class;    
-        int is_object;  
-        int is_grammer_reference; 
-        char class_name[100]; 
-        int is_typedef;
-    } SymbolEntry;
-
-    SymbolEntry symbol_table[1000];
-    int symbol_count = 0;
-    
-    char current_type[50] = "INT";  
-    char current_function_name[100];
-    int is_function_declaration = 0;
-    int pointer_level = 0;
-    int array_dimensions = 0;
-    char current_identifier[100];
-    int is_struct_declaration = 0;   
-    char current_struct_name[100];   
-    int is_union_declaration = 0;   
-    int is_enum_declaration = 0;     
-    int is_class_declaration = 0;
-    char current_class_name[100];   
-    char current_union_name[100];    
-    char current_enum_name[100];     
-    int track_enum_constants = 0; 
-    int is_public_section = 0;  
-    int is_static = 0; 
-    int is_grammer_reference = 0;
-    int is_typedef = 0;
-
-    typedef struct {
-        char name[20];
-        char description[50];
-    } LibraryFunction;
-
-    typedef struct {
-        char name[100];
-        char type[50];
-    } Parameter;
-
-    Parameter current_param_list[50];
-    int current_param_count = 0;
-
-    LibraryFunction library_functions[] = {
-        {"printf", "function defined in c library"},
-        {"scanf", "function defined in c library"},
-        {"fopen", "function defined in c library"},
-        {"fclose", "function defined in c library"},
-        {"malloc", "function defined in c library"},
-        {"va_start", "function defined in c library"},
-        {"va_arg", "function defined in c library"},
-        {"va_end", "function defined in c library"}
-    };
-    int library_func_count = 8;
-
-    int is_library_function(const char *name) {
-        for(int i = 0; i < library_func_count; i++) {
-            if(strcmp(library_functions[i].name, name) == 0) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    int symbol_exists(const char *name) {
-        for(int i = 0; i < symbol_count; i++) {
-            if(strcmp(symbol_table[i].name, name) == 0) {
-                return 1;
-            }
-        }
-        return -1;
-    }
-
-    // Check if a symbol is typedef
-    int is_typedef_symbol(const char *name) {
-         for(int i = 0; i < symbol_count; i++) {
-            if(strcmp(symbol_table[i].name, name) == 0) {
-                if(symbol_table[i].is_typedef) {
-                    return 1;
-                } else {
-                    return 0;
-                }
-            }
-        }
-        return 0;
-    }
-
-    void create_array_string(char *buffer, int dims, const char *type) {
-        if (dims == 0) {
-            strcpy(buffer, type);
-            return;
-        }
-        
-        char dim_str[50];
-        if (dims == 1) {
-            snprintf(dim_str, sizeof(dim_str), "1-d Array of type %s", type);
-        } else if (dims == 2) {
-            snprintf(dim_str, sizeof(dim_str), "2-d Array of type %s", type);
-        } else if (dims == 3) {
-            snprintf(dim_str, sizeof(dim_str), "3-d Array of type %s", type);
-        } else {
-            snprintf(dim_str, sizeof(dim_str), "%d-dimensional Array of type %s", dims, type);
-        }
-        strcpy(buffer, dim_str);
-    }
-
-    void create_pointer_string(char *buffer, int level, const char *type) {
-        if (level == 0) {
-            strcpy(buffer, type);
-            return;
-        }
-        
-        strcpy(buffer, type);
-        strcat(buffer, "");
-        for (int i = 0; i < level; i++) {
-            strcat(buffer, "*");
-        }
-        if (level > 0) {
-            buffer[strlen(buffer)] = '\0';
-        }
-    }
-
-
-    void add_symbol(const char *name, const char *type_details) {
-        if (is_class_declaration && strcmp(type_details, "CLASS") != 0) {
-            return;
-        }
-        if (name && symbol_exists(name) == -1) {
-            int lib_func_idx = is_library_function(name);
-            
-            strncpy(symbol_table[symbol_count].name, name, sizeof(symbol_table[symbol_count].name) - 1);
-            symbol_table[symbol_count].name[sizeof(symbol_table[symbol_count].name) - 1] = '\0';
-            
-            char final_details[200];
-
-            if (lib_func_idx >= 0) {
-                strncpy(final_details, library_functions[lib_func_idx].description, sizeof(final_details) - 1);
-                final_details[sizeof(final_details) - 1] = '\0';
-                symbol_table[symbol_count].is_library_func = 1;
-            } else if (is_function_declaration) {
-                // Format function details with return type and parameters
-                char param_str[200] = "";
-                if (current_param_count > 0) {
-                    for (int i = 0; i < current_param_count; i++) {
-                        char tmp[50];
-                        snprintf(tmp, sizeof(tmp), "%s %s", current_param_list[i].type, current_param_list[i].name);
-                        strcat(param_str, tmp);
-                        if (i < current_param_count - 1) strcat(param_str, ", ");
-                    }
-                } else {
-                    strcpy(param_str, "");
-                }
-                snprintf(final_details, sizeof(final_details), "Function with return type %s, Parameters: (%s)", 
-                        type_details, param_str);
-            } else if (strcmp(type_details, "typedef") == 0) {
-                strcpy(final_details, "typedef");
-                // Store typedef type name
-                strncpy(symbol_table[symbol_count].type, current_type,
-                        sizeof(symbol_table[symbol_count].type)-1);
-                symbol_table[symbol_count].type[sizeof(symbol_table[symbol_count].type)-1] = '\0';
-
-                // If it’s a function typedef, append signature info
-                if (is_function_declaration) {
-                    strcat(final_details, " function-type");
-                }
-            }else if (is_static && !is_struct_declaration && !is_union_declaration && 
-                    !is_enum_declaration && !is_class_declaration) {
-                snprintf(final_details, sizeof(final_details), "static %s", type_details);
-            } else if (is_grammer_reference) {
-                snprintf(final_details, sizeof(final_details), "Reference to %s", type_details);
-            } else if (is_class_declaration) {
-                strcpy(final_details, "CLASS");
-                symbol_table[symbol_count].is_class = 1;
-                strncpy(symbol_table[symbol_count].class_name, name, sizeof(symbol_table[symbol_count].class_name) - 1);
-            } else if (strncmp(type_details, "class ", 6) == 0) {
-                symbol_table[symbol_count].is_object = 1;
-                strncpy(symbol_table[symbol_count].class_name, type_details + 6, sizeof(symbol_table[symbol_count].class_name) - 1);
-                snprintf(final_details, sizeof(final_details), "class %s", symbol_table[symbol_count].class_name);
-            } else if (is_struct_declaration) {
-                strcpy(final_details, "STRUCT");
-                symbol_table[symbol_count].is_struct = 1;
-            } else if (is_union_declaration) {
-                strcpy(final_details, "UNION");
-                symbol_table[symbol_count].is_union = 1;
-            } else if (is_enum_declaration) {
-                strcpy(final_details, "ENUM");
-                symbol_table[symbol_count].is_enum = 1;
-            } else if (strncmp(type_details, "struct ", 7) == 0) {
-                strcpy(final_details, type_details);
-            } else if (strncmp(type_details, "union ", 6) == 0) {
-                strcpy(final_details, type_details);
-            } else if (strncmp(type_details, "enum ", 5) == 0) {
-                strcpy(final_details, type_details);
-            } else if (array_dimensions > 0) {
-                create_array_string(final_details, array_dimensions, type_details);
-            } else if (pointer_level > 0) {
-                create_pointer_string(final_details, pointer_level, type_details);
-            } else {
-                strncpy(final_details, type_details, sizeof(final_details) - 1);
-                final_details[sizeof(final_details) - 1] = '\0';
-            }
-            
-            strncpy(symbol_table[symbol_count].details, final_details, sizeof(symbol_table[symbol_count].details) - 1);
-            symbol_table[symbol_count].details[sizeof(symbol_table[symbol_count].details) - 1] = '\0';
-            strncpy(symbol_table[symbol_count].type, type_details, sizeof(symbol_table[symbol_count].type) - 1);
-            symbol_table[symbol_count].type[sizeof(symbol_table[symbol_count].type) - 1] = '\0';
-            symbol_table[symbol_count].pointer_level = pointer_level;
-            symbol_table[symbol_count].array_dims = array_dimensions;
-            symbol_table[symbol_count].is_grammer_reference = is_grammer_reference;
-            symbol_table[symbol_count].is_typedef = is_typedef;
-            is_grammer_reference = 0;
-            symbol_count++;
-        }
-    }
-
-    void set_type(const char *type) {
-        strncpy(current_type, type, sizeof(current_type) - 1);
-        current_type[sizeof(current_type) - 1] = '\0';
-    }
-
-	void print_symbol_table() {
-		if (!yyout) yyout = stdout;  // fallback to stdout if yyout not set
-
-		fprintf(yyout, "\n%-20s | %-50s\n", "Name", "Details");
-		fprintf(yyout, "--------------------+--------------------------------------------------\n");
-
-		for (int i = 0; i < symbol_count; i++) {
-			fprintf(yyout, "%-20s | %-50s\n", symbol_table[i].name, symbol_table[i].details);
-		}
-	}
-
-
+	void yyerror(const string& s);
+    extern string data_type;
+    extern symbol* currentSymbol;
+    extern symbolTable* currentSymbolTable; 
+    extern symbolTable* globalSymbolTable; 
+    symbol* parameterSymbol = new symbol("parram");
+    extern quadList quadTable;   
+    extern int SymbolTableCount;  
+    extern string blockName;   
+    string currentFunctionReturn = "";
+    int enumLastVal = 0;
 %}
 
-%union{
-	char* id_name;
-	int num;
-	char* str;
+%union {
+    int iValue;    
+    char *sValue;  
+    symbol *symb;       
+    typeSymbol *symbType;  
+    E *expr;   
+    S *statem; 
+    A *arr; 
+    int instr_ind; 
+    char unary_op;  
+    vector<symbol*>* params;  
 }
 
-%define parse.error verbose
-%type <str> struct_or_union
-%type <str> direct_declarator
-%type <str> declarator
-%token <id_name> IDENTIFIER
-%token <num> CONSTANT
-%token STRING_LITERAL SIZEOF STRING BOOL
+// TOKENS
+
+%token <symb> IDENTIFIER    
+%token <iValue> CONSTANT_INT    
+%token <sValue> CONSTANT_FLOAT  
+%token <sValue> CONSTANT_CHAR   
+%token <sValue> LITERAL 
+
 %token PTR_OP INC_OP DEC_OP LEFT_OP RIGHT_OP LE_OP GE_OP EQ_OP NE_OP
 %token AND_OP OR_OP MUL_ASSIGN DIV_ASSIGN MOD_ASSIGN ADD_ASSIGN
 %token SUB_ASSIGN LEFT_ASSIGN RIGHT_ASSIGN AND_ASSIGN
 %token XOR_ASSIGN OR_ASSIGN TYPE_NAME
 
-%token TYPEDEF EXTERN STATIC AUTO REGISTER 
-%token CHAR SHORT INT LONG SIGNED UNSIGNED FLOAT DOUBLE CONST VOLATILE VOID VA_LIST FILES
-%token STRUCT UNION ENUM ELLIPSIS
-%token CLASS PRIVATE PROTECTED PUBLIC UNTIL
-%token CASE DEFAULT IF ELSE SWITCH WHILE DO FOR GOTO CONTINUE BREAK RETURN
-/* %token ERROR */
+%token TYPEDEF EXTERN STATIC AUTO REGISTER
+%token CHAR SHORT INT LONG SIGNED UNSIGNED FLOAT DOUBLE CONST VOLATILE VOID SIZEOF
+%token STRUCT UNION ENUM CLASS ELLIPSIS
 
-%token '<' '>' '=' '+' '-' '*' '/' '%' '^' '~' '&' '|' '!' '?' '.' ',' ';' ':' '(' ')' '{' '}' '[' ']'
-
-%left ','
-%right '=' ADD_ASSIGN SUB_ASSIGN MUL_ASSIGN DIV_ASSIGN MOD_ASSIGN LEFT_ASSIGN RIGHT_ASSIGN AND_ASSIGN XOR_ASSIGN OR_ASSIGN
-%right '?' ':'
-%left OR_OP
-%left AND_OP
-%left '|'
-%left '^'
-%left '&'
-%left EQ_OP NE_OP
-%left '<' '>' LE_OP GE_OP
-%left LEFT_OP RIGHT_OP
-%left '+' '-'
-%left '*' '/' '%'
-%right INC_OP DEC_OP '!' '~'
-%left PTR_OP '.' // Member access (-> and .)
-%left '(' ')' '[' ']' // Function calls, array subscripts
-
-%nonassoc THEN
-%nonassoc ELSE
-
+%token CASE DEFAULT IF ELSE SWITCH WHILE DO FOR GOTO CONTINUE BREAK RETURN UNTIL
 
 %start translation_unit
 
+%right THEN ELSE    
+
+%type <unary_op> unary_operator 
+%type <params> argument_expression_list argument_expression_list_opt  
+%type <expr> expression primary_expression multiplicative_expression additive_expression shift_expression relational_expression equality_expression AND_expression exclusive_OR_expression inclusive_OR_expression logical_AND_expression logical_OR_expression conditional_expression assignment_expression expression_statement constant_expression case_expression 
+%type <statem> statement labeled_statement compound_statement selection_statement iteration_statement jump_statement loop_statement block_item block_item_list block_item_list_opt 
+%type <symbType> pointer  
+%type <symb> constant initializer direct_declarator init_declarator declarator  
+%type <arr> postfix_expression unary_expression cast_expression 
+%type <instr_ind> M 
+%type <statem> N B C
 
 %%
 
-primary_expression
-	: IDENTIFIER {
-        int lib_func_idx = is_library_function($1);
-        if (lib_func_idx >= 0 && symbol_exists($1) == -1) {
-           
-            add_symbol($1, "VOID");
-        }
-        free($1);
-    }
-	| CONSTANT
-	| STRING_LITERAL
-	| '(' expression ')'
-	/* | ERROR { yyerrok; 
-	// yyclearin; 
-	} */
-	;
 
-postfix_expression
-	: primary_expression
-	| postfix_expression '[' expression ']'
-	| postfix_expression '(' ')'
-	| postfix_expression '(' argument_expression_list ')' 
-	| postfix_expression '.' IDENTIFIER
-	| postfix_expression PTR_OP IDENTIFIER
-	| postfix_expression INC_OP
-	| postfix_expression DEC_OP
-	/* | VA_ARG '(' assignment_expression ',' type_name ')'    */
-	;
+primary_expression  : IDENTIFIER    {
+                        if(!currentSymbolTable->lookupFordeclaration($1->name) && ($1->name)!="printf" && ($1->name)!="scanf"){
+                            yyerror("Variable not declared : " + $1->name);
+                        }
+                        $1 = currentSymbolTable->lookup($1->name);
+                        $$ = new E(); 
+                        $$->addr = $1;      
+                        $$->exprType = "not_bool";   
+                    }
+                    | constant      {
+                        $$ = new E();  
+                        $$->addr = $1;      
+                    }
+                    | LITERAL       {
+                        $$ = new E();  
+                        $$->addr = symbolTable::gentemp(new typeSymbol("ptr"), $1);
+                        $$->addr->type->arrType = new typeSymbol("char");
+                    }
+                    | '(' expression ')' { $$ = $2; } 
+                    ;
 
-argument_expression_list
-	: assignment_expression
-	| argument_expression_list ',' assignment_expression
-	| argument_expression_list ',' type_name
-	;
+constant            : CONSTANT_INT  {
+                        $$ = symbolTable::gentemp(new typeSymbol("int"), convIntToStr($1)); 
+                    }
+                    | CONSTANT_FLOAT{
+                        $$ = symbolTable::gentemp(new typeSymbol("float"), string($1));  
+                    }
+                    | CONSTANT_CHAR {
+                        $$ = symbolTable::gentemp(new typeSymbol("char"), string($1));   
+                        emit("=", $$->name, string($1));
+                    }
+                    ;
 
-unary_expression
-	: postfix_expression
-	| INC_OP unary_expression
-	| DEC_OP unary_expression
-	| unary_operator cast_expression
-	| SIZEOF unary_expression
-	| SIZEOF '(' type_name ')'
-	;
+postfix_expression  : primary_expression {
+                        $$ = new A();   
+                        $$->location = $1->addr;   
+                        $$->type = $1->addr->type;  
+                        $$->addr = $$->location;
+                    }
+                    | postfix_expression '[' expression ']' {
+                        $$ = new A();   
+                        $$->type = $1->type->arrType;   
+                        $$->location = $1->location;  
+                        $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                        $$->arrType = "arr"; 
 
-unary_operator
-	: '&'
-	| '*'
-	| '+'
-	| '-'
-	| '~'
-	| '!'
-	;
+                        if ($1->arrType == "arr") { 
+                            symbol* temp = symbolTable::gentemp(new typeSymbol("int")); 
+                            
+                        }
+                        else {
+                            int sz = sizeOfType($$->type);  
+                        }
+                    }
+                    | postfix_expression '(' argument_expression_list_opt ')' {
+                        $$ = new A();   
+                        $$->location = symbolTable::gentemp($1->type);
+                        vector<symbol*> *args = $3;
+                        if($1->location->name!="printf" && $1->location->name!="scanf"){
+                        symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
+                        
+                        if (args->size() != functionSymbol->getArgumentCount() ) {
+                            yyerror("Function " + $1->location->name + 
+                                    " called with wrong number of arguments");
+                        }
+                        for (size_t i = 0; i < min(args->size(), functionSymbol->arguments.size()); i++) {
+                                symbol* provided = (*args)[i];
+                                symbol* expected = functionSymbol->arguments[i];
+                                
+                                if (!checkType(provided->type, expected->type)) {
+                                    yyerror("Type mismatch in argument " + to_string(i+1) + 
+                                            " of function " + $1->location->name);
+                                }
+                        }
+                        }
+                        
+                    }
+                    | postfix_expression '.' IDENTIFIER {
+                        if(!($1->addr->type->base.substr(0,6)!="struct") || !($1->addr->type->base.substr(0,5)!="union")){
+                        symbolTable* structUnionTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;  
+                        if(!structUnionTable->lookupFordeclaration($3->name)){
+                            yyerror($3->name+ " is not a member of " + $1->addr->type->base);
+                        }
+                        else{
+                        $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
+                        $1->addr->type = structUnionTable->lookup($3->name)->type;
+                        $$ = new A();   
+                        $$->location = $1->addr;  
+                        $$->type = $1->addr->type;  
+                        $$->addr = $$->location;   
+                        }
+                        }
+                    }
+                    | postfix_expression PTR_OP IDENTIFIER {}
+                    | postfix_expression INC_OP {
+                        $$ = new A();   
+                        $$->location = symbolTable::gentemp($1->location->type);    
+                    }
+                    | postfix_expression DEC_OP {
+                        $$ = new A();   
+                        $$->location = symbolTable::gentemp($1->location->type);   
+                    }
+                    | '(' type_name ')' '{' initializer_list '}' {}
+                    | '(' type_name ')' '{' initializer_list ',' '}' {}
+                    ;
 
-cast_expression
-	: unary_expression
-	| '(' type_name ')' cast_expression
-	;
+argument_expression_list_opt : argument_expression_list {$$ = $1;} 
+                            | %empty {
+                                $$ = new vector<symbol*>();
+                            }   
+                            ;
 
-multiplicative_expression
-	: cast_expression
-	| multiplicative_expression '*' cast_expression
-	| multiplicative_expression '/' cast_expression
-	| multiplicative_expression '%' cast_expression
-	;
 
-additive_expression
-	: multiplicative_expression
-	| additive_expression '+' multiplicative_expression
-	| additive_expression '-' multiplicative_expression
-	;
+argument_expression_list    : assignment_expression {
+        
+                                $$ = new vector<symbol*>();
+                                $$->push_back($1->addr);  
+                            }
+                            | argument_expression_list ',' assignment_expression {
+                                $1->push_back($3->addr);  
+                                $$ = $1;
+                            }
+                            ;
 
-shift_expression
-	: additive_expression
-	| shift_expression LEFT_OP additive_expression
-	| shift_expression RIGHT_OP additive_expression
-	;
 
-relational_expression
-	: shift_expression
-	| relational_expression '<' shift_expression
-	| relational_expression '>' shift_expression
-	| relational_expression LE_OP shift_expression
-	| relational_expression GE_OP shift_expression
-	;
+unary_expression    : postfix_expression { $$ = $1; } 
+                    | INC_OP unary_expression {
+                        $$ = $2;    
+                    }
+                    | DEC_OP unary_expression {
+                        $$ = $2;
+                    }
+                    | unary_operator cast_expression {
+                        $$ = new A();
+                        if ($1 == '&') {
+                            $$->location = symbolTable::gentemp(new typeSymbol("ptr")); 
+                            $$->location->type->arrType = $2->location->type;
+                        }
+                        else if ($1 == '*') {
+                            $$->arrType = "ptr";
+                            $$->addr = symbolTable::gentemp($2->location->type->arrType); 
+                            $$->location = $2->location;   
+                        }
+                        else if ($1 == '+') $$ = $2;
+                        else if ($1 == '-') {
+                            $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                        }
+                        else if ($1 == '~')  {
+                            $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                        }
+                        else if ($1 == '!') {
+                            $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                        }
+                    }
+                    | SIZEOF unary_expression {}
+                    | SIZEOF '(' type_name ')' {}
+                    ;
 
-equality_expression
-	: relational_expression
-	| equality_expression EQ_OP relational_expression
-	| equality_expression NE_OP relational_expression
-	;
+unary_operator      : '&' {$$ = '&';}
+                    | '*'  {$$ = '*';}
+                    | '+'      {$$ = '+';}
+                    | '-'     {$$ = '-';}
+                    | '~'     {$$ = '~';}
+                    | '!' {$$ = '!';}
+                    ;
 
-and_expression
-	: equality_expression
-	| and_expression '&' equality_expression
-	;
+cast_expression     : unary_expression {$$ =  $1;} 
+                    | '(' type_name ')' cast_expression {
+                        $$ = new A();
+                        $$->location = convType($4->location, data_type);
+                    }
+                    ;
 
-exclusive_or_expression
-	: and_expression
-	| exclusive_or_expression '^' and_expression
-	;
+multiplicative_expression : cast_expression {
+                            $$ = new E(); 
+                            if ($1->arrType == "arr") {
+                                $$->addr = symbolTable::gentemp($1->addr->type); 
+                            }
+                            else if($1->arrType == "ptr") {
+                                $$->addr = $1->addr; 
+                                
+                            }
+                            else {$$->addr = $1->location;} 
+                          }
+                          | multiplicative_expression '*' cast_expression {
+                            if (checkType($1->addr, $3->location)) {
+                                $$ = new E();
+                                $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                          }
+                          | multiplicative_expression '/' cast_expression {
+                            if (checkType($1->addr, $3->location)) {
+                                $$ = new E();
+                                $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                          }
+                          | multiplicative_expression '%' cast_expression {
+                            if ($1->addr->type->base=="int" && $3->location->type->base=="int") {
+                                $$ = new E();
+                                $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                            }
+                            else {
+                                yyerror("Type must be of integral type");
+                            }
+                          }
+                          ;
 
-inclusive_or_expression
-	: exclusive_or_expression
-	| inclusive_or_expression '|' exclusive_or_expression
-	;
+additive_expression : multiplicative_expression { $$ = $1; } 
+                    | additive_expression '+' multiplicative_expression {
+                        if (checkType($1->addr, $3->addr)) {
+                            $$ = new E();
+                            $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    | additive_expression '-' multiplicative_expression {
+                        if (checkType($1->addr, $3->addr)) {
+                            $$ = new E();
+                            $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    ;
 
-logical_and_expression
-	: inclusive_or_expression
-	| logical_and_expression AND_OP inclusive_or_expression
-	;
+shift_expression    : additive_expression {$$ = $1;} 
+                    | shift_expression LEFT_OP additive_expression {
+                        if ($3->addr->type->base == "int") {
+                            $$ = new E();
+                            $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    | shift_expression RIGHT_OP additive_expression {
+                        if ($3->addr->type->base == "int") {
+                            $$ = new E();
+                            $$->addr = symbolTable::gentemp(new typeSymbol("int"));
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    ;
 
-logical_or_expression
-	: logical_and_expression
-	| logical_or_expression OR_OP logical_and_expression
-	;
+relational_expression   : shift_expression { $$ = $1; }
+                        | relational_expression '<' shift_expression {
+                            if (checkType($1->addr, $3->addr)) {
+                                $$ = new E();
+                                $$->exprType = "bool";   
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                        }
+                        | relational_expression '>' shift_expression {
+                            if (checkType($1->addr, $3->addr)) {
+                                $$ = new E();
+                                $$->exprType = "bool";   
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                        }
+                        | relational_expression LE_OP shift_expression {
+                            if (checkType($1->addr, $3->addr)) {
+                                $$ = new E();
+                                $$->exprType = "bool";    
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                        }
+                        | relational_expression GE_OP shift_expression {
+                            if (checkType($1->addr, $3->addr)) {
+                                $$ = new E();
+                                $$->exprType = "bool";  
+                            }
+                            else {
+                                yyerror("Type mismatch");
+                            }
+                        }
+                        ;
 
-conditional_expression
-	: logical_or_expression
-	| logical_or_expression '?' expression ':' conditional_expression
-	;
+equality_expression : relational_expression {$$ = $1;} 
+                    | equality_expression EQ_OP relational_expression {
+                        if (checkType($1->addr, $3->addr)) {
+                            convBoolToInt($1);
+                            convBoolToInt($3);
+                            $$ = new E();
+                            $$->exprType = "bool";   
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    | equality_expression NE_OP relational_expression {
+                        if (checkType($1->addr, $3->addr)) {
+                            $$ = new E();
+                            $$->exprType = "bool";   
+                        }
+                        else {
+                            yyerror("Type mismatch");
+                        }
+                    }
+                    ;
 
-assignment_expression
-	: conditional_expression
-    | unary_expression assignment_operator assignment_expression
-	;
+AND_expression      : equality_expression {$$ = $1;} 
+                    | AND_expression '&' equality_expression {
+                        if ($1->addr->type->base=="int" && $3->addr->type->base=="int") {
+                            convBoolToInt($1);
+                            convBoolToInt($3);
+                            $$ = new E();
+                            $$->exprType = "not_bool"; 
+                            $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                            emit("&", $$->addr->name, $1->addr->name, $3->addr->name); 
+                        }
+                        else {
+                            yyerror("Type must be of integral type");
+                        }
+                    }
+                    ;
+            
+exclusive_OR_expression : AND_expression {$$ = $1;} 
+                        | exclusive_OR_expression '^' AND_expression {
+                            if ($1->addr->type->base=="int" && $3->addr->type->base=="int") {
+                                convBoolToInt($1);
+                                convBoolToInt($3);
+                                $$ = new E();
+                                $$->exprType = "not_bool"; 
+                                $$->addr = symbolTable::gentemp(new typeSymbol("int"));
+                                emit("^", $$->addr->name, $1->addr->name, $3->addr->name); 
+                            }
+                            else {
+                                yyerror("Type must be of integral type");
+                            }
+                        }
+                        ;
 
-assignment_operator
-	: '='
-	| MUL_ASSIGN
-	| DIV_ASSIGN
-	| MOD_ASSIGN
-	| ADD_ASSIGN
-	| SUB_ASSIGN
-	| LEFT_ASSIGN
-	| RIGHT_ASSIGN
-	| AND_ASSIGN
-	| XOR_ASSIGN
-	| OR_ASSIGN
-	;
+inclusive_OR_expression : exclusive_OR_expression {$$ = $1;} 
+                        | inclusive_OR_expression '|' exclusive_OR_expression {
+                            if ($1->addr->type->base=="int" && $3->addr->type->base=="int") {
+                                convBoolToInt($1);
+                                convBoolToInt($3);
+                                $$ = new E();
+                                $$->exprType = "not_bool"; 
+                                $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                                emit("|", $$->addr->name, $1->addr->name, $3->addr->name); 
+                            }
+                            else {
+                                yyerror("Type must be of integral type");
+                            }
+                        }
+                        ;
 
-expression
-	: assignment_expression
-	| expression ',' assignment_expression
-	;
+logical_AND_expression  : inclusive_OR_expression {$$ = $1;}
+                        | logical_AND_expression AND_OP M inclusive_OR_expression {    
+                            convIntToBool($1);
+                            convIntToBool($4);
+                            $$ = new E();
+                            $$->exprType = "bool";   
+                            backpatch($1->trueList, $3);
+                            $$->trueList = $4->trueList; 
+                            $$->falseList = merge($1->falseList, $4->falseList); 
+                        }
+                        ;
 
-constant_expression
-	: conditional_expression
-	;
+logical_OR_expression   : logical_AND_expression {$$ = $1;} 
+                        | logical_OR_expression OR_OP M logical_AND_expression {   
+                            convIntToBool($1);
+                            convIntToBool($4);
+                            $$ = new E();
+                            $$->exprType = "bool";   
+                            backpatch($1->falseList, $3); 
+                            $$->falseList = $4->falseList; 
+                            $$->trueList = merge($1->trueList, $4->trueList); 
+                        }
+                        ;
 
-declaration
-	: declaration_specifiers ';'
-	| declaration_specifiers init_declarator_list ';'
-    | class_specifier ';'
-	;
+conditional_expression  : logical_OR_expression {$$ = $1;} 
+                        | logical_OR_expression N '?' M expression N ':' M conditional_expression {  
+                            $$->addr = symbolTable::gentemp($5->addr->type); 
+                            $$->addr->update($5->addr->type);
+                            emit("=", $$->addr->name, $9->addr->name); 
+                            list <int> templist1 = makelist(nextinstr());
+                            emit("goto", "");   
+                            backpatch($6->nextList, nextinstr());  
+                            emit("=", $$->addr->name, $5->addr->name); 
+                            list <int> templist2 = makelist(nextinstr());
+                            templist1 = merge(templist1, templist2);
+                            emit("goto", "");   
+                            backpatch($2->nextList, nextinstr());   
+                            convIntToBool($1);
+                            backpatch($1->trueList, $4); 
+                            backpatch($1->falseList, $8); 
+                            backpatch(templist1, nextinstr());
+                        }
+                        ;
 
-declaration_specifiers
-	: storage_class_specifier
-	| storage_class_specifier declaration_specifiers
-	| type_specifier
-	| type_specifier declaration_specifiers
-	| type_qualifier
-	| type_qualifier declaration_specifiers
-	;
+M: %empty { $$ = nextinstr(); }
 
-init_declarator_list
-	: init_declarator
-	| init_declarator_list ',' init_declarator
-	;
+N: %empty { $$ = new S(); $$->nextList = makelist(nextinstr()); emit("goto", ""); } 
 
-init_declarator
-	: declarator { 
-        if (is_typedef) {
-            // store typedef in symbol table
-            add_symbol(current_identifier, "typedef");
-            is_typedef = 0;   // reset after use
-        } else if (!is_function_declaration) {
-            add_symbol(current_identifier, current_type);
-        }
-        pointer_level = 0;
-        array_dimensions = 0;
-        is_static = 0;
-    }
-	| declarator '=' initializer {
-        if (is_typedef) {
-            // store typedef in symbol table
-            add_symbol(current_identifier, "typedef");
-            is_typedef = 0;   // reset after use
-        } else if (!is_function_declaration) {
-            add_symbol(current_identifier, current_type);
-        }
-        pointer_level = 0;
-        array_dimensions = 0;  
-        is_static = 0;
-    }
-	;
+B: %empty { $$ = new S(); $$->breakList = makelist(nextinstr()); emit("goto", ""); }
 
-storage_class_specifier
-	: TYPEDEF   { is_typedef = 1; }
-	| EXTERN    { is_static = 0; }
-	| STATIC    { is_static = 1; }
-	| AUTO      { is_static = 0; }
-	| REGISTER  { is_static = 0; }
-	;
+C: %empty { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto", ""); }
 
-type_specifier
-    : CLASS IDENTIFIER {
-        char class_type[100] = "class ";
-        strcat(class_type, $2);
-        set_type(class_type);
-        free($2);
-    }
-    | STRING   { set_type("STRING"); }
-    | VOID     { set_type("VOID"); }
-    | CHAR     { set_type("CHAR"); }
-    | SHORT    { set_type("SHORT"); }
-    | INT      { set_type("INT"); }
-    | LONG     { set_type("LONG"); }
-    | FLOAT    { set_type("FLOAT"); }
-    | DOUBLE   { set_type("DOUBLE"); }
-    | SIGNED   { set_type("SIGNED"); }
-    | UNSIGNED { set_type("UNSIGNED"); }
-    | BOOL     { set_type("BOOL");}
-	| FILES    { set_type("FILES");}
-	| VA_LIST  { set_type("VA_LIST");}
-	| struct_or_union_specifier
-	| enum_specifier
-	| TYPE_NAME
-	;
 
-class_specifier
-    : CLASS IDENTIFIER {
-        is_class_declaration = 1;
-        strncpy(current_class_name, $2, sizeof(current_class_name) - 1);
-        current_class_name[sizeof(current_class_name) - 1] = '\0';
-        add_symbol($2, "CLASS");
-        free($2);
-    } '{' class_body '}'  {
-        is_class_declaration = 0;
-    }
-    ;
+assignment_expression   : conditional_expression {$$ = $1;} 
+                        | unary_expression assignment_operator assignment_expression {
+                        
+                            if ($1->arrType == "arr") { 
+                                if(checkType($3->addr->type,$1->addr->type)) 
+                                else{
+                                    yyerror("Type mismatch");
+                                }
+                            }
+                            else if ($1->arrType == "ptr"){
+                                if(checkType($3->addr->type,$1->addr->type))  
+                                else{
+                                    yyerror("Type mismatch");
+                                }
+                                 
+                            }
+                            else {
+                                if($1->addr->type->base.substr(0,4)=="enum" && globalSymbolTable->lookupFordeclaration($3->addr->name)){
+                        
+                        symbolTable* enumTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
+                        if(!enumTable->lookupFordeclarationOnlyInTable($3->addr->name)){
+                                yyerror("Type Mismatch");
+                            }
+                        }
+                        else{
+                        if(!checkType($3->addr->type,$1->addr->type)){
+                            yyerror("Type mismatch");
+                        }}
+        
+                        }
+                        $$ = $3;
+                        }
+                        ;
 
-class_body
-    : class_member_declarations
-    |
-    ;
+assignment_operator     : '=' {}
+                        | MUL_ASSIGN {}
+                        | DIV_ASSIGN {}
+                        | MOD_ASSIGN {}
+                        | ADD_ASSIGN {}
+                        | SUB_ASSIGN {}
+                        | LEFT_ASSIGN {}
+                        | RIGHT_ASSIGN {}
+                        | AND_ASSIGN {}
+                        | XOR_ASSIGN {}
+                        | OR_ASSIGN {}
+                        ;
 
-class_member_declarations
-    : class_member_declaration
-    | class_member_declarations class_member_declaration
-    ;
+expression  : assignment_expression {$$ = $1;} 
+            | expression ',' assignment_expression {}
+            ;
 
-class_member_declaration
-    : access_specifier ':' 
-    | simple_declaration
-    | member_function_declaration
-    ;
+constant_expression : conditional_expression {$$ = $1;}
+                    ;
 
-simple_declaration
-    : declaration_specifiers ';'
-    | declaration_specifiers init_declarator_list ';'
-    ;
 
-access_specifier
-    : PUBLIC  { is_public_section = 1; }
-    | PRIVATE { is_public_section = 0; }
-    | PROTECTED { is_public_section = 0; }
-    ;
 
-member_function_declaration
-    : declaration_specifiers declarator ';'
-    | declaration_specifiers declarator compound_statement
-    ;
+declaration : declaration_specifiers init_declarator_list ';' {}
+            | declaration_specifiers ';' {}
+            | error ';' {
+                yyclearin;  
+            }
+            ;
+
+declaration_specifiers  : storage_class_specifier declaration_specifiers {}
+                        | storage_class_specifier {}
+                        | type_specifier declaration_specifiers {}
+                        | type_specifier {}
+                        | type_qualifier declaration_specifiers {}
+                        | type_qualifier {}
+                        ;
+
+init_declarator_list: init_declarator_list ',' init_declarator {}
+                    | init_declarator {}
+                    ;
+
+init_declarator : declarator {$$ = $1;} 
+                | declarator '=' initializer {
+                    if($1->type->base.substr(0,4)=="enum" && globalSymbolTable->lookupFordeclaration($3->name)){
+                        
+                        symbolTable* enumTable = globalSymbolTable->lookup($1->type->base)->nestedTable;
+                        if(!enumTable->lookupFordeclarationOnlyInTable($3->name)){
+                            yyerror("Type Mismatch");
+                        }
+                    }
+                    else{
+                    if(!checkType($1,$3)){
+                        yyerror("Type mismatch");
+                    }}
+                    if ($3->initValue != "") $1->initValue = $3->initValue;
+                    emit("=", $1->name, $3->name);
+                    
+                }
+                ;
+
+storage_class_specifier : EXTERN {}
+                        | STATIC {}
+                        | AUTO {}
+                        | REGISTER {}
+                        ;
+
+type_specifier  : VOID {data_type = "void";}
+                | CHAR {data_type = "char";}
+                | SHORT {}
+                | INT {data_type = "int";}
+                | LONG {}
+                | FLOAT {data_type = "float";}
+                | DOUBLE {}
+                | SIGNED {}
+                | UNSIGNED {}
+                | struct_or_union_specifier {}
+                | enum_specifier {}
+                ;
+
+S1   : %empty {
+    string newSymbolTableName = currentSymbolTable->name + "." + data_type + "$" + currentSymbol->name;
+        symbol* symbolFound = currentSymbolTable->lookup(currentSymbol->name);
+        symbolFound->nestedTable = new symbolTable(newSymbolTableName);
+        symbolFound->name = data_type+"("+symbolFound->name+")";
+        symbolFound->nestedTable->parent = currentSymbolTable;
+        symbolFound->type = new typeSymbol(data_type);
+        currentSymbol = symbolFound;
+}
 
 struct_or_union_specifier
-	: struct_or_union IDENTIFIER {
-        if (strcmp($1, "struct") == 0) {
-            is_struct_declaration = 1;
-            is_union_declaration = 0;
-            strncpy(current_struct_name, $2, sizeof(current_struct_name) - 1);
-            current_struct_name[sizeof(current_struct_name) - 1] = '\0';
-            add_symbol($2, "STRUCT");
-        } else { 
-            is_struct_declaration = 0;
-            is_union_declaration = 1;
-            strncpy(current_union_name, $2, sizeof(current_union_name) - 1);
-            current_union_name[sizeof(current_union_name) - 1] = '\0';
-            add_symbol($2, "UNION");
-        }
-        free($1);
-        free($2);
-    }'{' struct_declaration_list '}'{
-        is_struct_declaration = 0;
-        is_union_declaration = 0;
+	: struct_or_union direct_declarator S1 change_table '{' struct_declaration_list '}' {
+        switchTable(globalSymbolTable);
     }
-	| struct_or_union '{' struct_declaration_list '}' {
-        is_struct_declaration = 0;
-        is_union_declaration = 0;
-    }
+	| struct_or_union '{' struct_declaration_list '}'
 	| struct_or_union IDENTIFIER {
-        if (strcmp($1, "struct") == 0) {
-            char struct_type[100] = "struct ";
-            strcat(struct_type, $2);
-            set_type(struct_type);
-        } else { 
-            char union_type[100] = "union ";
-            strcat(union_type, $2);
-            set_type(union_type);
+        if(!globalSymbolTable->lookupFordeclaration(data_type+"("+$2->name+")")){
+            yyerror("struct/union not declared : " + $2->name);
         }
-        free($2);
+        data_type = data_type+"(" + $2->name + ")";        
     }
 	;
 
 struct_or_union
-	: STRUCT { $$ = strdup("struct"); }
-	| UNION  { $$ = strdup("union"); }
+	: STRUCT {data_type = "struct";}
+	| UNION  {data_type = "union";}
 	;
 
 struct_declaration_list
@@ -646,12 +644,13 @@ struct_declaration
 	: specifier_qualifier_list struct_declarator_list ';'
 	;
 
-specifier_qualifier_list
-	: type_specifier specifier_qualifier_list
-	| type_specifier
-	| type_qualifier specifier_qualifier_list
-	| type_qualifier
-	;
+specifier_qualifier_list    : type_specifier specifier_qualifier_list_opt {}
+                            | type_qualifier specifier_qualifier_list_opt {}
+                            ;
+
+specifier_qualifier_list_opt    : specifier_qualifier_list {}
+                                | %empty {}
+                                ;
 
 struct_declarator_list
 	: struct_declarator
@@ -664,324 +663,494 @@ struct_declarator
 	| declarator ':' constant_expression
 	;
 
+S2  : %empty {
+    data_type = "int";
+}
 enum_specifier
-	: ENUM '{'  {
-        is_enum_declaration = 1;
-    } enumerator_list '}' {
-        is_enum_declaration = 0;
-    }
-	| ENUM IDENTIFIER '{' {
-        is_enum_declaration = 1;
-        strncpy(current_enum_name, $2, sizeof(current_enum_name) - 1);
-        current_enum_name[sizeof(current_enum_name) - 1] = '\0';
-        add_symbol($2, "ENUM");
-        free($2);
-    } enumerator_list '}' {
-        is_enum_declaration = 0;
-    }
-	| ENUM IDENTIFIER {
-        char enum_type[100] = "enum ";
-        strcat(enum_type, $2);
-        set_type(enum_type);
-        free($2);
-    }
-	;
-
-enumerator_list
-	: enumerator
-	| enumerator_list ',' enumerator
-	;
-
-enumerator
-	: IDENTIFIER {
-        if (is_enum_declaration && track_enum_constants) {
-            char enum_detail[100] = "Enum constant";
-            if (strlen(current_enum_name) > 0) {
-                strcat(enum_detail, " of ");
-                strcat(enum_detail, current_enum_name);
+	: enum '{' enumerator_list '}'
+	| enum direct_declarator S1 S2 change_table '{' enumerator_list '}' {
+        for(list<symbol>::iterator it = currentSymbolTable->table.begin(); it != currentSymbolTable->table.end();){
+            if((*it).name.substr(0,3)=="aux"){
+                it = currentSymbolTable->table.erase(it);
             }
-            add_symbol($1, enum_detail);
-        }
-        free($1);
-    }
-	| IDENTIFIER '=' constant_expression {
-        if (is_enum_declaration && track_enum_constants) {
-            char enum_detail[100] = "Enum constant";
-            if (strlen(current_enum_name) > 0) {
-                strcat(enum_detail, " of ");
-                strcat(enum_detail, current_enum_name);
+            else{
+                it++;
             }
-            add_symbol($1, enum_detail);
         }
-        free($1);
+        switchTable(globalSymbolTable);
+        enumLastVal = 0;
+
     }
-	;
-
-type_qualifier
-	: CONST
-	| VOLATILE
-	;
-
-declarator
-	: '&' direct_declarator {is_grammer_reference = 1;$$ = strdup($2);}
-    | pointer direct_declarator {is_grammer_reference = 0;$$ = strdup($2);}
-	| direct_declarator {is_grammer_reference = 0;$$ = strdup($1);}
-	;
-direct_declarator
-    : IDENTIFIER { 
-        // Store identifier and protect function name
-        strncpy(current_identifier, $1, sizeof(current_identifier) - 1);
-        current_identifier[sizeof(current_identifier) - 1] = '\0';
-        // Only set current_function_name if not in a function declaration
-        if (!is_function_declaration) {
-            strncpy(current_function_name, $1, sizeof(current_function_name) - 1);
-            current_function_name[sizeof(current_function_name) - 1] = '\0';
+	| enum IDENTIFIER {
+        if(!globalSymbolTable->lookupFordeclaration(data_type+"("+$2->name+")")){
+            yyerror("struct/union not declared : " + $2->name);
         }
-        array_dimensions = 0; 
-        // free($1);
-        // $$ =strdup($1);
+        data_type = data_type+"(" + $2->name + ")"; 
     }
-    | '(' declarator ')'{$$ = strdup($2);}
-    | direct_declarator '[' constant_expression ']' {
-        array_dimensions++;
-        is_function_declaration = 0;
-    }
-    | direct_declarator '[' ']' {
-        array_dimensions++;
-        is_function_declaration = 0;
-    }
-    | direct_declarator '(' parameter_type_list ')' {
-        is_function_declaration = 1;
-        strncpy(current_function_name, $1, sizeof(current_function_name) - 1);
-        current_function_name[sizeof(current_function_name) - 1] = '\0';
-        add_symbol(current_function_name, current_type);
-        current_param_count = 0;
-        array_dimensions = 0;
-        is_function_declaration = 0;
-    }
-    | direct_declarator '(' identifier_list ')' {
-        is_function_declaration = 1;
-        add_symbol(current_function_name, current_type);
-        array_dimensions = 0; 
-        is_function_declaration = 0;
-    }
-    | direct_declarator '(' ')' {
-        is_function_declaration = 1;
-        add_symbol(current_function_name, current_type);
-        array_dimensions = 0;
-        is_function_declaration = 0;
+	;
+
+enum :ENUM {data_type = "enum";}
+
+enumerator_list : enumerator {}
+                | enumerator_list ',' enumerator {}
+                ;
+enumerator  : IDENTIFIER {
+    if(currentSymbolTable->lookupForRedeclaration($1->name)){
+                            yyerror("Redeclaration of variable " + $1->name);
+                        }
+                        else{
+                            $1 = currentSymbolTable->lookup($1->name);
+                        }
+                        $1->update(new typeSymbol(data_type));
+                        $1->initValue = to_string(enumLastVal);
+                        enumLastVal++;
+                        currentSymbol = $1;
+                        if(globalSymbolTable->lookupForRedeclaration($1->name)){
+                            yyerror("Redeclaration of variable " + $1->name);
+                        }
+                        else{
+                            symbol* temp = globalSymbolTable->globalLookup($1->name);
+                            temp->initValue = $1->initValue;
+                            
+                        }
+}
+            | IDENTIFIER '=' constant_expression {
+                if($3->addr->type->base != "int"){
+                    yyerror("Enum member should be assigned to only INT");
+                }
+                if(currentSymbolTable->lookupForRedeclaration($1->name)){
+                            yyerror("Redeclaration of variable " + $1->name);
+                        }
+                        else{
+                            $1 = currentSymbolTable->lookup($1->name);
+                        }
+                        $1->update(new typeSymbol(data_type));
+                        $1->initValue = $3->addr->initValue;
+                        enumLastVal = atoi($1->initValue.c_str());
+                        enumLastVal++;
+                        currentSymbol = $1;
+                        if(globalSymbolTable->lookupForRedeclaration($1->name)){
+                            yyerror("Redeclaration of variable " + $1->name);
+                        }
+                        else{
+                            symbol* temp = globalSymbolTable->globalLookup($1->name);
+                            temp->initValue = $1->initValue;
+                            
+                        }
+            }
+            ;
+
+type_qualifier  : CONST {}
+                ;
+
+declarator  : pointer direct_declarator {
+                typeSymbol* t = $1;
+                while(t->arrType != NULL) t = t->arrType;
+                t->arrType = $2->type;
+                $$ = $2->update($1);
+            }
+            | direct_declarator {}
+            ;
+
+direct_declarator   : IDENTIFIER {
+                        if(currentSymbolTable->lookupForRedeclaration($1->name)){
+                            yyerror("Redeclaration of variable " + $1->name);
+                        }
+                        else{
+                            $1 = currentSymbolTable->lookup($1->name);
+                        }
+                        $$ = $1->update(new typeSymbol(data_type));
+                        currentSymbol = $1;
+                        
+                    }
+                    | '(' declarator ')' { $$ = $2;} 
+                    | direct_declarator '[' type_qualifier_list assignment_expression ']' {}
+                    | direct_declarator '[' type_qualifier_list ']' {} 
+                    | direct_declarator '[' assignment_expression ']' {
+                        typeSymbol* t = $1->type;
+                        typeSymbol* prev = NULL;
+                        while(t->base == "arr") {
+                            prev = t;
+                            t = t->arrType;
+                        }
+                        if (prev == NULL) {
+                            int temp = atoi($3->addr->initValue.c_str());
+                            typeSymbol* tp = new typeSymbol("arr", $1->type, temp);
+                            $$ = $1->update(tp);
+                        }
+                        else {
+                            int temp = atoi($3->addr->initValue.c_str());
+                            prev->arrType = new typeSymbol("arr", t, temp);
+                            $$ = $1->update($1->type);
+                        }
+                    }
+                    | direct_declarator '[' ']' {
+                        typeSymbol* t = $1->type;
+                        typeSymbol* prev = NULL;
+                        while(t->base == "arr") {
+                            prev = t;
+                            t = t->arrType;
+                        }
+                        if (prev == NULL) {
+                            typeSymbol* tp = new typeSymbol("arr", $1->type, 0);
+                            $$ = $1->update(tp);
+                        }
+                        else {
+                            prev->arrType = new typeSymbol("arr", t, 0);
+                            $$ = $1->update($1->type);
+                        }
+                    }
+                    | direct_declarator '[' STATIC type_qualifier_list assignment_expression ']' {}
+                    | direct_declarator '[' STATIC assignment_expression ']' {}
+                    | direct_declarator '[' type_qualifier_list STATIC assignment_expression ']' {}
+                    | direct_declarator '[' type_qualifier_list '*' ']' {}
+                    | direct_declarator '[' '*' ']' {}
+                    | direct_declarator '(' change_table parameter_type_list ')' {
+                        
+                        currentSymbolTable->name = $1->name;
+                        if ($1->type->base != "void") {
+                            symbol* s = currentSymbolTable->lookup("return");
+                            s->update($1->type);
+                        }
+                        $1->nestedTable = currentSymbolTable;
+                        $1->arguments = parameterSymbol->arguments;
+                        parameterSymbol->arguments.clear();
+                        currentSymbolTable->parent = globalSymbolTable;
+                        switchTable(globalSymbolTable);
+                        currentSymbol = $$;
+                    }
+                    | direct_declarator '(' identifier_list ')' {}
+                    | direct_declarator '(' change_table ')' {
+                        currentSymbolTable->name = $1->name;
+                        if ($1->type->base != "void") {
+                            symbol* s = currentSymbolTable->lookup("return");
+                            s->update($1->type);
+                        }
+                        $1->nestedTable = currentSymbolTable;
+                        $1->arguments = parameterSymbol->arguments;
+                        parameterSymbol->arguments.clear();
+                        currentSymbolTable->parent = globalSymbolTable;
+                        switchTable(globalSymbolTable);
+                        currentSymbol = $$;
+                    }
+                    ;
+
+type_qualifier_list_opt : type_qualifier_list {}
+                        | %empty {}
+                        ;
+
+pointer : '*' type_qualifier_list_opt {$$ =  new typeSymbol("ptr");}
+        | '*' type_qualifier_list_opt pointer {$$ = new typeSymbol("ptr", $3);}
+        ;
+
+type_qualifier_list : type_qualifier {}
+                    | type_qualifier_list type_qualifier {}
+                    ;
+
+parameter_type_list : parameter_list {}
+                    | parameter_list ',' ELLIPSIS {}
+                    ;
+
+parameter_list  : parameter_declaration {}
+                | parameter_list ',' parameter_declaration {}
+                ;
+
+parameter_declaration   : declaration_specifiers declarator {
+                                parameterSymbol->addArgument($2);
+                            
+                        }
+                        | declaration_specifiers {}
+                        ;
+
+identifier_list : IDENTIFIER {}
+                | identifier_list ',' IDENTIFIER {}
+                ;
+
+type_name   : specifier_qualifier_list {}
+            ;
+
+initializer : assignment_expression {$$ = $1->addr;}
+            | '{' initializer_list '}' {}
+            | '{' initializer_list ',' '}' {}
+            ;
+
+initializer_list    : designation_opt initializer {}
+                    | initializer_list ',' designation_opt initializer {}
+                    ;
+
+designation_opt : designation {}
+                | %empty {}
+                ;
+
+designation : designator_list '=' {}
+            ;
+
+designator_list : designator {}
+                | designator_list designator {}
+                ;
+
+designator  : '[' constant_expression ']' {}
+            | '.' IDENTIFIER {}
+            ;
+
+
+statement   : labeled_statement {;}
+            | compound_statement { ;}
+            | expression_statement {
+            }
+            | selection_statement { ; }
+            | iteration_statement { ; }
+            | jump_statement { ;}
+            | error ';' { 
+                yyclearin;  
+            }
+            ;
+
+loop_statement: labeled_statement {}
+            | expression_statement {
+            }
+            | selection_statement {  }
+            | iteration_statement {  }
+            | jump_statement {  }
+            ;
+
+case_expression: constant_expression {
+                }
+
+labeled_statement   : IDENTIFIER ':' M statement {
+                         symbolTable* tempSymbolTable = currentSymbolTable;
+                            while(currentSymbolTable->parent->name!="Global"){
+                                currentSymbolTable = currentSymbolTable->parent;
+                            }
+                            currentSymbolTable->labelList[$1->name] = $3;
+                        currentSymbolTable = tempSymbolTable;\
+                    }
+                    | CASE case_expression ':' M statement{
+                    }
+                    | DEFAULT ':' statement {
+                       
+                    }
+                    ;
+
+compound_statement  : '{' X change_table block_item_list_opt '}' {
+                        $$ = $4;
+                        switchTable(currentSymbolTable->parent);
+                    }
+                    ;
+
+block_item_list_opt : block_item_list { $$ = $1;}
+                    | %empty { $$ = new S();}
+                    ;
+
+block_item_list : block_item { }
+                | block_item_list M block_item {
+                
+                }
+                ;
+
+block_item  : declaration { }
+            | statement { }
+            | error '}' { 
+                yyclearin;  
+            }
+            ;
+
+expression_statement    : expression ';' { $$ = $1; }
+                        | ';' { $$ = new E(); }
+                        ;
+
+selection_statement : IF '(' expression ')' M statement N %prec THEN {
+                    
+                    }
+                    | IF '(' expression ')' M statement N ELSE M statement {
+                    }
+                    | SWITCH '(' expression ')' statement {
+
+                    }
+                    ;
+
+iteration_statement : WHILE W '(' X change_table M expression ')' M loop_statement {
+                        $$ = new S();
+                        
+                    }
+                    | WHILE W '(' X change_table M expression ')' '{' M block_item_list_opt '}' {
+                        $$ = new S();
+                        
+                    }
+                    | DO D X change_table M loop_statement M WHILE '(' expression ')' ';' {
+                        $$ = new S();
+                        
+                    }
+                    | DO D '{' X change_table M block_item_list_opt '}' M WHILE '(' expression ')' ';' {
+                        $$ = new S();
+                        
+                    }
+                    | FOR F '(' X change_table declaration M expression_statement M expression N ')' M loop_statement {
+                        $$ = new S();
+                        
+                    }
+                    | FOR F '(' X change_table expression_statement M expression_statement M expression N ')' M loop_statement {
+                        $$ = new S();
+                        
+                    }
+                    | FOR F '(' X change_table declaration M expression_statement M expression N ')' M '{' block_item_list_opt '}' {
+                        $$ = new S();
+                        
+                    }
+                    | FOR F '(' X change_table expression_statement M expression_statement M expression N ')' M '{' block_item_list_opt '}' {
+                        $$ = new S();
+                        
+                    }
+                    ;
+
+F   : %empty { blockName = "FOR"; }
+    ;
+W   : %empty { blockName = "WHILE"; }
+    ;
+D   : %empty { blockName = "DO"; }
+    ;
+X   : %empty { 
+        string newSymbolTableName = currentSymbolTable->name + "." + blockName + "$" + to_string(SymbolTableCount++);
+        symbol* symbolFound = currentSymbolTable->lookup(newSymbolTableName);
+        symbolFound->nestedTable = new symbolTable(newSymbolTableName);
+        symbolFound->name = newSymbolTableName;
+        symbolFound->nestedTable->parent = currentSymbolTable;
+        symbolFound->type = new typeSymbol("block");
+        currentSymbol = symbolFound;
     }
     ;
+change_table    : %empty {
+                    if (currentSymbol->nestedTable != NULL) {
+                        switchTable(currentSymbol->nestedTable);
+                        emit("label", currentSymbolTable->name);
+                    }
+                    else {
+                        switchTable(new symbolTable(""));
+                    }
+                }
+                ;
 
-pointer
-	: '*'                                   { pointer_level++; }
-	| '*' type_qualifier_list               { pointer_level++; }
-	| '*' pointer                           { pointer_level++; }
-	| '*' type_qualifier_list pointer       { pointer_level++; }
-	;
-
-type_qualifier_list
-	: type_qualifier
-	| type_qualifier_list type_qualifier
-	;
-
-parameter_type_list
-	: parameter_list
-	| parameter_list ',' ELLIPSIS {
-        strncpy(current_param_list[current_param_count].name, "...", sizeof("..."));
-        strncpy(current_param_list[current_param_count].type, "", sizeof(""));
-        current_param_count++;
-    }
-	;
-
-parameter_list
-	: parameter_declaration
-	| parameter_list ',' parameter_declaration
-	;
-
-parameter_declaration
-    : declaration_specifiers declarator {
-        strncpy(current_param_list[current_param_count].name, current_identifier, sizeof(current_identifier));
-        strncpy(current_param_list[current_param_count].type, current_type, sizeof(current_type));
-        current_param_count++;
-    }
-    | declaration_specifiers abstract_declarator {
-        // Don’t update current_identifier for abstract declarators
-        strncpy(current_param_list[current_param_count].name, "", sizeof(current_param_list[current_param_count].name)); // Empty name
-        strncpy(current_param_list[current_param_count].type, current_type, sizeof(current_type));
-        current_param_count++;
-    }
-    | declaration_specifiers {
-        strncpy(current_param_list[current_param_count].name, "", sizeof(current_param_list[current_param_count].name)); // Empty name
-        strncpy(current_param_list[current_param_count].type, current_type, sizeof(current_type));
-        current_param_count++;
-    }
-    ;
-
-identifier_list
-	: IDENTIFIER
-	| identifier_list ',' IDENTIFIER
-	;
-
-type_name
-	: specifier_qualifier_list
-	| specifier_qualifier_list abstract_declarator
-	;
-
-abstract_declarator
-	: pointer
-	| direct_abstract_declarator
-	| pointer direct_abstract_declarator
-	;
-
-direct_abstract_declarator
-	: '(' abstract_declarator ')'
-	| '[' ']'
-	| '[' constant_expression ']'
-	| direct_abstract_declarator '[' ']'
-	| direct_abstract_declarator '[' constant_expression ']'
-	| '(' ')'
-	| '(' parameter_type_list ')'
-	| direct_abstract_declarator '(' ')'
-	| direct_abstract_declarator '(' parameter_type_list ')'
-	;
-
-initializer
-	: assignment_expression
-	| '{' initializer_list '}'
-	| '{' initializer_list ',' '}'
-	;
-
-initializer_list
-	: initializer
-	| initializer_list ',' initializer
-	;
-
-statement
-	: labeled_statement
-	| compound_statement
-	| expression_statement
-	| selection_statement
-	| iteration_statement
-	| jump_statement
-	/* | ERROR ';' { yyerrok; 
-	yyclearin; 
-	} */
-	;
-
-labeled_statement
-	: IDENTIFIER ':' statement
-	| CASE constant_expression ':' statement
-	| DEFAULT ':' statement
-	;
-
-compound_statement
-    : '{' '}'
-    | '{' block_item_list '}'
-    /* | '{' error '}' { yyerrok; yyclearin; } */
-    ;
-
-block_item_list
-    : block_item
-    | block_item_list block_item
-    ;
-
-block_item
-    : declaration
-    | statement
-	| error { yyerrok; yyclearin;}
-    ;
-
-declaration_list
-	: declaration
-	| declaration declaration_list
-	;
+jump_statement  : GOTO IDENTIFIER  ';' {
+                    symbolTable* tempSymbolTable = currentSymbolTable;
+                    while(currentSymbolTable->parent->name!="Global"){
+                        currentSymbolTable = currentSymbolTable->parent;
+                    }
+                    currentSymbolTable->gotoList[$2->name] = ;
+                        currentSymbolTable = tempSymbolTable;
+                }
+                | CONTINUE C ';' { }
+                | BREAK B ';' {  }
+                | RETURN expression ';' {
+                    symbolTable* tempSymbolTable = currentSymbolTable;
+                    while(currentSymbolTable->parent->name!="Global"){
+                        currentSymbolTable = currentSymbolTable->parent;
+                    }
+                    currentFunctionReturn = globalSymbolTable->lookup(currentSymbolTable->name)->type->base;
+                    currentSymbolTable = tempSymbolTable;
+                    if(currentFunctionReturn != $2->addr->type->base){
+                        if(currentFunctionReturn!="void")yyerror("Function should return "+currentFunctionReturn);
+                        else yyerror("Cannot return a value from a void function");
+                    }
+                }
+                | RETURN ';' {
+                    symbolTable* tempSymbolTable = currentSymbolTable;
+                    while(currentSymbolTable->parent->name!="Global"){
+                        currentSymbolTable = currentSymbolTable->parent;
+                    }
+                    currentFunctionReturn = globalSymbolTable->lookup(currentSymbolTable->name)->type->base;
+                    currentSymbolTable = tempSymbolTable;
+                    if(currentFunctionReturn != "void"){
+                        yyerror("Non-void function should return a value");
+                    }
+                }
+                ;
 
 
-expression_statement
-	: ';'
-	| expression ';'
-	/* | error ';' { yyerror("Invalid expression before ';'"); yyerrok; yyclearin; } */
-	;
 
-selection_statement
-	: IF '(' expression ')' statement %prec THEN
-	/* | IF '(' error ')' statement {yyerror("Invalid condition inside if-statement"); yyerrok; yyclearin; } */
-	| IF '(' expression ')' statement ELSE statement
-	| SWITCH '(' expression ')' statement
-	;
+translation_unit    : external_declaration {}
+                    | translation_unit external_declaration {}
+                    | error {
+                        yyclearin;  
+                    }
+                    ;
 
-iteration_statement
-	: WHILE '(' expression ')' statement
-	| DO statement WHILE '(' expression ')' ';'
-    | FOR '(' expression_statement expression_statement ')' statement
-    | FOR '(' expression_statement expression_statement expression ')' statement
-    | FOR '(' declaration expression_statement ')' statement      
-    | FOR '(' declaration expression_statement expression ')' statement 
-	| UNTIL '(' expression ')' statement 
-	/* | FOR '(' error ')' statement { yyerror("Invalid syntax in for-loop header"); yyerrok; yyclearin; } */
-	;
+external_declaration    : function_definition {}
+                        | declaration {}
+                        ;
 
-jump_statement
-	: GOTO IDENTIFIER ';'
-	| CONTINUE ';'
-	| BREAK ';'
-	| RETURN ';'
-	| RETURN expression ';'
-	;
+function_definition : declaration_specifiers declarator declaration_list_opt change_table '{' block_item_list_opt '}' {
+                        
+                        currentSymbolTable->parent = globalSymbolTable;
+                      
+                        for(auto it:currentSymbolTable->gotoList){
+                            if(currentSymbolTable->labelList.find(it.first)!=currentSymbolTable->labelList.end()){
+                                quadTable.array[it.second].result = to_string(currentSymbolTable->labelList[it.first]);
+                            }
+                            else{
+                                yyerror("Label " + it.first + " is not defined");
+                            }
+                        }
+                        SymbolTableCount = 0;
+                        switchTable(globalSymbolTable);  
+                        
+                    }
+                    | error '}' {
+                        yyclearin;  
+                    }
+                    ;
 
-translation_unit
-	: external_declaration
-	| translation_unit external_declaration
-    | error { yyerrok;yyclearin; }
-	;
 
-external_declaration
-	: function_definition
-	| declaration
-    /* | error  { yyerrok;yyclearin; } */
-	;
+declaration_list_opt    : declaration_list {}
+                        | %empty {}
+                        ;
 
-function_definition
-	: declaration_specifiers declarator declaration_list compound_statement
-	| declaration_specifiers declarator compound_statement
-	| declarator declaration_list compound_statement
-	| declarator compound_statement
-	/* : declaration_specifiers error compound_statement { yyerror("Malformed function header"); yyerrok; yyclearin; }  */
-	;
-
+declaration_list    : declaration {}
+                    | declaration_list declaration {}
+                    ;
 %%
 
 string get_line_from_file(const string& filename, int target_line) {
     ifstream file(filename);
     if (!file.is_open()) return "";
+
     string line;
-    int current = 1;
-    while (getline(file, line)) {
+    for (int current = 1; getline(file, line); ++current) {
         if (current == target_line) return line;
-        current++;
     }
     return "";
 }
 
-void yyerror(const char *s) {
-    std::string msg(s);
-    size_t pos = msg.find("syntax error, ");
-    if (pos != std::string::npos) {
-        msg = msg.substr(pos + 14);
+void yyerror(const string& s) {
+    if (feof(stdin)) {
+        cerr << "\033[1;31mError:\033[0m Unexpected end of input\n";
+        exit(EXIT_FAILURE);
     }
-    /* printf(RED  "Syntax Error at line %d:%d :" RESET " %s, %s\n", line_no, prev_col_no, msg.c_str());
-    exit(1); */
-	    // fetch the line of source code (if reading from file)
 
-    string line_text = get_line_from_file(input_file, line_no); // <-- use input_file
+    string msg = s.empty() ? "Unknown error" : s;
 
-    cerr << "\033[1;31mSyntax Error:\033[0m " << msg << "\n";
-    cerr << "   at line " << line_no << ", column " << prev_col_no << "\n";
+    // Remove generic Bison prefix if present
+    const string prefix = "syntax error, ";
+    size_t pos = msg.find(prefix);
+    if (pos != string::npos) {
+        msg = msg.substr(pos + prefix.length());
+    }
+
+    // Retrieve the source line where the error occurred
+    string line_text = get_line_from_file(input_file, line_no);
+
+    // Print the formatted error message
+    cerr << "\n\033[1;31mError:\033[0m " << msg << "\n";
+    cerr << " --> File: " << input_file << ", line " << line_no
+         << ", column " << prev_col_no << "\n";
 
     if (!line_text.empty()) {
-        cerr << "   " << line_text << "\n";
-        cerr << "   " << string(prev_col_no - 1, ' ') << "\033[1;31m^\033[0m" << "\n";
+        cerr << "  |\n";
+        cerr << "  | " << line_text << "\n";
+        cerr << "  | " << string(max(0, prev_col_no - 1), ' ')
+             << "\033[1;31m^\033[0m\n";
+    } else {
+        cerr << "  (Source line unavailable)\n";
     }
 
+    cerr << endl;
 }

@@ -1,9 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-Color                | ENUM                                              
-Data                 | UNION                                             
-main                 | Function with return type INT, Parameters: ()     
-c                    | enum Color                                        
-d                    | union Data                                        
-printf               | function defined in c library                     

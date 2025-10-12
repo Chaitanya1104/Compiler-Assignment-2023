@@ -1,8 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-main                 | Function with return type INT, Parameters: ()     
-x                    | INT                                               
-p                    | INT*                                              
-pp                   | INT**                                             
-printf               | function defined in c library                     

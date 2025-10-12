@@ -1,7 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-main                 | Function with return type INT, Parameters: ()     
-a                    | INT                                               
-ref                  | Reference to INT                                  
-printf               | function defined in c library                     

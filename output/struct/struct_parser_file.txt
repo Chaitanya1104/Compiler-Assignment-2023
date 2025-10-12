@@ -1,7 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-myStructure          | STRUCT                                            
-main                 | Function with return type INT, Parameters: ()     
-s1                   | struct myStructure                                
-printf               | function defined in c library                     

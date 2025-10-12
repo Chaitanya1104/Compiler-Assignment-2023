@@ -1,0 +1,102 @@
+#ifndef CODE_H
+#define CODE_H
+#include <iostream>
+#include <vector>
+#include <list>
+#include <map>
+#include <ostream>
+#define RESET   "\033[0m"
+#define RED     "\033[1;31m"
+using namespace std;
+
+class symbol;   
+class typeSymbol;   
+class symbolTable;     
+extern bool isCase;
+
+extern int yyparse();
+extern char* yytext;
+
+class symbol {
+    public:
+    string name;    
+    typeSymbol* type;   
+    string initValue;   
+    int size; 
+    int offset; 
+    symbolTable* nestedTable;  
+    vector<symbol*> arguments; 
+    
+    void addArgument(symbol* arg) {
+        arguments.push_back(arg);
+    }
+    
+    int getArgumentCount() {
+        return arguments.size();
+    }
+
+    symbol(string name_, string type_ = "int", typeSymbol* arrType = NULL, int width = 0); 
+    symbol* update(typeSymbol* t); 
+};
+
+class typeSymbol {
+    public:
+    string base;   
+    int width; 
+    typeSymbol* arrType;  
+
+    typeSymbol(string base_, typeSymbol* arrType_ = NULL, int width_ = 1); 
+};
+
+class symbolTable {
+    public:
+    string name;    
+    int count;  
+    list<symbol> table;    
+    symbolTable* parent;    
+    map<string,int> labelList;
+    map<string,int> gotoList;
+
+    symbolTable(string name_ = "NULL");  
+
+    symbol* globalLookup(string name);
+    symbol* lookup(string name);    
+    bool lookupForRedeclaration(string name);
+    bool lookupFordeclaration(string name);
+    bool lookupFordeclarationOnlyInTable(string name);
+    static symbol* gentemp(typeSymbol* type_, string initValue_ = ""); 
+    void update();  
+    void print(std::ostream &out, int indentLevel = 0);   
+};
+
+class A {
+    public:
+    string arrType; 
+    symbol* addr;   
+    symbol* location; 
+    typeSymbol* type;   
+};
+
+class E {
+    public:
+    string exprType;    
+    symbol* addr; 
+};
+
+bool checkType(typeSymbol* t1, typeSymbol* t2); 
+symbol* convType(symbol* s, string t); 
+
+extern symbolTable *currentSymbolTable;
+extern symbolTable *globalSymbolTable;
+extern string data_type;
+extern int SymbolTableCount;
+extern string blockName;
+
+bool checkType(symbol* &s1, symbol* &s2);
+string convIntToStr(int n); 
+string convFloatToStr(float f); 
+void switchTable(symbolTable* newTable); 
+int sizeOfType(typeSymbol* t); 
+
+void print_symbol_table(std::ostream &out);
+#endif

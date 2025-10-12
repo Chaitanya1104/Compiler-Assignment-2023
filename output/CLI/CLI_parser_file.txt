@@ -1,5 +1,0 @@
-
-Name                 | Details                                           
---------------------+--------------------------------------------------
-main                 | Function with return type CHAR, Parameters: (INT argc, CHAR argv)
-printf               | function defined in c library                     
