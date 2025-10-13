@@ -1,10 +1,3 @@
-#include <iostream>
-#include <cstdio>
-#include <cstdlib>
-#include <string>
-#include <algorithm>
-#include <filesystem>
-#include <fstream>
 #include "code.h"
 using namespace std;
 namespace fs = std::filesystem;
@@ -15,6 +8,7 @@ extern FILE* yyout;
 symbol *currentSymbol;
 symbolTable *currentSymbolTable;
 symbolTable *globalSymbolTable;
+quadList quadTable;
 string data_type;
 int SymbolTableCount = 0; 
 string blockName = "";
@@ -82,9 +76,9 @@ int main(int argc, char* argv[]) {
     }
     fs::create_directories(output_subdir);
 
+    tac_output_file = (output_subdir / (base_name + "_tac.txt")).string();
     symtab_output_file = (output_subdir / (base_name + "_symbol_table.txt")).string();
 
-    // Open input file
     yyin = fopen(input_file.c_str(), "r");
     if (!yyin) {
         perror(("Failed to open input file: " + input_file).c_str());
@@ -92,11 +86,14 @@ int main(int argc, char* argv[]) {
     }
     yyout = stdout;
     cout << "\n\033[1;32mRunning tac on Input : \033[0m" << input_file << "\n";
-    yyparse();   // tac internally calls yylex()
+    yyparse();   
     ofstream tacOut(tac_output_file);
     if (!tacOut) {
         cerr << "Failed to create TAC output file: " << tac_output_file << "\n";
-    } 
+    } else {
+        quadTable.print(tacOut);
+        cout << "\033[1;32mTAC output saved in : \033[0m" << tac_output_file << "\n";
+    }
 
     ofstream symtabOut(symtab_output_file);
     if (!symtabOut) {

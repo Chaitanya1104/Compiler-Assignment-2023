@@ -24,7 +24,6 @@
     extern int SymbolTableCount;  
     extern string blockName;   
     string currentFunctionReturn = "";
-    int enumLastVal = 0;
 %}
 
 %union {
@@ -99,9 +98,11 @@ primary_expression  : IDENTIFIER    {
 
 constant            : CONSTANT_INT  {
                         $$ = symbolTable::gentemp(new typeSymbol("int"), convIntToStr($1)); 
+                        emit("=", $$->name, $1);
                     }
                     | CONSTANT_FLOAT{
                         $$ = symbolTable::gentemp(new typeSymbol("float"), string($1));  
+                        emit("=", $$->name, string($1));
                     }
                     | CONSTANT_CHAR {
                         $$ = symbolTable::gentemp(new typeSymbol("char"), string($1));   
@@ -121,43 +122,23 @@ postfix_expression  : primary_expression {
                         $$->location = $1->location;  
                         $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
                         $$->arrType = "arr"; 
-
                         if ($1->arrType == "arr") { 
                             symbol* temp = symbolTable::gentemp(new typeSymbol("int")); 
-                            
+                            int sz = sizeOfType($$->type); 
                         }
                         else {
                             int sz = sizeOfType($$->type);  
                         }
                     }
                     | postfix_expression '(' argument_expression_list_opt ')' {
-                        $$ = new A();   
-                        $$->location = symbolTable::gentemp($1->type);
-                        vector<symbol*> *args = $3;
-                        if($1->location->name!="printf" && $1->location->name!="scanf"){
-                        symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
-                        
-                        if (args->size() != functionSymbol->getArgumentCount() ) {
-                            yyerror("Function " + $1->location->name + 
-                                    " called with wrong number of arguments");
-                        }
-                        for (size_t i = 0; i < min(args->size(), functionSymbol->arguments.size()); i++) {
-                                symbol* provided = (*args)[i];
-                                symbol* expected = functionSymbol->arguments[i];
-                                
-                                if (!checkType(provided->type, expected->type)) {
-                                    yyerror("Type mismatch in argument " + to_string(i+1) + 
-                                            " of function " + $1->location->name);
-                                }
-                        }
-                        }
                         
                     }
                     | postfix_expression '.' IDENTIFIER {
-                        if(!($1->addr->type->base.substr(0,6)!="struct") || !($1->addr->type->base.substr(0,5)!="union")){
-                        symbolTable* structUnionTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;  
+                        if(!($1->addr->type->base.substr(0,6)!="struct") || !($1->addr->type->base.substr(0,5)!="union"))
+                        symbolTable* structUnionTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
+                      
                         if(!structUnionTable->lookupFordeclaration($3->name)){
-                            yyerror($3->name+ " is not a member of " + $1->addr->type->base);
+                            yyerror($3->name + " is not a member of " + $1->addr->type->base);
                         }
                         else{
                         $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
@@ -166,6 +147,7 @@ postfix_expression  : primary_expression {
                         $$->location = $1->addr;  
                         $$->type = $1->addr->type;  
                         $$->addr = $$->location;   
+                        
                         }
                         }
                     }
@@ -173,10 +155,14 @@ postfix_expression  : primary_expression {
                     | postfix_expression INC_OP {
                         $$ = new A();   
                         $$->location = symbolTable::gentemp($1->location->type);    
+                        emit("=", $$->location->name, $1->location->name);    
+                        emit("+", $1->location->name, $1->location->name, "1");  
                     }
                     | postfix_expression DEC_OP {
                         $$ = new A();   
                         $$->location = symbolTable::gentemp($1->location->type);   
+                        emit("=", $$->location->name, $1->location->name);    
+                        emit("-", $1->location->name, $1->location->name, "1");   
                     }
                     | '(' type_name ')' '{' initializer_list '}' {}
                     | '(' type_name ')' '{' initializer_list ',' '}' {}
@@ -203,9 +189,11 @@ argument_expression_list    : assignment_expression {
 
 unary_expression    : postfix_expression { $$ = $1; } 
                     | INC_OP unary_expression {
+                        emit("+", $2->location->name, $2->location->name, "1");  
                         $$ = $2;    
                     }
                     | DEC_OP unary_expression {
+                        emit("-", $2->location->name, $2->location->name, "1");  
                         $$ = $2;
                     }
                     | unary_operator cast_expression {
@@ -213,6 +201,7 @@ unary_expression    : postfix_expression { $$ = $1; }
                         if ($1 == '&') {
                             $$->location = symbolTable::gentemp(new typeSymbol("ptr")); 
                             $$->location->type->arrType = $2->location->type;
+                            emit("= &", $$->location->name, $2->location->name); 
                         }
                         else if ($1 == '*') {
                             $$->arrType = "ptr";
@@ -222,12 +211,15 @@ unary_expression    : postfix_expression { $$ = $1; }
                         else if ($1 == '+') $$ = $2;
                         else if ($1 == '-') {
                             $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                            emit("= -", $$->location->name, $2->location->name); 
                         }
                         else if ($1 == '~')  {
                             $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                            emit("= ~", $$->location->name, $2->location->name); 
                         }
                         else if ($1 == '!') {
                             $$->location = symbolTable::gentemp(new typeSymbol($2->location->type->base)); 
+                            emit("= !", $$->location->name, $2->location->name); 
                         }
                     }
                     | SIZEOF unary_expression {}
@@ -235,10 +227,10 @@ unary_expression    : postfix_expression { $$ = $1; }
                     ;
 
 unary_operator      : '&' {$$ = '&';}
-                    | '*'  {$$ = '*';}
-                    | '+'      {$$ = '+';}
-                    | '-'     {$$ = '-';}
-                    | '~'     {$$ = '~';}
+                    | '*' {$$ = '*';}
+                    | '+' {$$ = '+';}
+                    | '-' {$$ = '-';}
+                    | '~' {$$ = '~';}
                     | '!' {$$ = '!';}
                     ;
 
@@ -256,7 +248,6 @@ multiplicative_expression : cast_expression {
                             }
                             else if($1->arrType == "ptr") {
                                 $$->addr = $1->addr; 
-                                
                             }
                             else {$$->addr = $1->location;} 
                           }
@@ -264,6 +255,7 @@ multiplicative_expression : cast_expression {
                             if (checkType($1->addr, $3->location)) {
                                 $$ = new E();
                                 $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                                emit("*", $$->addr->name, $1->addr->name, $3->location->name); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -273,6 +265,7 @@ multiplicative_expression : cast_expression {
                             if (checkType($1->addr, $3->location)) {
                                 $$ = new E();
                                 $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                                emit("/", $$->addr->name, $1->addr->name, $3->location->name); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -282,6 +275,7 @@ multiplicative_expression : cast_expression {
                             if ($1->addr->type->base=="int" && $3->location->type->base=="int") {
                                 $$ = new E();
                                 $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                                emit("%", $$->addr->name, $1->addr->name, $3->location->name); 
                             }
                             else {
                                 yyerror("Type must be of integral type");
@@ -294,6 +288,7 @@ additive_expression : multiplicative_expression { $$ = $1; }
                         if (checkType($1->addr, $3->addr)) {
                             $$ = new E();
                             $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                            emit("+", $$->addr->name, $1->addr->name, $3->addr->name); 
                         }
                         else {
                             yyerror("Type mismatch");
@@ -303,6 +298,7 @@ additive_expression : multiplicative_expression { $$ = $1; }
                         if (checkType($1->addr, $3->addr)) {
                             $$ = new E();
                             $$->addr = symbolTable::gentemp(new typeSymbol($1->addr->type->base)); 
+                            emit("-", $$->addr->name, $1->addr->name, $3->addr->name); 
                         }
                         else {
                             yyerror("Type mismatch");
@@ -315,6 +311,7 @@ shift_expression    : additive_expression {$$ = $1;}
                         if ($3->addr->type->base == "int") {
                             $$ = new E();
                             $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                            emit("<<", $$->addr->name, $1->addr->name, $3->addr->name); 
                         }
                         else {
                             yyerror("Type mismatch");
@@ -323,7 +320,8 @@ shift_expression    : additive_expression {$$ = $1;}
                     | shift_expression RIGHT_OP additive_expression {
                         if ($3->addr->type->base == "int") {
                             $$ = new E();
-                            $$->addr = symbolTable::gentemp(new typeSymbol("int"));
+                            $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
+                            emit(">>", $$->addr->name, $1->addr->name, $3->addr->name); 
                         }
                         else {
                             yyerror("Type mismatch");
@@ -511,19 +509,10 @@ assignment_expression   : conditional_expression {$$ = $1;}
                                  
                             }
                             else {
-                                if($1->addr->type->base.substr(0,4)=="enum" && globalSymbolTable->lookupFordeclaration($3->addr->name)){
-                        
-                        symbolTable* enumTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
-                        if(!enumTable->lookupFordeclarationOnlyInTable($3->addr->name)){
-                                yyerror("Type Mismatch");
+                                if(!checkType($3->addr->type,$1->addr->type)){
+                                    yyerror("Type mismatch");
+                                }
                             }
-                        }
-                        else{
-                        if(!checkType($3->addr->type,$1->addr->type)){
-                            yyerror("Type mismatch");
-                        }}
-        
-                        }
                         $$ = $3;
                         }
                         ;
@@ -571,19 +560,6 @@ init_declarator_list: init_declarator_list ',' init_declarator {}
 
 init_declarator : declarator {$$ = $1;} 
                 | declarator '=' initializer {
-                    if($1->type->base.substr(0,4)=="enum" && globalSymbolTable->lookupFordeclaration($3->name)){
-                        
-                        symbolTable* enumTable = globalSymbolTable->lookup($1->type->base)->nestedTable;
-                        if(!enumTable->lookupFordeclarationOnlyInTable($3->name)){
-                            yyerror("Type Mismatch");
-                        }
-                    }
-                    else{
-                    if(!checkType($1,$3)){
-                        yyerror("Type mismatch");
-                    }}
-                    if ($3->initValue != "") $1->initValue = $3->initValue;
-                    emit("=", $1->name, $3->name);
                     
                 }
                 ;
@@ -604,7 +580,6 @@ type_specifier  : VOID {data_type = "void";}
                 | SIGNED {}
                 | UNSIGNED {}
                 | struct_or_union_specifier {}
-                | enum_specifier {}
                 ;
 
 S1   : %empty {
@@ -666,79 +641,6 @@ struct_declarator
 S2  : %empty {
     data_type = "int";
 }
-enum_specifier
-	: enum '{' enumerator_list '}'
-	| enum direct_declarator S1 S2 change_table '{' enumerator_list '}' {
-        for(list<symbol>::iterator it = currentSymbolTable->table.begin(); it != currentSymbolTable->table.end();){
-            if((*it).name.substr(0,3)=="aux"){
-                it = currentSymbolTable->table.erase(it);
-            }
-            else{
-                it++;
-            }
-        }
-        switchTable(globalSymbolTable);
-        enumLastVal = 0;
-
-    }
-	| enum IDENTIFIER {
-        if(!globalSymbolTable->lookupFordeclaration(data_type+"("+$2->name+")")){
-            yyerror("struct/union not declared : " + $2->name);
-        }
-        data_type = data_type+"(" + $2->name + ")"; 
-    }
-	;
-
-enum :ENUM {data_type = "enum";}
-
-enumerator_list : enumerator {}
-                | enumerator_list ',' enumerator {}
-                ;
-enumerator  : IDENTIFIER {
-    if(currentSymbolTable->lookupForRedeclaration($1->name)){
-                            yyerror("Redeclaration of variable " + $1->name);
-                        }
-                        else{
-                            $1 = currentSymbolTable->lookup($1->name);
-                        }
-                        $1->update(new typeSymbol(data_type));
-                        $1->initValue = to_string(enumLastVal);
-                        enumLastVal++;
-                        currentSymbol = $1;
-                        if(globalSymbolTable->lookupForRedeclaration($1->name)){
-                            yyerror("Redeclaration of variable " + $1->name);
-                        }
-                        else{
-                            symbol* temp = globalSymbolTable->globalLookup($1->name);
-                            temp->initValue = $1->initValue;
-                            
-                        }
-}
-            | IDENTIFIER '=' constant_expression {
-                if($3->addr->type->base != "int"){
-                    yyerror("Enum member should be assigned to only INT");
-                }
-                if(currentSymbolTable->lookupForRedeclaration($1->name)){
-                            yyerror("Redeclaration of variable " + $1->name);
-                        }
-                        else{
-                            $1 = currentSymbolTable->lookup($1->name);
-                        }
-                        $1->update(new typeSymbol(data_type));
-                        $1->initValue = $3->addr->initValue;
-                        enumLastVal = atoi($1->initValue.c_str());
-                        enumLastVal++;
-                        currentSymbol = $1;
-                        if(globalSymbolTable->lookupForRedeclaration($1->name)){
-                            yyerror("Redeclaration of variable " + $1->name);
-                        }
-                        else{
-                            symbol* temp = globalSymbolTable->globalLookup($1->name);
-                            temp->initValue = $1->initValue;
-                            
-                        }
-            }
-            ;
 
 type_qualifier  : CONST {}
                 ;

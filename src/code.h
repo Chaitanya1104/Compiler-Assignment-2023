@@ -5,14 +5,21 @@
 #include <list>
 #include <map>
 #include <ostream>
+#include <cstdio>
+#include <cstdlib>
+#include <string>
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
 #define RESET   "\033[0m"
 #define RED     "\033[1;31m"
 using namespace std;
 
 class symbol;   
 class typeSymbol;   
-class symbolTable;     
-extern bool isCase;
+class symbolTable;
+class quad; 
+class quadList;        
 
 extern int yyparse();
 extern char* yytext;
@@ -69,6 +76,30 @@ class symbolTable {
     void print(std::ostream &out, int indentLevel = 0);   
 };
 
+class quad {
+    public:
+    string opcode; 
+    string arguement1;  
+    string arguement2;  
+    string result; 
+
+    quad(string res_, string arg1_, string op_ = "=", string arg2_ = ""); 
+    quad(string res_, int arg1_, string op_ = "=", string arg2_ = ""); 
+    quad(string res_, float arg1_, string op_ = "=", string arg2_ = ""); 
+
+    void print(std::ostream &out = std::cout) const;   
+};
+
+class quadList{
+    public:
+    vector <quad> array;    
+    void print(std::ostream &out = std::cout);  
+};
+
+void emit(string opcode, string res, string arg1 = "", string arg2 = ""); 
+void emit(string opcode, string res, int arg1, string arg2 = ""); 
+void emit(string opcode, string res, float arg1, string arg2 = ""); 
+
 class A {
     public:
     string arrType; 
@@ -88,6 +119,7 @@ symbol* convType(symbol* s, string t);
 
 extern symbolTable *currentSymbolTable;
 extern symbolTable *globalSymbolTable;
+extern quadList quadTable;
 extern string data_type;
 extern int SymbolTableCount;
 extern string blockName;
