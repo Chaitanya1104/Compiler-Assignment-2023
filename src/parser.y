@@ -91,7 +91,7 @@ primary_expression  : IDENTIFIER    {
                     | LITERAL       {
                         $$ = new E();  
                         $$->addr = symbolTable::gentemp(new typeSymbol("ptr"), $1);
-                        $$->addr->type->arrType = new typeSymbol("char");
+                        $$->addr->type->arr_or_pointer = "char";
                     }
                     | '(' expression ')' { $$ = $2; } 
                     ;
@@ -118,23 +118,43 @@ postfix_expression  : primary_expression {
                     }
                     | postfix_expression '[' expression ']' {
                         $$ = new A();   
-                        $$->type = $1->type->arrType;   
+                        $$->type = decodeType($1->type->arr_or_pointer);   
                         $$->location = $1->location;  
                         $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
                         $$->arrType = "arr"; 
+
+                        if ($1->type != NULL && $1->type->base == "arr") {
+                            int declaredSize = $1->type->width;
+                            if (declaredSize > 0) {
+                                const string &indexLiteral = $3->addr->initValue;
+                                if (!indexLiteral.empty() && indexLiteral != "-") {
+                                    bool numeric = true;
+                                    if (numeric) {
+                                        int indexValue = atoi(indexLiteral.c_str());
+                                        if (indexValue < 0 || indexValue >= declaredSize) {
+                                            yyerror("Array index " + to_string(indexValue) + " out of bounds for " + $1->location->name + " with size " + to_string(declaredSize));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         if ($1->arrType == "arr") { 
                             symbol* temp = symbolTable::gentemp(new typeSymbol("int")); 
                             int sz = sizeOfType($$->type); 
+                            emit("*", temp->name, $3->addr->name, convIntToStr(sz)); 
+                            emit("+", $$->addr->name, $1->addr->name, temp->name); 
                         }
                         else {
                             int sz = sizeOfType($$->type);  
+                            emit("*", $$->addr->name, $3->addr->name, convIntToStr(sz)); 
                         }
                     }
                     | postfix_expression '(' argument_expression_list_opt ')' {
                         
                     }
                     | postfix_expression '.' IDENTIFIER {
-                        if(!($1->addr->type->base.substr(0,6)!="struct") || !($1->addr->type->base.substr(0,5)!="union"))
+                        if(!($1->addr->type->base.substr(0,6)!="struct"))
                         symbolTable* structUnionTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
                       
                         if(!structUnionTable->lookupFordeclaration($3->name)){
@@ -148,7 +168,6 @@ postfix_expression  : primary_expression {
                         $$->type = $1->addr->type;  
                         $$->addr = $$->location;   
                         
-                        }
                         }
                     }
                     | postfix_expression PTR_OP IDENTIFIER {}
@@ -200,12 +219,12 @@ unary_expression    : postfix_expression { $$ = $1; }
                         $$ = new A();
                         if ($1 == '&') {
                             $$->location = symbolTable::gentemp(new typeSymbol("ptr")); 
-                            $$->location->type->arrType = $2->location->type;
+                            $$->location->type->arr_or_pointer = encodeType($2->location->type);
                             emit("= &", $$->location->name, $2->location->name); 
                         }
                         else if ($1 == '*') {
                             $$->arrType = "ptr";
-                            $$->addr = symbolTable::gentemp($2->location->type->arrType); 
+                            $$->addr = symbolTable::gentemp(decodeType($2->location->type->arr_or_pointer)); 
                             $$->location = $2->location;   
                         }
                         else if ($1 == '+') $$ = $2;
@@ -494,26 +513,28 @@ C: %empty { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto",
 
 assignment_expression   : conditional_expression {$$ = $1;} 
                         | unary_expression assignment_operator assignment_expression {
-                        
                             if ($1->arrType == "arr") { 
-                                if(checkType($3->addr->type,$1->addr->type)) 
+                                if(checkType($3->addr->type,$1->addr->type)) {
+                                    emit("[]=", $1->location->name, $1->addr->name, $3->addr->name); 
+                                }
                                 else{
                                     yyerror("Type mismatch");
                                 }
                             }
                             else if ($1->arrType == "ptr"){
-                                if(checkType($3->addr->type,$1->addr->type))  
+                                if(checkType($3->addr->type,$1->addr->type)){
+                                    emit("*=", $1->location->name, $3->addr->name); 
+                                }  
                                 else{
                                     yyerror("Type mismatch");
-                                }
-                                 
+                                }    
                             }
                             else {
                                 if(!checkType($3->addr->type,$1->addr->type)){
                                     yyerror("Type mismatch");
                                 }
                             }
-                        $$ = $3;
+                         $$ = $3;
                         }
                         ;
 
@@ -646,9 +667,7 @@ type_qualifier  : CONST {}
                 ;
 
 declarator  : pointer direct_declarator {
-                typeSymbol* t = $1;
-                while(t->arrType != NULL) t = t->arrType;
-                t->arrType = $2->type;
+                $1->arr_or_pointer = encodeType($2->type);
                 $$ = $2->update($1);
             }
             | direct_declarator {}
@@ -669,37 +688,24 @@ direct_declarator   : IDENTIFIER {
                     | direct_declarator '[' type_qualifier_list assignment_expression ']' {}
                     | direct_declarator '[' type_qualifier_list ']' {} 
                     | direct_declarator '[' assignment_expression ']' {
-                        typeSymbol* t = $1->type;
-                        typeSymbol* prev = NULL;
-                        while(t->base == "arr") {
-                            prev = t;
-                            t = t->arrType;
-                        }
-                        if (prev == NULL) {
-                            int temp = atoi($3->addr->initValue.c_str());
-                            typeSymbol* tp = new typeSymbol("arr", $1->type, temp);
-                            $$ = $1->update(tp);
+                        if ($1->type->base == "arr") {
+                            yyerror("Multi-dimensional arrays are not supported");
+                            $$ = $1;
                         }
                         else {
                             int temp = atoi($3->addr->initValue.c_str());
-                            prev->arrType = new typeSymbol("arr", t, temp);
-                            $$ = $1->update($1->type);
+                            typeSymbol* tp = new typeSymbol("arr", encodeType($1->type), temp);
+                            $$ = $1->update(tp);
                         }
                     }
                     | direct_declarator '[' ']' {
-                        typeSymbol* t = $1->type;
-                        typeSymbol* prev = NULL;
-                        while(t->base == "arr") {
-                            prev = t;
-                            t = t->arrType;
-                        }
-                        if (prev == NULL) {
-                            typeSymbol* tp = new typeSymbol("arr", $1->type, 0);
-                            $$ = $1->update(tp);
+                        if ($1->type->base == "arr") {
+                            yyerror("Multi-dimensional arrays are not supported");
+                            $$ = $1;
                         }
                         else {
-                            prev->arrType = new typeSymbol("arr", t, 0);
-                            $$ = $1->update($1->type);
+                            typeSymbol* tp = new typeSymbol("arr", encodeType($1->type), 0);
+                            $$ = $1->update(tp);
                         }
                     }
                     | direct_declarator '[' STATIC type_qualifier_list assignment_expression ']' {}
@@ -741,8 +747,10 @@ type_qualifier_list_opt : type_qualifier_list {}
                         | %empty {}
                         ;
 
-pointer : '*' type_qualifier_list_opt {$$ =  new typeSymbol("ptr");}
-        | '*' type_qualifier_list_opt pointer {$$ = new typeSymbol("ptr", $3);}
+pointer : '*' type_qualifier_list_opt {
+            $$ =  new typeSymbol("ptr");
+        }
+        | '*' type_qualifier_list_opt pointer { }
         ;
 
 type_qualifier_list : type_qualifier {}

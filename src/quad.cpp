@@ -20,6 +20,10 @@ void quad::print(std::ostream &out) const
         out << result << " = " << arguement1;
     else if (opcode == "*=") 
         out << "*" << result << " = " << arguement1;
+    else if (opcode == "[]=") 
+        out << result << "[" << arguement1 << "]"  << " = " << arguement2;
+    else if (opcode == "=[]") 
+        out << result << " = " << arguement1 << "[" << arguement2 << "]";
     else if (opcode == "+" || opcode == "-" || opcode == "*" || opcode == "/" || opcode == "%" || opcode == "^" || opcode == "|" || opcode == "&" || opcode == "<<" || opcode == ">>") 
         out << result << " = " << arguement1 << " " << opcode << " " << arguement2;
     else if (opcode == "==" || opcode == "!=" || opcode == "<" || opcode == ">" || opcode == "<=" || opcode == ">=") 

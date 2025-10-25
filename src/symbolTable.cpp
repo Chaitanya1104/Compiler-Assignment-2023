@@ -4,7 +4,7 @@ using namespace std;
 
 extern symbolTable *globalSymbolTable;
 
-typeSymbol::typeSymbol(string base_, typeSymbol *arrType_, int width_) : base(base_), width(width_), arrType(arrType_) {}
+typeSymbol::typeSymbol(string base_, string arr_or_pointer_, int width_) : base(base_), width(width_), arr_or_pointer(arr_or_pointer_) {}
 
 string printType(typeSymbol *t)
 {
@@ -13,34 +13,63 @@ string printType(typeSymbol *t)
     else if (t->base == "void" || t->base == "char" || t->base == "int" || t->base == "float" || t->base == "block" || t->base == "func" || t->base == "struct" || t->base == "union" || t->base == "enum" || t->base.substr(0,6)=="struct" || t->base.substr(0,5)=="union" || t->base.substr(0,4)=="enum")
         return t->base;
     else if (t->base == "ptr")
-        return "ptr(" + printType(t->arrType) + ")";
+        return "ptr(" + t->arr_or_pointer + ")";
     else if (t->base == "arr")
-        return "arr(" + convIntToStr(t->width) + ", " + printType(t->arrType) + ")";
+        return "arr(" + convIntToStr(t->width) + ", " + t->arr_or_pointer + ")";
     else
         return "unknown";
 }
 
-
-int sizeOfType(typeSymbol *t)
+static int sizeOfBaseType(const string &base)
 {
-    if (t->base == "void")
+    if (base == "void")
         return 0;
-    else if (t->base == "char")
+    else if (base == "char")
         return 1;
-    else if (t->base == "int")
+    else if (base == "int")
         return 4;
-    else if (t->base == "ptr")
-        return 4;
-    else if (t->base == "float")
+    else if (base == "float")
         return 8;
-    else if (t->base == "arr")
-        return t->width * sizeOfType(t->arrType);
-    else if (t->base == "func")
-        return 0;
+    else if (base == "ptr")
+        return 4;
+    else if (base.rfind("ptr:", 0) == 0)
+        return 4;
     else
         return 0;
 }
 
+int sizeOfType(typeSymbol *t)
+{
+    if (t == NULL)
+        return 0;
+
+    if (t->base == "void")
+        return 0;
+    else if (t->base == "ptr")
+        return 4;
+    else if (t->base == "arr")
+        return t->width * sizeOfBaseType(t->arr_or_pointer);
+    else if (t->base == "func")
+        return 0;
+    else
+        return sizeOfBaseType(t->base);
+}
+
+string encodeType(typeSymbol *t)
+{
+    if (t == NULL)
+        return "";
+    if (t->base == "ptr")
+        return "ptr:" + t->arr_or_pointer;
+    return t->base;
+}
+
+typeSymbol *decodeType(const string &repr)
+{
+    if (repr.rfind("ptr:", 0) == 0)
+        return new typeSymbol("ptr", repr.substr(4));
+    return new typeSymbol(repr);
+}
 
 symbol *convType(symbol *s, string t)
 {
@@ -95,13 +124,17 @@ bool checkType(typeSymbol *t1, typeSymbol *t2)
         return false;
     }
 
-    return checkType(t1->arrType, t2->arrType);
+    if ((t1->base == "arr" || t1->base == "ptr") && t1->arr_or_pointer != t2->arr_or_pointer) {
+        return false;
+    }
+
+    return true;
 }
 
 
-symbol::symbol(string name_, string type_, typeSymbol *arrType, int width) : name(name_), initValue("-"), offset(0), nestedTable(NULL)
+symbol::symbol(string name_, string type_, string arr_or_pointer, int width) : name(name_), initValue("-"), offset(0), nestedTable(NULL)
 {
-    type = new typeSymbol(type_, arrType, width);
+    type = new typeSymbol(type_, arr_or_pointer, width);
     size = sizeOfType(type);
     arguments = {};
 }

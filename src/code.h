@@ -42,7 +42,7 @@ class symbol {
         return arguments.size();
     }
 
-    symbol(string name_, string type_ = "int", typeSymbol* arrType = NULL, int width = 0); 
+    symbol(string name_, string type_ = "int", string arr_or_pointer = "", int width = 0); 
     symbol* update(typeSymbol* t); 
 };
 
@@ -50,9 +50,9 @@ class typeSymbol {
     public:
     string base;   
     int width; 
-    typeSymbol* arrType;  
+    string arr_or_pointer;  
 
-    typeSymbol(string base_, typeSymbol* arrType_ = NULL, int width_ = 1); 
+    typeSymbol(string base_, string arr_or_pointer_ = "", int width_ = 1); 
 };
 
 class symbolTable {
@@ -131,4 +131,7 @@ void switchTable(symbolTable* newTable);
 int sizeOfType(typeSymbol* t); 
 
 void print_symbol_table(std::ostream &out);
+
+std::string encodeType(typeSymbol* t);
+typeSymbol* decodeType(const std::string &repr);
 #endif
