@@ -254,13 +254,13 @@ bool symbolTable::lookupFordeclaration(string name)
 
 symbol *symbolTable::gentemp(typeSymbol *t, string initValue)
 {
-    string name = "aux" + convIntToStr(currentSymbolTable->count++);
+    string name = "temp" + convIntToStr(currentSymbolTable->count++);
     symbol *sym = new symbol(name);
     sym->type = t;
     sym->initValue = initValue;
     sym->size = sizeOfType(t);
-    currentSymbolTable->table.push_back(*sym);
-    return &(currentSymbolTable->table.back());
+    // currentSymbolTable->table.push_back(*sym);
+    return sym;
 }
 
 void symbolTable::print(ostream &out, int indentLevel)
@@ -272,7 +272,7 @@ void symbolTable::print(ostream &out, int indentLevel)
     const int width_type = 24;
     const int width_nested = 22;
 
-    const int total_width = width_num + width_name + width_type + width_nested + 5; // 5 for 4 pipes and 1 newline
+    const int total_width = width_num + width_name + width_type + width_nested + 5; 
 
     auto drawLine = [&](char left, char fill, char mid, char right) {
         out << indent << left

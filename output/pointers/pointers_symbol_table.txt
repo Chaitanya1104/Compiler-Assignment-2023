@@ -13,11 +13,7 @@
   +----+------------------------+------------------------+----------------------+
   | 1  | return                 | int                    | NULL                 |
   | 2  | a                      | int                    | NULL                 |
-  | 3  | aux0                   | int                    | NULL                 |
-  | 4  | p                      | ptr(int)               | NULL                 |
-  | 5  | aux1                   | ptr(int)               | NULL                 |
-  | 6  | printf                 | int                    | NULL                 |
-  | 7  | aux2                   | ptr(char)              | NULL                 |
-  | 8  | aux3                   | int                    | NULL                 |
+  | 3  | p                      | ptr(int)               | NULL                 |
+  | 4  | printf                 | int                    | NULL                 |
   +----+------------------------+------------------------+----------------------+
 

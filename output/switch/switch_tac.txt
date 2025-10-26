@@ -1,23 +1,31 @@
 ===========================================================================
     <<< Intermediate TAC Output >>>
 ===========================================================================
-0   :    Unknown Operator
-1   :    aux0 = 1
-2   :    Unknown Operator
-3   :    aux0 = 1
-4   :    if var == aux0 goto 6
-5   :    Unknown Operator
-6   :    Unknown Operator
-7   :    aux2 = 2
-8   :    if var == aux2 goto 10
-9   :    Unknown Operator
-10  :    Unknown Operator
-11  :    aux4 = 3
-12  :    if var == aux4 goto 14
-13  :    Unknown Operator
-14  :    Unknown Operator
-15  :    Unknown Operator
-16  :    aux1 = 0
+0   :    main: 
+1   :    temp0 = 1
+2   :    main.$0: 
+3   :    temp0 = 1
+4   :    if var == temp0 goto 6
+5   :    goto 8
+6   :    param temp1
+7   :    temp2 = call printf, 1
+8   :    goto 24
+9   :    temp3 = 2
+10  :    if var == temp3 goto 12
+11  :    goto 14
+12  :    param temp4
+13  :    temp5 = call printf, 1
+14  :    goto 24
+15  :    temp6 = 3
+16  :    if var == temp6 goto 18
+17  :    goto 20
+18  :    param temp7
+19  :    temp8 = call printf, 1
+20  :    goto 24
+21  :    param temp9
+22  :    temp10 = call printf, 1
+23  :    goto 24
+24  :    temp1 = 0
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

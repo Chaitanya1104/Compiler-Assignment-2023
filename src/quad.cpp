@@ -18,6 +18,13 @@ void quad::print(std::ostream &out) const
         out << result << "[" << arguement1 << "]"  << " = " << arguement2;
     else if (opcode == "=[]") 
         out << result << " = " << arguement1 << "[" << arguement2 << "]";
+    else if (opcode == "goto" || opcode == "param" || opcode == "return")
+        out << opcode << " " << result;
+    else if (opcode == "call") 
+        out << result << " = "
+            << "call " << arguement1 << ", " << arguement2;
+    else if (opcode == "label") 
+        out << result << ": ";
     else if (opcode == "+" || opcode == "-" || opcode == "*" || opcode == "/" || opcode == "%" || opcode == "^" || opcode == "|" || opcode == "&" || opcode == "<<" || opcode == ">>") 
         out << result << " = " << arguement1 << " " << opcode << " " << arguement2;
     else if (opcode == "==" || opcode == "!=" || opcode == "<" || opcode == ">" || opcode == "<=" || opcode == ">=") 
@@ -31,11 +38,9 @@ void quad::print(std::ostream &out) const
 void quadList::print(std::ostream &out)
 {
     string separator(75, '=');
-
     out << separator << endl;
     out << "    <<< Intermediate TAC Output >>>" << endl;
     out << separator << endl;
-
     int cnt = 0;
     for (vector<quad>::iterator it = this->array.begin(); it != this->array.end(); it++, cnt++) // Iterate through quads
     {
@@ -43,7 +48,6 @@ void quadList::print(std::ostream &out)
         it->print(out);
         out << endl;
     }
-
     out << separator << endl;
     out << "         <<< End of TAC >>>" << endl;
     out << separator << endl;

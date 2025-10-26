@@ -1,13 +1,19 @@
 ===========================================================================
     <<< Intermediate TAC Output >>>
 ===========================================================================
-0   :    Unknown Operator
-1   :    Unknown Operator
-2   :    aux0 = 13
-3   :    s1.myNum = aux0
-4   :    aux1 = 'B'
-5   :    s1.myLetter = aux1
-6   :    aux4 = 0
+0   :    Global.struct$myStructure: 
+1   :    main: 
+2   :    temp0 = 13
+3   :    s1.myNum = temp0
+4   :    temp1 = 'B'
+5   :    s1.myLetter = temp1
+6   :    param temp2
+7   :    param s1.myNum
+8   :    temp3 = call printf, 2
+9   :    param temp4
+10  :    param s1.myLetter
+11  :    temp5 = call printf, 2
+12  :    temp6 = 0
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

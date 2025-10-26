@@ -1,12 +1,20 @@
 ===========================================================================
     <<< Intermediate TAC Output >>>
 ===========================================================================
-0   :    Unknown Operator
-1   :    aux0 = 0
-2   :    aux1 = count
+0   :    fun: 
+1   :    temp0 = 0
+2   :    temp1 = count
 3   :    count = count + 1
-4   :    Unknown Operator
-5   :    aux2 = 0
+4   :    main: 
+5   :    temp1 = call fun, 0
+6   :    param temp0
+7   :    param temp1
+8   :    temp2 = call printf, 2
+9   :    temp4 = call fun, 0
+10  :    param temp3
+11  :    param temp4
+12  :    temp5 = call printf, 2
+13  :    temp6 = 0
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

@@ -151,7 +151,41 @@ postfix_expression  : primary_expression {
                         }
                     }
                     | postfix_expression '(' argument_expression_list_opt ')' {
-                        
+                        $$ = new A();   
+                        $$->location = symbolTable::gentemp($1->type);
+                        vector<symbol*> *args = $3;
+                        if($1->location->name!="printf" && $1->location->name!="scanf" && $1->location->name!="malloc"){
+                            symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
+                            if (args->size() != functionSymbol->getArgumentCount() ) {
+                                yyerror("Function " + $1->location->name + 
+                                        " called with wrong number of arguments");
+                            }
+                            for (size_t i = 0; i < min(args->size(), functionSymbol->arguments.size()); i++) {
+                                    symbol* provided = (*args)[i];
+                                    symbol* expected = functionSymbol->arguments[i];
+                                    
+                                    if (!checkType(provided->type, expected->type)) {
+                                        yyerror("Type mismatch in argument " + to_string(i+1) + 
+                                                " of function " + $1->location->name);
+                                    }
+                            }
+                        }
+                        for (auto it = args->begin(); it != args->end(); ++it) {
+                            emit("param", (*it)->name);
+                        }
+                        emit("call", $$->location->name, $1->location->name, convIntToStr(args->size())); 
+                        if($1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "malloc"){
+                            if(args->size()>0){
+                                if(args->front()->type->base != "ptr"){
+                                    yyerror("printf or scanf expects first argument of type char*");
+                                }
+                                else{
+                                    if(args->front()->type->arr_or_pointer != "char"){
+                                        yyerror("printf or scanf expects first argument of type char*");
+                                    }
+                                }
+                            }
+                        }
                     }
                     | postfix_expression '.' IDENTIFIER {
                         if(!($1->addr->type->base.substr(0,6)!="struct")){
@@ -160,13 +194,13 @@ postfix_expression  : primary_expression {
                                 yyerror($3->name + " is not a member of " + $1->addr->type->base);
                             }
                             else{
-                            $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
-                            $1->addr->type = structTable->lookup($3->name)->type;
-                            $$ = new A();   
-                            $$->location = $1->addr;  
-                            $$->type = $1->addr->type;  
-                            $$->addr = $$->location;   
-                        }
+                                $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
+                                $1->addr->type = structTable->lookup($3->name)->type;
+                                $$ = new A();   
+                                $$->location = $1->addr;  
+                                $$->type = $1->addr->type;  
+                                $$->addr = $$->location;   
+                            }
                         }
                     }
                     | postfix_expression PTR_OP IDENTIFIER {}
@@ -575,8 +609,6 @@ expression  : assignment_expression {$$ = $1;}
 constant_expression : conditional_expression {$$ = $1;}
                     ;
 
-
-
 declaration : declaration_specifiers init_declarator_list ';' {}
             | declaration_specifiers ';' {}
             | error ';' {
@@ -878,14 +910,18 @@ block_item_list_opt : block_item_list { $$ = $1;}
                     | %empty { $$ = new S();}
                     ;
 
-block_item_list : block_item { }
+block_item_list : block_item { $$ = $1; }
                 | block_item_list M block_item {
-                
+                    $$ = $3;
+                    $$->breakList = merge($1->breakList,$3->breakList);
+                    $$->continueList = merge($1->continueList,$3->continueList);
+                    
+                    backpatch($1->nextList, $2);
                 }
                 ;
 
-block_item  : declaration { }
-            | statement { }
+block_item  : declaration { $$ = new S();}
+            | statement { $$ = $1;}
             | error '}' { 
                 yyclearin;  
             }
@@ -1023,17 +1059,17 @@ iteration_statement : WHILE W '(' X change_table M expression ')' M loop_stateme
                         backpatch($15->breakList,nextinstr());
                         backpatch($15->continueList,$9);
                     }
-                    | UNTIL U '(' X change_table M expression_statement ')' M loop_statement {
+                    | UNTIL U '(' X change_table M expression_statement ')' M '{' loop_statement '}' {
                         $$=new S();
                         convIntToBool($7);
                         backpatch($7->falseList,$9);
-                        backpatch($10->nextList,$6);
+                        backpatch($11->nextList,$6);
                         emit("goto",convIntToStr($6));
                         $$->nextList = $7->trueList;
                         blockName = "";
                         switchTable(currentSymbolTable->parent);
-                        backpatch($10->breakList,nextinstr());
-                        backpatch($10->continueList,$6);
+                        backpatch($11->breakList,nextinstr());
+                        backpatch($11->continueList,$6);
                     }
                     ;
 
@@ -1097,6 +1133,7 @@ jump_statement  : GOTO IDENTIFIER  ';' {
                         if(currentFunctionReturn!="void")yyerror("Function should return "+currentFunctionReturn);
                         else yyerror("Cannot return a value from a void function");
                     }
+                    $$ = new S();
                 }
                 | RETURN ';' {
                     symbolTable* tempSymbolTable = currentSymbolTable;
@@ -1108,6 +1145,7 @@ jump_statement  : GOTO IDENTIFIER  ';' {
                     if(currentFunctionReturn != "void"){
                         yyerror("Non-void function should return a value");
                     }
+                    $$ = new S();
                 }
                 ;
 

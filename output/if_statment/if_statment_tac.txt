@@ -1,29 +1,41 @@
 ===========================================================================
     <<< Intermediate TAC Output >>>
 ===========================================================================
-0   :    Unknown Operator
-1   :    aux0 = 4
-2   :    aux1 = 2
-3   :    aux2 = n % aux1
-4   :    aux3 = 0
-5   :    if aux2 == aux3 goto 7
-6   :    Unknown Operator
-7   :    Unknown Operator
-8   :    Unknown Operator
-9   :    aux4 = 2
-10  :    aux5 = n % aux4
-11  :    aux6 = 0
-12  :    if aux5 != aux6 goto 14
-13  :    Unknown Operator
-14  :    Unknown Operator
-15  :    Unknown Operator
-16  :    aux7 = 20
-17  :    aux8 = 18
-18  :    if x > y goto 20
-19  :    Unknown Operator
-20  :    Unknown Operator
-21  :    Unknown Operator
-22  :    aux9 = 0
+0   :    main: 
+1   :    temp0 = 4
+2   :    temp1 = 2
+3   :    temp2 = n % temp1
+4   :    temp3 = 0
+5   :    if temp2 == temp3 goto 7
+6   :    goto 12
+7   :    main.$0: 
+8   :    param temp0
+9   :    param n
+10  :    temp1 = call printf, 2
+11  :    goto 12
+12  :    temp4 = 2
+13  :    temp5 = n % temp4
+14  :    temp6 = 0
+15  :    if temp5 != temp6 goto 17
+16  :    goto 22
+17  :    main.$1: 
+18  :    param temp0
+19  :    param n
+20  :    temp1 = call printf, 2
+21  :    goto 26
+22  :    main.$2: 
+23  :    param temp0
+24  :    param n
+25  :    temp1 = call printf, 2
+26  :    temp7 = 20
+27  :    temp8 = 18
+28  :    if x > y goto 30
+29  :    goto 34
+30  :    main.$3: 
+31  :    param temp0
+32  :    temp1 = call printf, 1
+33  :    goto 34
+34  :    temp9 = 0
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

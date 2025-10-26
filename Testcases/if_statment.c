@@ -10,6 +10,9 @@ int main() {
 	if (n % 2 != 0) {
 		printf("%d is Odd", n);		
 	}
+	else{
+		printf("%d is Even", n);		
+	}
     int x = 20;
     int y = 18;
     if (x > y) {
