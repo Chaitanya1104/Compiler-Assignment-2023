@@ -80,43 +80,37 @@ extern int yydebug;
     AND_ASSIGN = 281,              /* AND_ASSIGN  */
     XOR_ASSIGN = 282,              /* XOR_ASSIGN  */
     OR_ASSIGN = 283,               /* OR_ASSIGN  */
-    TYPE_NAME = 284,               /* TYPE_NAME  */
-    TYPEDEF = 285,                 /* TYPEDEF  */
-    EXTERN = 286,                  /* EXTERN  */
-    STATIC = 287,                  /* STATIC  */
-    AUTO = 288,                    /* AUTO  */
-    REGISTER = 289,                /* REGISTER  */
-    CHAR = 290,                    /* CHAR  */
-    SHORT = 291,                   /* SHORT  */
-    INT = 292,                     /* INT  */
-    LONG = 293,                    /* LONG  */
-    SIGNED = 294,                  /* SIGNED  */
-    UNSIGNED = 295,                /* UNSIGNED  */
-    FLOAT = 296,                   /* FLOAT  */
-    DOUBLE = 297,                  /* DOUBLE  */
-    CONST = 298,                   /* CONST  */
-    VOLATILE = 299,                /* VOLATILE  */
-    VOID = 300,                    /* VOID  */
-    SIZEOF = 301,                  /* SIZEOF  */
-    STRUCT = 302,                  /* STRUCT  */
-    UNION = 303,                   /* UNION  */
-    ENUM = 304,                    /* ENUM  */
-    CLASS = 305,                   /* CLASS  */
-    ELLIPSIS = 306,                /* ELLIPSIS  */
-    CASE = 307,                    /* CASE  */
-    DEFAULT = 308,                 /* DEFAULT  */
-    IF = 309,                      /* IF  */
-    ELSE = 310,                    /* ELSE  */
-    SWITCH = 311,                  /* SWITCH  */
-    WHILE = 312,                   /* WHILE  */
-    DO = 313,                      /* DO  */
-    FOR = 314,                     /* FOR  */
-    GOTO = 315,                    /* GOTO  */
-    CONTINUE = 316,                /* CONTINUE  */
-    BREAK = 317,                   /* BREAK  */
-    RETURN = 318,                  /* RETURN  */
-    UNTIL = 319,                   /* UNTIL  */
-    THEN = 320                     /* THEN  */
+    EXTERN = 284,                  /* EXTERN  */
+    STATIC = 285,                  /* STATIC  */
+    AUTO = 286,                    /* AUTO  */
+    REGISTER = 287,                /* REGISTER  */
+    CHAR = 288,                    /* CHAR  */
+    SHORT = 289,                   /* SHORT  */
+    INT = 290,                     /* INT  */
+    LONG = 291,                    /* LONG  */
+    SIGNED = 292,                  /* SIGNED  */
+    UNSIGNED = 293,                /* UNSIGNED  */
+    FLOAT = 294,                   /* FLOAT  */
+    DOUBLE = 295,                  /* DOUBLE  */
+    CONST = 296,                   /* CONST  */
+    VOID = 297,                    /* VOID  */
+    SIZEOF = 298,                  /* SIZEOF  */
+    STRUCT = 299,                  /* STRUCT  */
+    ELLIPSIS = 300,                /* ELLIPSIS  */
+    CASE = 301,                    /* CASE  */
+    DEFAULT = 302,                 /* DEFAULT  */
+    IF = 303,                      /* IF  */
+    ELSE = 304,                    /* ELSE  */
+    SWITCH = 305,                  /* SWITCH  */
+    WHILE = 306,                   /* WHILE  */
+    DO = 307,                      /* DO  */
+    FOR = 308,                     /* FOR  */
+    GOTO = 309,                    /* GOTO  */
+    CONTINUE = 310,                /* CONTINUE  */
+    BREAK = 311,                   /* BREAK  */
+    RETURN = 312,                  /* RETURN  */
+    UNTIL = 313,                   /* UNTIL  */
+    THEN = 314                     /* THEN  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -125,7 +119,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 30 "./src/parser.y"
+#line 29 "./src/parser.y"
 
     int iValue;    
     char *sValue;  
@@ -138,7 +132,7 @@ union YYSTYPE
     char unary_op;  
     vector<symbol*>* params;  
 
-#line 142 "./bin/y.tab.hpp"
+#line 136 "./bin/y.tab.hpp"
 
 };
 typedef union YYSTYPE YYSTYPE;

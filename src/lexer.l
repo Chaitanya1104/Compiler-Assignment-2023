@@ -58,14 +58,12 @@ IS			(u|U|l|L)*
 "break"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(BREAK); }
 "case"          { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CASE); }
 "char"          { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CHAR); }
-"class"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CLASS); }
 "const"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONST); }
 "continue"      { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONTINUE); }
 "default"       { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DEFAULT); }
 "do"            { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DO); }
 "double"        { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DOUBLE); }
 "else"          { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ELSE); }
-"enum"          { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ENUM); }
 "extern"        { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(EXTERN); }
 "float"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FLOAT); }
 "for"           { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FOR); }
@@ -81,11 +79,9 @@ IS			(u|U|l|L)*
 "static"        { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STATIC); }
 "struct"        { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STRUCT); }
 "switch"        { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SWITCH); }
-"typedef"       { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(TYPEDEF); }
-"union"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNION); }
+"until"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNTIL); }
 "unsigned"      { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNSIGNED); }
 "void"          { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(VOID); }
-"volatile"      { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(VOLATILE); }
 "while"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(WHILE); }
 {L}({L}|{D})*   { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  yylval.symb = new symbol(yytext); return(IDENTIFIER);}
 -?0[xX]{H}+{IS}? { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }

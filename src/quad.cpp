@@ -4,15 +4,9 @@ using namespace std;
 
 quad::quad(string res, string arg1_, string operation, string arg2_) : result(res), arguement1(arg1_), opcode(operation), arguement2(arg2_) {}
 
-quad::quad(string res, int arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_)
-{
-    arguement1 = convIntToStr(arg1_);
-}
+quad::quad(string res, int arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convIntToStr(arg1_); }
 
-quad::quad(string res, float arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_)
-{
-    arguement1 = convFloatToStr(arg1_);
-}
+quad::quad(string res, float arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convFloatToStr(arg1_); }
 
 void quad::print(std::ostream &out) const
 {
@@ -71,4 +65,52 @@ void emit(string op, string result, float arguement1, string arguement2)
 {
     quad *q = new quad(result, arguement1, op, arguement2);
     quadTable.array.push_back(*q);
+}
+
+int nextinstr()
+{
+    return quadTable.array.size();
+}
+
+list<int> makelist(int i)
+{
+    list<int> l(1, i);
+    return l;
+}
+
+list<int> merge(list<int> &list1, list<int> &list2)
+{
+    list1.merge(list2);
+    return list1;
+}
+
+void backpatch(list<int> l, int address)
+{
+    string str = convIntToStr(address);
+    for (list<int>::iterator it = l.begin(); it != l.end(); it++) 
+    {
+        quadTable.array[*it].result = str;
+    }
+}
+
+string convIntToStr(int i)
+{
+    return to_string(i);
+}
+
+string convFloatToStr(float f)
+{
+    return to_string(f);
+}
+
+E *convIntToBool(E *expr)
+{
+    if (expr->exprType != "bool")
+    {
+        expr->falseList = makelist(nextinstr()); 
+        emit("==", expr->addr->name, "0");       
+        expr->trueList = makelist(nextinstr());  
+        emit("goto", "");                        
+    }
+    return expr;
 }

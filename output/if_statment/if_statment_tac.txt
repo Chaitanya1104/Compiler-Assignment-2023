@@ -1,0 +1,29 @@
+===========================================================================
+    <<< Intermediate TAC Output >>>
+===========================================================================
+0   :    Unknown Operator
+1   :    aux0 = 4
+2   :    aux1 = 2
+3   :    aux2 = n % aux1
+4   :    aux3 = 0
+5   :    if aux2 == aux3 goto 7
+6   :    Unknown Operator
+7   :    Unknown Operator
+8   :    Unknown Operator
+9   :    aux4 = 2
+10  :    aux5 = n % aux4
+11  :    aux6 = 0
+12  :    if aux5 != aux6 goto 14
+13  :    Unknown Operator
+14  :    Unknown Operator
+15  :    Unknown Operator
+16  :    aux7 = 20
+17  :    aux8 = 18
+18  :    if x > y goto 20
+19  :    Unknown Operator
+20  :    Unknown Operator
+21  :    Unknown Operator
+22  :    aux9 = 0
+===========================================================================
+         <<< End of TAC >>>
+===========================================================================

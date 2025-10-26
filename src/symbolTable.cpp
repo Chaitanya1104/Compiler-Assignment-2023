@@ -2,8 +2,6 @@
 #include <iomanip>
 using namespace std;
 
-extern symbolTable *globalSymbolTable;
-
 typeSymbol::typeSymbol(string base_, string arr_or_pointer_, int width_) : base(base_), width(width_), arr_or_pointer(arr_or_pointer_) {}
 
 string printType(typeSymbol *t)
@@ -42,15 +40,12 @@ int sizeOfType(typeSymbol *t)
 {
     if (t == NULL)
         return 0;
-
     if (t->base == "void")
         return 0;
     else if (t->base == "ptr")
         return 4;
     else if (t->base == "arr")
         return t->width * sizeOfBaseType(t->arr_or_pointer);
-    else if (t->base == "func")
-        return 0;
     else
         return sizeOfBaseType(t->base);
 }
@@ -74,15 +69,16 @@ typeSymbol *decodeType(const string &repr)
 symbol *convType(symbol *s, string t)
 {
     symbol *temp = symbolTable::gentemp(new typeSymbol(t));
-
     if (s->type->base == "float")
     {
         if (t == "int")
         {
+            emit("=", temp->name, "float2int(" + s->name + ")");
             return temp;
         }
         else if (t == "char")
         {
+            emit("=", temp->name, "float2char(" + s->name + ")");
             return temp;
         }
         return s;
@@ -91,10 +87,12 @@ symbol *convType(symbol *s, string t)
     {
         if (t == "float")
         {
+            emit("=", temp->name, "int2float(" + s->name + ")");
             return temp;
         }
         else if (t == "char")
         {
+            emit("=", temp->name, "int2char(" + s->name + ")");
             return temp;
         }
         return s;
@@ -103,10 +101,12 @@ symbol *convType(symbol *s, string t)
     {
         if (t == "float")
         {
+            emit("=", temp->name, "char2float(" + s->name + ")");
             return temp;
         }
         else if (t == "int")
         {
+            emit("=", temp->name, "char2int(" + s->name + ")");
             return temp;
         }
         return s;
@@ -350,6 +350,20 @@ void symbolTable::update()
     {
         (*iter)->update();
     }
+}
+
+E *convBoolToInt(E *expr)
+{
+    if (expr->exprType == "bool")
+    {
+        expr->addr = symbolTable::gentemp(new typeSymbol("int"));
+        backpatch(expr->trueList, nextinstr());
+        emit("=", expr->addr->name, "true");
+        emit("goto", convIntToStr(nextinstr() + 1));
+        backpatch(expr->falseList, nextinstr());
+        emit("=", expr->addr->name, "false");
+    }
+    return expr;
 }
 
 void switchTable(symbolTable *newTable)

@@ -23,6 +23,12 @@ class quadList;
 
 extern int yyparse();
 extern char* yytext;
+extern symbolTable *currentSymbolTable;
+extern symbolTable *globalSymbolTable;
+extern quadList quadTable;
+extern string data_type;
+extern int SymbolTableCount;
+extern string blockName;
 
 class symbol {
     public:
@@ -63,9 +69,7 @@ class symbolTable {
     symbolTable* parent;    
     map<string,int> labelList;
     map<string,int> gotoList;
-
     symbolTable(string name_ = "NULL");  
-
     symbol* globalLookup(string name);
     symbol* lookup(string name);    
     bool lookupForRedeclaration(string name);
@@ -82,7 +86,6 @@ class quad {
     string arguement1;  
     string arguement2;  
     string result; 
-
     quad(string res_, string arg1_, string op_ = "=", string arg2_ = ""); 
     quad(string res_, int arg1_, string op_ = "=", string arg2_ = ""); 
     quad(string res_, float arg1_, string op_ = "=", string arg2_ = ""); 
@@ -99,10 +102,14 @@ class quadList{
 void emit(string opcode, string res, string arg1 = "", string arg2 = ""); 
 void emit(string opcode, string res, int arg1, string arg2 = ""); 
 void emit(string opcode, string res, float arg1, string arg2 = ""); 
+int nextinstr();
+list<int> makelist(int i); 
+list<int> merge(list<int> &p1, list <int> &p2); 
+void backpatch(list<int> p, int i); 
 
 class A {
     public:
-    string arrType; 
+    string arrorptr; 
     symbol* addr;   
     symbol* location; 
     typeSymbol* type;   
@@ -112,26 +119,30 @@ class E {
     public:
     string exprType;    
     symbol* addr; 
+    list <int> trueList;    
+    list <int> falseList;   
+    list <int> nextList;   
+};
+
+class S {
+    public:
+    list <int> nextList;    
+    list <int> breakList;
+    list <int> continueList;
+    list <int> gotoList;
 };
 
 bool checkType(typeSymbol* t1, typeSymbol* t2); 
 symbol* convType(symbol* s, string t); 
-
-extern symbolTable *currentSymbolTable;
-extern symbolTable *globalSymbolTable;
-extern quadList quadTable;
-extern string data_type;
-extern int SymbolTableCount;
-extern string blockName;
-
 bool checkType(symbol* &s1, symbol* &s2);
+E* convIntToBool(E* e); 
+E* convBoolToInt(E* e); 
 string convIntToStr(int n); 
 string convFloatToStr(float f); 
 void switchTable(symbolTable* newTable); 
 int sizeOfType(typeSymbol* t); 
-
 void print_symbol_table(std::ostream &out);
-
-std::string encodeType(typeSymbol* t);
+string encodeType(typeSymbol* t);
 typeSymbol* decodeType(const std::string &repr);
+
 #endif

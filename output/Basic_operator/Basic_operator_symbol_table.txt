@@ -1,0 +1,45 @@
++-----------------------------------------------------------------------------+
+| Symbol Table : Global               Parent : NULL                |                                 
++----+------------------------+------------------------+----------------------+
+| #  | Name                   | Type                   | Nested               |
++----+------------------------+------------------------+----------------------+
+| 1  | main                   | int                    | main                 |
++----+------------------------+------------------------+----------------------+
+
+  +-----------------------------------------------------------------------------+
+  | Symbol Table : main                 Parent : Global              |                                 
+  +----+------------------------+------------------------+----------------------+
+  | #  | Name                   | Type                   | Nested               |
+  +----+------------------------+------------------------+----------------------+
+  | 1  | return                 | int                    | NULL                 |
+  | 2  | num1                   | int                    | NULL                 |
+  | 3  | aux0                   | int                    | NULL                 |
+  | 4  | num2                   | int                    | NULL                 |
+  | 5  | aux1                   | int                    | NULL                 |
+  | 6  | result                 | int                    | NULL                 |
+  | 7  | aux2                   | int                    | NULL                 |
+  | 8  | printf                 | int                    | NULL                 |
+  | 9  | aux3                   | ptr(char)              | NULL                 |
+  | 10 | aux4                   | int                    | NULL                 |
+  | 11 | aux5                   | ptr(char)              | NULL                 |
+  | 12 | aux6                   | int                    | NULL                 |
+  | 13 | aux7                   | ptr(char)              | NULL                 |
+  | 14 | aux8                   | int                    | NULL                 |
+  | 15 | aux9                   | ptr(char)              | NULL                 |
+  | 16 | aux10                  | int                    | NULL                 |
+  | 17 | aux11                  | ptr(char)              | NULL                 |
+  | 18 | x                      | int                    | NULL                 |
+  | 19 | aux12                  | int                    | NULL                 |
+  | 20 | aux13                  | ptr(char)              | NULL                 |
+  | 21 | aux14                  | int                    | NULL                 |
+  | 22 | aux15                  | ptr(char)              | NULL                 |
+  | 23 | aux16                  | int                    | NULL                 |
+  | 24 | aux17                  | ptr(char)              | NULL                 |
+  | 25 | a                      | int                    | NULL                 |
+  | 26 | scanf                  | int                    | NULL                 |
+  | 27 | aux18                  | ptr(char)              | NULL                 |
+  | 28 | aux19                  | int                    | NULL                 |
+  | 29 | aux20                  | ptr(char)              | NULL                 |
+  | 30 | aux21                  | int                    | NULL                 |
+  +----+------------------------+------------------------+----------------------+
+

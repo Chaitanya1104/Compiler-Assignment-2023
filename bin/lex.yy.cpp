@@ -353,8 +353,8 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
-#define YY_NUM_RULES 98
-#define YY_END_OF_BUFFER 99
+#define YY_NUM_RULES 94
+#define YY_END_OF_BUFFER 95
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -362,36 +362,34 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[261] =
+static const flex_int16_t yy_accept[241] =
     {   0,
-        0,    0,   99,   97,   93,   92,   94,   95,   96,   68,
-       97,   74,   67,   97,   85,   86,   72,   71,   82,   70,
-       89,   73,   39,   39,   83,   79,   75,   84,   76,   90,
-       36,   36,   87,   88,   77,   36,   36,   36,   36,   36,
-       36,   36,   36,   36,   36,   36,   36,   36,   36,   36,
-       80,   78,   81,   69,   93,   96,   96,   66,    0,   44,
-        0,   52,   81,   61,   53,    0,    0,   50,   58,   48,
-       59,    0,   39,   39,   49,   60,    0,   41,    1,    2,
-       51,   42,   38,    0,   39,    0,   39,   88,   80,   87,
-       57,   63,   65,   64,   56,   36,    0,    0,   54,   36,
+        0,    0,   95,   93,   89,   88,   90,   91,   92,   64,
+       93,   70,   63,   93,   81,   82,   68,   67,   78,   66,
+       85,   69,   35,   35,   79,   75,   71,   80,   72,   86,
+       32,   32,   83,   84,   73,   32,   32,   32,   32,   32,
+       32,   32,   32,   32,   32,   32,   32,   32,   32,   76,
+       74,   77,   65,   89,   92,   92,   62,    0,   40,    0,
+       48,   77,   57,   49,    0,    0,   46,   54,   44,   55,
+        0,   35,   35,   45,   56,    0,   37,    1,    2,   47,
+       38,   34,    0,   35,    0,   35,   84,   76,   83,   53,
+       59,   61,   60,   52,   32,    0,    0,   50,   32,   32,
 
-       36,   36,   36,   36,   36,   36,   11,   36,   36,   36,
-       36,   36,   36,   19,   36,   36,   36,   36,   36,   36,
-       36,   36,   36,   36,   36,   55,   62,    0,   91,   96,
-       43,   38,   45,    0,   41,    2,   41,    0,   42,   38,
-        0,   40,   37,   47,   46,   36,   36,   36,   36,   36,
-       36,   36,   36,   36,   36,   36,   36,   17,   36,   20,
-       36,   36,   36,   36,   36,   36,   36,   36,   36,   36,
-       36,   36,   36,   36,   36,    0,   41,    0,   41,    0,
-       42,   40,   37,    3,   36,    5,    6,   36,   36,   36,
-       36,   36,   13,   14,   36,   36,   18,   21,   36,   36,
+       32,   32,   32,   32,   10,   32,   32,   32,   32,   32,
+       17,   32,   32,   32,   32,   32,   32,   32,   32,   32,
+       32,   51,   58,    0,   87,   92,   39,   34,   41,    0,
+       37,    2,   37,    0,   38,   34,    0,   36,   33,   43,
+       42,   32,   32,   32,   32,   32,   32,   32,   32,   32,
+       32,   15,   32,   18,   32,   32,   32,   32,   32,   32,
+       32,   32,   32,   32,   32,   32,   32,    0,   37,    0,
+       37,    0,   38,   36,   33,    3,   32,    5,    6,   32,
+       32,   32,   32,   12,   32,   32,   16,   19,   32,   32,
+       32,   32,   32,   32,   32,   32,   32,   32,   30,   32,
 
-       36,   36,   36,   36,   36,   36,   36,   36,   36,   33,
-       36,   36,    0,   41,    4,    7,    8,   36,   36,   36,
-       36,   16,   36,   36,   24,   36,   36,   36,   36,   36,
-       36,   31,   36,   36,   35,   36,   36,   12,   15,   36,
-       23,   25,   26,   27,   28,   29,   36,   36,   36,   36,
-       10,   36,   30,   36,   36,    9,   22,   32,   34,    0
+        0,   37,    4,    7,   32,   32,   32,   32,   14,   32,
+       32,   22,   32,   32,   32,   32,   32,   32,   28,   31,
+       32,   32,   11,   13,   32,   21,   23,   24,   25,   26,
+       27,   32,   32,    9,   32,   32,    8,   20,   29,    0
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -407,9 +405,9 @@ static const YY_CHAR yy_ec[256] =
        31,   31,   31,   31,   33,   31,   31,   34,   31,   31,
        35,   36,   37,   38,   28,    1,   39,   40,   41,   42,
 
-       43,   44,   45,   46,   47,   31,   48,   49,   50,   51,
-       52,   53,   31,   54,   55,   56,   57,   58,   59,   60,
-       61,   62,   63,   64,   65,   66,    1,    1,    1,    1,
+       43,   44,   45,   46,   47,   31,   48,   49,   31,   50,
+       51,   31,   31,   52,   53,   54,   55,   56,   57,   58,
+       31,   59,   60,   61,   62,   63,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -426,143 +424,136 @@ static const YY_CHAR yy_ec[256] =
         1,    1,    1,    1,    1
     } ;
 
-static const YY_CHAR yy_meta[67] =
+static const YY_CHAR yy_meta[64] =
     {   0,
         1,    1,    2,    1,    1,    1,    1,    1,    1,    1,
         3,    1,    1,    1,    1,    1,    1,    1,    1,    4,
         4,    1,    1,    1,    1,    1,    1,    4,    4,    4,
         5,    5,    5,    5,    1,    1,    1,    1,    4,    4,
         4,    4,    4,    4,    5,    5,    5,    5,    5,    5,
-        5,    5,    5,    5,    5,    5,    5,    5,    5,    5,
-        5,    5,    1,    1,    1,    1
+        5,    5,    5,    5,    5,    5,    5,    5,    5,    1,
+        1,    1,    1
     } ;
 
-static const flex_int16_t yy_base[266] =
+static const flex_int16_t yy_base[246] =
     {   0,
-        0,   65,  429,  430,  430,  430,  430,  430,  422,  402,
-       60,   44,   62,  390,  430,  430,  400,   58,  430,   59,
-       68,   76,   84,   79,  398,  430,   69,  398,   49,  430,
-        0,   95,  430,  430,  397,  364,  366,   80,   55,   74,
-       72,  367,   86,  366,  374,   92,  355,  364,  362,  367,
-      430,   56,  430,  430,  140,  147,  406,  430,   74,  430,
-      408,  430,  430,  430,  430,  104,  144,  430,  430,  430,
-      430,  136,  140,  144,  430,  430,  392,  162,  430,    0,
-      430,  166,  196,  164,  170,    0,  203,  430,  430,  430,
-      384,  430,  430,  430,  383,    0,  123,  371,  430,  350,
+        0,   62,  407,  408,  408,  408,  408,  408,  400,  380,
+       57,   41,   59,  368,  408,  408,  378,   55,  408,   56,
+       65,   73,   81,   76,  376,  408,   66,  376,   46,  408,
+        0,   92,  408,  408,  375,  344,  346,   65,   69,   68,
+       72,  346,   45,  345,  352,   81,  344,  342,  346,  408,
+       81,  408,  408,  131,  138,  385,  408,   71,  408,  387,
+      408,  408,  408,  408,  107,  142,  408,  408,  408,  408,
+      126,  130,  134,  408,  408,  371,  148,  408,    0,  408,
+      152,  182,  189,  138,    0,  187,  408,  408,  408,  363,
+      408,  408,  408,  362,    0,  121,  350,  408,  331,  341,
 
-      362,  349,  364,  363,  350,  356,  342,  343,  340,  340,
-      343,  340,  337,    0,  336,  340,  107,  338,   47,  115,
-      342,  335,  120,  119,  340,  430,  430,  228,  430,  235,
-      430,  222,  430,  241,  430,    0,  243,  261,  430,  217,
-      150,  263,  256,  430,  430,  334,  346,  341,  329,  327,
-      152,  342,  340,  336,  328,  334,  337,    0,  323,    0,
-      329,  326,  315,  317,  319,  326,  312,  307,  302,  306,
-      296,  300,  304,  304,  292,  192,  270,  289,  430,  227,
-      295,  430,  285,    0,  292,    0,    0,  283,  281,  289,
-      278,  283,    0,    0,  276,  273,    0,    0,  273,  272,
+      330,  343,  331,  336,  324,  325,  323,  325,  323,  320,
+        0,  319,  322,  104,  320,  115,  147,  323,  122,  322,
+      321,  408,  408,  215,  408,  220,  408,  214,  408,  223,
+      408,    0,  228,  235,  408,  196,  192,  244,  229,  408,
+      408,  316,  327,  322,  312,  200,  324,  322,  318,  317,
+      320,    0,  307,    0,  312,  309,  300,  302,  303,  309,
+      294,  287,  279,  285,  284,  288,  279,  246,  259,  266,
+      408,  274,  277,  408,  267,    0,  279,    0,    0,  271,
+      277,  268,  271,    0,  267,  264,    0,    0,  261,  261,
+      258,  268,  259,  257,  255,  251,  245,  236,    0,  239,
 
-      268,  280,  268,  264,  267,  262,  259,  248,  253,    0,
-      241,  253,  247,  301,    0,    0,    0,  243,  236,  237,
-      226,    0,  214,  218,    0,  223,  215,  216,  195,  198,
-      190,    0,  175,  175,    0,  163,  162,    0,    0,  161,
-        0,    0,    0,    0,    0,    0,  155,  147,  139,  137,
-        0,  124,    0,  103,   92,    0,    0,    0,    0,  430,
-      350,  355,  357,  362,  110
+      281,  285,    0,    0,  225,  224,  227,  218,    0,  205,
+      191,    0,  197,  189,  186,  170,  152,  144,    0,    0,
+      135,  111,    0,    0,  118,    0,    0,    0,    0,    0,
+        0,  116,  113,    0,   80,   80,    0,    0,    0,  408,
+      334,  339,  341,  346,   74
     } ;
 
-static const flex_int16_t yy_def[266] =
+static const flex_int16_t yy_def[246] =
     {   0,
-      260,    1,  260,  260,  260,  260,  260,  260,  260,  260,
-      261,  260,  260,  262,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      263,  263,  260,  260,  260,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      260,  260,  260,  260,  260,  260,  260,  260,  261,  260,
-      261,  260,  260,  260,  260,  262,  262,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  264,
-      260,  260,  260,  260,  260,  265,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  263,  261,  262,  260,  263,
+      240,    1,  240,  240,  240,  240,  240,  240,  240,  240,
+      241,  240,  240,  242,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      243,  243,  240,  240,  240,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  240,
+      240,  240,  240,  240,  240,  240,  240,  241,  240,  241,
+      240,  240,  240,  240,  242,  242,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  244,  240,
+      240,  240,  240,  240,  245,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  243,  241,  242,  240,  243,  243,
 
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  264,  260,  260,  260,  260,
-      260,  260,  265,  260,  260,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  260,  260,  260,  260,  260,
-      260,  260,  260,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  244,  240,  240,  240,  240,  240,  240,  245,  240,
+      240,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  240,  240,  240,
+      240,  240,  240,  240,  240,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
 
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  260,  260,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,  263,
-      263,  263,  263,  263,  263,  263,  263,  263,  263,    0,
-      260,  260,  260,  260,  260
+      240,  240,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,  243,
+      243,  243,  243,  243,  243,  243,  243,  243,  243,    0,
+      240,  240,  240,  240,  240
     } ;
 
-static const flex_int16_t yy_nxt[497] =
+static const flex_int16_t yy_nxt[472] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
        14,   15,   16,   17,   18,   19,   20,   21,   22,   23,
        24,   25,   26,   27,   28,   29,   30,   31,   31,   31,
        31,   32,   31,   31,   33,    4,   34,   35,   36,   37,
        38,   39,   40,   41,   42,   31,   43,   31,   44,   31,
-       31,   31,   31,   45,   46,   47,   48,   49,   50,   31,
-       31,   31,   51,   52,   53,   54,   55,   60,   62,   63,
-       56,   64,   69,   94,   95,   71,   72,   89,   73,   74,
-      126,   60,   70,   75,   76,   77,   65,   78,   78,   79,
-       90,  165,   91,   92,   80,   61,   82,  106,   87,   87,
+       31,   45,   46,   31,   47,   48,   49,   31,   31,   50,
+       51,   52,   53,   54,   59,   61,   62,   55,   63,   68,
+       93,   94,   70,   71,   88,   72,   73,  139,   59,   69,
+       74,   75,   76,   64,   77,   77,   78,   89,  111,   90,
+       91,   79,   60,   81,  112,   86,   86,   80,   81,   96,
 
-       81,   82,   97,   83,   83,   98,  107,   84,  166,   61,
-       85,   85,   84,  143,  131,   85,   85,   86,  102,  127,
-      111,   84,  108,  112,  109,  103,   84,   85,  104,  114,
-       60,  105,   85,  110,  259,   85,  115,  118,  119,   67,
-       85,  128,  129,   86,  258,  128,  260,  120,  128,  129,
-      121,  162,  130,  167,   66,   78,   78,   82,   61,  132,
-      132,   82,  163,   74,   74,  173,  171,  174,  168,  142,
-      142,   85,   85,   86,  172,   85,   85,  257,  141,  256,
-      141,   78,   78,  142,  142,  137,  137,  255,   85,  254,
-      134,  135,   85,  135,  138,  139,   85,  139,  253,   86,
+       82,   82,   97,  101,   83,  122,   60,   84,   84,   83,
+      102,  104,   84,   84,   85,  103,  106,  127,   83,  105,
+      108,  239,  109,   83,   84,  107,  115,  116,   59,   84,
+       84,  238,  124,  125,  117,   84,  124,  118,   85,  124,
+      125,  123,   66,  126,  240,   77,   77,   81,  156,  128,
+      128,   81,   65,   73,   73,  237,   60,  157,  236,  159,
+      235,   84,   84,   85,  234,   84,   84,   77,   77,   84,
+       84,  133,  133,  160,  164,  165,  130,  131,   84,  131,
+      134,  135,   84,  135,   84,  161,   84,   85,   84,  233,
+      130,  131,   84,  232,  134,  135,  131,  231,  162,   81,
 
-       85,   85,   85,  252,  134,  135,  189,  190,  138,  139,
-      135,  177,  177,   82,  139,   83,   83,  251,   85,  250,
-       82,  249,   87,   87,   84,  248,   85,  140,  140,  128,
-      129,   84,  247,  128,   85,   85,  128,  129,   84,   82,
-      130,  132,  132,  246,  140,   84,  181,  181,  140,  140,
-      245,   85,  140,  140,  140,  176,  244,  176,  243,   85,
-      177,  177,  137,  137,  242,  140,  214,  214,  241,  240,
-      140,  178,  179,  140,  179,  180,  239,  180,  140,  238,
-      181,  181,  142,  142,  237,  178,  179,  183,  183,  177,
-      177,  179,  182,  236,  182,  235,  234,  233,  232,  135,
+      135,   82,   82,  137,   81,  137,   86,   86,  138,  138,
+       83,  138,  138,  136,  136,   83,  124,  125,   84,   84,
+      124,  124,  125,  230,   83,  126,  229,  136,  136,   83,
+      136,   81,  228,  128,  128,   84,  136,  168,  227,  168,
+      226,   84,  169,  169,  136,  136,  136,  133,  133,  172,
+      136,  172,  180,  181,  173,  173,  170,  171,  225,  171,
+      175,  175,  136,  138,  138,  169,  169,  224,  136,  223,
+      170,  171,  222,  174,  221,  174,  171,  175,  169,  169,
+      201,  220,  201,  175,  219,  202,  202,  174,  131,  218,
+      131,  217,  174,  173,  173,  216,  173,  173,  175,  175,
 
-      231,  135,  230,  213,  183,  213,  182,  229,  214,  214,
-      228,  182,  183,  135,  181,  181,  183,  183,  135,  227,
-      214,  214,  226,  225,  139,  224,  139,  223,  222,  221,
-      179,  220,  179,  183,  219,  218,  217,  216,  139,  215,
-      212,  183,  211,  139,  179,  210,  209,  208,  207,  179,
-       59,   59,   59,   59,   59,   66,   66,  206,   66,   66,
-       96,   96,  136,  205,  136,  136,  136,  204,  203,  202,
-      201,  200,  199,  198,  197,  196,  195,  194,  193,  192,
-      191,  188,  187,  186,  185,  184,  175,  170,  169,  164,
-      161,  160,  159,  158,  157,  156,  155,  154,  153,  152,
+      202,  202,  131,  215,  202,  202,  135,  131,  135,  214,
+      213,  212,  211,  210,  171,  175,  171,  209,  208,  207,
+      135,  175,  206,  205,  204,  135,  203,  200,  171,  199,
+      198,  197,  196,  171,   58,   58,   58,   58,   58,   65,
+       65,  195,   65,   65,   95,   95,  132,  194,  132,  132,
+      132,  193,  192,  191,  190,  189,  188,  187,  186,  185,
+      184,  183,  182,  179,  178,  177,  176,  167,  166,  163,
+      158,  155,  154,  153,  152,  151,  150,  149,  148,  147,
+      146,  145,  144,  143,  142,   66,  141,  140,  129,  240,
+       56,  121,  120,  119,  114,  113,  110,  100,   99,   98,
 
-      151,  150,  149,  148,  147,  146,   67,  145,  144,  133,
-      260,   57,  125,  124,  123,  122,  117,  116,  113,  101,
-      100,   99,   93,   88,   68,   67,   58,   57,  260,    3,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260
-
+       92,   87,   67,   66,   57,   56,  240,    3,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240
     } ;
 
-static const flex_int16_t yy_chk[497] =
+static const flex_int16_t yy_chk[472] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
@@ -570,55 +561,52 @@ static const flex_int16_t yy_chk[497] =
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,    1,    1,    1,    2,   11,   12,   12,
-        2,   13,   18,   29,   29,   20,   20,   27,   20,   20,
-       52,   59,   18,   20,   20,   21,   13,   21,   21,   22,
-       27,  119,   27,   27,   22,   11,   24,   39,   24,   24,
+        1,    1,    1,    2,   11,   12,   12,    2,   13,   18,
+       29,   29,   20,   20,   27,   20,   20,  245,   58,   18,
+       20,   20,   21,   13,   21,   21,   22,   27,   43,   27,
+       27,   22,   11,   24,   43,   24,   24,   22,   23,   32,
 
-       22,   23,   32,   23,   23,   32,   39,   24,  119,   59,
-       24,   24,   23,  265,   66,   23,   23,   23,   38,   52,
-       41,   24,   40,   41,   40,   38,   23,   24,   38,   43,
-       97,   38,   23,   40,  255,   24,   43,   46,   46,   66,
-       23,   55,   55,   23,  254,   55,   67,   46,   56,   56,
-       46,  117,   56,  120,   67,   72,   72,   73,   97,   73,
-       73,   74,  117,   74,   74,  124,  123,  124,  120,  141,
-      141,   73,   73,   73,  123,   74,   74,  252,   84,  250,
-       84,   78,   78,   84,   84,   82,   82,  249,   73,  248,
-       78,   78,   74,   78,   82,   82,   73,   82,  247,   73,
+       23,   23,   32,   38,   24,   51,   58,   24,   24,   23,
+       38,   39,   23,   23,   23,   38,   40,   65,   24,   39,
+       41,  236,   41,   23,   24,   40,   46,   46,   96,   23,
+       24,  235,   54,   54,   46,   23,   54,   46,   23,   55,
+       55,   51,   65,   55,   66,   71,   71,   72,  114,   72,
+       72,   73,   66,   73,   73,  233,   96,  114,  232,  116,
+      225,   72,   72,   72,  222,   73,   73,   77,   77,   84,
+       84,   81,   81,  116,  119,  119,   77,   77,   72,   77,
+       81,   81,   73,   81,   72,  117,   84,   72,   73,  221,
+       77,   77,   84,  218,   81,   81,   77,  217,  117,   82,
 
-       74,   85,   85,  240,   78,   78,  151,  151,   82,   82,
-       78,  176,  176,   83,   82,   83,   83,  237,   85,  236,
-       87,  234,   87,   87,   83,  233,   85,   83,   83,  128,
-      128,   87,  231,  128,   87,   87,  130,  130,   83,  132,
-      130,  132,  132,  230,   83,   87,  180,  180,  140,  140,
-      229,   87,   83,  132,  132,  134,  228,  134,  227,   87,
-      134,  134,  137,  137,  226,  140,  213,  213,  224,  223,
-      132,  137,  137,  140,  137,  138,  221,  138,  132,  220,
-      138,  138,  142,  142,  219,  137,  137,  143,  143,  177,
-      177,  137,  142,  218,  142,  212,  211,  209,  208,  177,
+       81,   82,   82,   83,   86,   83,   86,   86,   83,   83,
+       82,  137,  137,   82,   82,   86,  124,  124,   86,   86,
+      124,  126,  126,  216,   82,  126,  215,  136,  136,   86,
+       82,  128,  214,  128,  128,   86,   82,  130,  213,  130,
+      211,   86,  130,  130,  136,  128,  128,  133,  133,  134,
+      136,  134,  146,  146,  134,  134,  133,  133,  210,  133,
+      139,  139,  128,  138,  138,  168,  168,  208,  128,  207,
+      133,  133,  206,  138,  205,  138,  133,  139,  169,  169,
+      170,  200,  170,  139,  198,  170,  170,  138,  169,  197,
+      169,  196,  138,  172,  172,  195,  173,  173,  175,  175,
 
-      207,  177,  206,  178,  143,  178,  142,  205,  178,  178,
-      204,  142,  143,  177,  181,  181,  183,  183,  177,  203,
-      214,  214,  202,  201,  181,  200,  181,  199,  196,  195,
-      214,  192,  214,  183,  191,  190,  189,  188,  181,  185,
-      175,  183,  174,  181,  214,  173,  172,  171,  170,  214,
-      261,  261,  261,  261,  261,  262,  262,  169,  262,  262,
-      263,  263,  264,  168,  264,  264,  264,  167,  166,  165,
-      164,  163,  162,  161,  159,  157,  156,  155,  154,  153,
-      152,  150,  149,  148,  147,  146,  125,  122,  121,  118,
-      116,  115,  113,  112,  111,  110,  109,  108,  107,  106,
+      201,  201,  169,  194,  202,  202,  173,  169,  173,  193,
+      192,  191,  190,  189,  202,  175,  202,  186,  185,  183,
+      173,  175,  182,  181,  180,  173,  177,  167,  202,  166,
+      165,  164,  163,  202,  241,  241,  241,  241,  241,  242,
+      242,  162,  242,  242,  243,  243,  244,  161,  244,  244,
+      244,  160,  159,  158,  157,  156,  155,  153,  151,  150,
+      149,  148,  147,  145,  144,  143,  142,  121,  120,  118,
+      115,  113,  112,  110,  109,  108,  107,  106,  105,  104,
+      103,  102,  101,  100,   99,   97,   94,   90,   76,   60,
+       56,   49,   48,   47,   45,   44,   42,   37,   36,   35,
 
-      105,  104,  103,  102,  101,  100,   98,   95,   91,   77,
-       61,   57,   50,   49,   48,   47,   45,   44,   42,   37,
-       36,   35,   28,   25,   17,   14,   10,    9,    3,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260,  260,  260,  260,  260,
-      260,  260,  260,  260,  260,  260
-
+       28,   25,   17,   14,   10,    9,    3,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240,  240,  240,  240,  240,  240,  240,  240,  240,  240,
+      240
     } ;
 
 static yy_state_type yy_last_accepting_state;
@@ -647,9 +635,9 @@ char *yytext;
     int prev_col_no = 1;
     int prev_line_no = 1;
     int print_tokens_enabled = 1;   
-#line 650 "./bin/lex.yy.cpp"
+#line 638 "./bin/lex.yy.cpp"
 /* Rules section */
-#line 652 "./bin/lex.yy.cpp"
+#line 640 "./bin/lex.yy.cpp"
 
 #define INITIAL 0
 
@@ -872,7 +860,7 @@ YY_DECL
 #line 22 "./src/lexer.l"
 
 
-#line 875 "./bin/lex.yy.cpp"
+#line 863 "./bin/lex.yy.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -900,13 +888,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 261 )
+				if ( yy_current_state >= 241 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 430 );
+		while ( yy_base[yy_current_state] != 408 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -992,166 +980,146 @@ YY_RULE_SETUP
 case 7:
 YY_RULE_SETUP
 #line 61 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CLASS); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONST); }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
 #line 62 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONST); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONTINUE); }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
 #line 63 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(CONTINUE); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DEFAULT); }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
 #line 64 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DEFAULT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DO); }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
 #line 65 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DO); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DOUBLE); }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
 #line 66 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DOUBLE); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ELSE); }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
 #line 67 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ELSE); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(EXTERN); }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
 #line 68 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ENUM); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FLOAT); }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
 #line 69 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(EXTERN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FOR); }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
 #line 70 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FLOAT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(GOTO); }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
 #line 71 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(FOR); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(IF); }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
 #line 72 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(GOTO); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(INT); }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
 #line 73 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(IF); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LONG); }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
 #line 74 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(INT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(REGISTER); }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
 #line 75 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LONG); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RETURN); }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
 #line 76 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(REGISTER); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SHORT); }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
 #line 77 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RETURN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SIGNED); }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
 #line 78 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SHORT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SIZEOF); }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
 #line 79 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SIGNED); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STATIC); }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
 #line 80 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SIZEOF); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STRUCT); }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
 #line 81 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STATIC); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SWITCH); }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
 #line 82 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(STRUCT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNTIL); }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
 #line 83 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SWITCH); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNSIGNED); }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
 #line 84 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(TYPEDEF); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(VOID); }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
 #line 85 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNION); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(WHILE); }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
 #line 86 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNSIGNED); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  yylval.symb = new symbol(yytext); return(IDENTIFIER);}
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
 #line 87 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(VOID); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
 #line 88 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(VOLATILE); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
 #line 89 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(WHILE); }
-	YY_BREAK
-case 36:
-YY_RULE_SETUP
-#line 90 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  yylval.symb = new symbol(yytext); return(IDENTIFIER);}
-	YY_BREAK
-case 37:
-YY_RULE_SETUP
-#line 91 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
-	YY_BREAK
-case 38:
-YY_RULE_SETUP
-#line 92 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
-	YY_BREAK
-case 39:
-YY_RULE_SETUP
-#line 93 "./src/lexer.l"
 {
     long long num = atoll(yytext);
     if (num > 2147483647 || num < -2147483648) {
@@ -1164,306 +1132,306 @@ YY_RULE_SETUP
     }
 }
 	YY_BREAK
+case 36:
+YY_RULE_SETUP
+#line 100 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
+	YY_BREAK
+case 37:
+YY_RULE_SETUP
+#line 101 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.sValue = yytext;  return(CONSTANT_FLOAT); }
+	YY_BREAK
+case 38:
+YY_RULE_SETUP
+#line 102 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.sValue = yytext;  return(CONSTANT_FLOAT); }
+	YY_BREAK
+case 39:
+/* rule 39 can match eol */
+YY_RULE_SETUP
+#line 103 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;yylval.sValue = yytext;   return(CONSTANT_CHAR); }
+	YY_BREAK
 case 40:
+/* rule 40 can match eol */
 YY_RULE_SETUP
 #line 104 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.iValue = atoi(yytext); return(CONSTANT_INT); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  yylval.sValue = yytext; return(LITERAL); }
 	YY_BREAK
 case 41:
 YY_RULE_SETUP
-#line 105 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.sValue = yytext;  return(CONSTANT_FLOAT); }
+#line 106 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ELLIPSIS); }
 	YY_BREAK
 case 42:
 YY_RULE_SETUP
-#line 106 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; yylval.sValue = yytext;  return(CONSTANT_FLOAT); }
+#line 107 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RIGHT_ASSIGN); }
 	YY_BREAK
 case 43:
-/* rule 43 can match eol */
-YY_RULE_SETUP
-#line 107 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;yylval.sValue = yytext;   return(CONSTANT_CHAR); }
-	YY_BREAK
-case 44:
-/* rule 44 can match eol */
 YY_RULE_SETUP
 #line 108 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  yylval.sValue = yytext; return(LITERAL); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LEFT_ASSIGN); }
+	YY_BREAK
+case 44:
+YY_RULE_SETUP
+#line 109 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ADD_ASSIGN); }
 	YY_BREAK
 case 45:
 YY_RULE_SETUP
 #line 110 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ELLIPSIS); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SUB_ASSIGN); }
 	YY_BREAK
 case 46:
 YY_RULE_SETUP
 #line 111 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RIGHT_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(MUL_ASSIGN); }
 	YY_BREAK
 case 47:
 YY_RULE_SETUP
 #line 112 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LEFT_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DIV_ASSIGN); }
 	YY_BREAK
 case 48:
 YY_RULE_SETUP
 #line 113 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(ADD_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(MOD_ASSIGN); }
 	YY_BREAK
 case 49:
 YY_RULE_SETUP
 #line 114 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(SUB_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(AND_ASSIGN); }
 	YY_BREAK
 case 50:
 YY_RULE_SETUP
 #line 115 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(MUL_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(XOR_ASSIGN); }
 	YY_BREAK
 case 51:
 YY_RULE_SETUP
 #line 116 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DIV_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(OR_ASSIGN); }
 	YY_BREAK
 case 52:
 YY_RULE_SETUP
 #line 117 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(MOD_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RIGHT_OP); }
 	YY_BREAK
 case 53:
 YY_RULE_SETUP
 #line 118 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(AND_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LEFT_OP); }
 	YY_BREAK
 case 54:
 YY_RULE_SETUP
 #line 119 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(XOR_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(INC_OP); }
 	YY_BREAK
 case 55:
 YY_RULE_SETUP
 #line 120 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(OR_ASSIGN); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DEC_OP); }
 	YY_BREAK
 case 56:
 YY_RULE_SETUP
 #line 121 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(RIGHT_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(PTR_OP); }
 	YY_BREAK
 case 57:
 YY_RULE_SETUP
 #line 122 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LEFT_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(AND_OP); }
 	YY_BREAK
 case 58:
 YY_RULE_SETUP
 #line 123 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(INC_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(OR_OP); }
 	YY_BREAK
 case 59:
 YY_RULE_SETUP
 #line 124 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(DEC_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LE_OP); }
 	YY_BREAK
 case 60:
 YY_RULE_SETUP
 #line 125 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(PTR_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(GE_OP); }
 	YY_BREAK
 case 61:
 YY_RULE_SETUP
 #line 126 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(AND_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(EQ_OP); }
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
 #line 127 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(OR_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(NE_OP); }
 	YY_BREAK
 case 63:
 YY_RULE_SETUP
 #line 128 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(LE_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('&'); }
 	YY_BREAK
 case 64:
 YY_RULE_SETUP
 #line 129 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(GE_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('!'); }
 	YY_BREAK
 case 65:
 YY_RULE_SETUP
 #line 130 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(EQ_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('~'); }
 	YY_BREAK
 case 66:
 YY_RULE_SETUP
 #line 131 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(NE_OP); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('-'); }
 	YY_BREAK
 case 67:
 YY_RULE_SETUP
 #line 132 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('&'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('+'); }
 	YY_BREAK
 case 68:
 YY_RULE_SETUP
 #line 133 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('!'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('*'); }
 	YY_BREAK
 case 69:
 YY_RULE_SETUP
 #line 134 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('~'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('/'); }
 	YY_BREAK
 case 70:
 YY_RULE_SETUP
 #line 135 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('-'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('%'); }
 	YY_BREAK
 case 71:
 YY_RULE_SETUP
 #line 136 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('+'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('<'); }
 	YY_BREAK
 case 72:
 YY_RULE_SETUP
 #line 137 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('*'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('>'); }
 	YY_BREAK
 case 73:
 YY_RULE_SETUP
 #line 138 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('/'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('^'); }
 	YY_BREAK
 case 74:
 YY_RULE_SETUP
 #line 139 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('%'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('|'); }
 	YY_BREAK
 case 75:
 YY_RULE_SETUP
-#line 140 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('<'); }
+#line 141 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(';'); }
 	YY_BREAK
 case 76:
 YY_RULE_SETUP
-#line 141 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('>'); }
+#line 142 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('{'); }
 	YY_BREAK
 case 77:
 YY_RULE_SETUP
-#line 142 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('^'); }
+#line 143 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('}'); }
 	YY_BREAK
 case 78:
 YY_RULE_SETUP
-#line 143 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('|'); }
+#line 144 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(','); }
 	YY_BREAK
 case 79:
 YY_RULE_SETUP
 #line 145 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(';'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(':'); }
 	YY_BREAK
 case 80:
 YY_RULE_SETUP
 #line 146 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('{'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('='); }
 	YY_BREAK
 case 81:
 YY_RULE_SETUP
 #line 147 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('}'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('('); }
 	YY_BREAK
 case 82:
 YY_RULE_SETUP
 #line 148 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(','); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(')'); }
 	YY_BREAK
 case 83:
 YY_RULE_SETUP
 #line 149 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(':'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('['); }
 	YY_BREAK
 case 84:
 YY_RULE_SETUP
 #line 150 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('='); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(']'); }
 	YY_BREAK
 case 85:
 YY_RULE_SETUP
 #line 151 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('('); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('.'); }
 	YY_BREAK
 case 86:
 YY_RULE_SETUP
 #line 152 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(')'); }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('?'); }
 	YY_BREAK
 case 87:
-YY_RULE_SETUP
-#line 153 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('['); }
-	YY_BREAK
-case 88:
+/* rule 87 can match eol */
 YY_RULE_SETUP
 #line 154 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(']'); }
+{ prev_line_no = line_no; prev_col_no = col_no; line_no++; col_no = 1; }
+	YY_BREAK
+case 88:
+/* rule 88 can match eol */
+YY_RULE_SETUP
+#line 155 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; line_no++; col_no = 1; }
 	YY_BREAK
 case 89:
 YY_RULE_SETUP
-#line 155 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('.'); }
+#line 156 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
 	YY_BREAK
 case 90:
 YY_RULE_SETUP
-#line 156 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return('?'); }
+#line 157 "./src/lexer.l"
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
 	YY_BREAK
 case 91:
-/* rule 91 can match eol */
 YY_RULE_SETUP
 #line 158 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; line_no++; col_no = 1; }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
 	YY_BREAK
 case 92:
-/* rule 92 can match eol */
 YY_RULE_SETUP
 #line 159 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; line_no++; col_no = 1; }
+{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; }
 	YY_BREAK
 case 93:
 YY_RULE_SETUP
-#line 160 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
+#line 161 "./src/lexer.l"
+{}
 	YY_BREAK
 case 94:
 YY_RULE_SETUP
-#line 161 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
-	YY_BREAK
-case 95:
-YY_RULE_SETUP
-#line 162 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += 4; }
-	YY_BREAK
-case 96:
-YY_RULE_SETUP
 #line 163 "./src/lexer.l"
-{ prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng; }
-	YY_BREAK
-case 97:
-YY_RULE_SETUP
-#line 165 "./src/lexer.l"
-{}
-	YY_BREAK
-case 98:
-YY_RULE_SETUP
-#line 167 "./src/lexer.l"
 ECHO;
 	YY_BREAK
-#line 1466 "./bin/lex.yy.cpp"
+#line 1434 "./bin/lex.yy.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1761,7 +1729,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 261 )
+			if ( yy_current_state >= 241 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1789,11 +1757,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 261 )
+		if ( yy_current_state >= 241 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 260);
+	yy_is_jam = (yy_current_state == 240);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }
@@ -2471,7 +2439,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 167 "./src/lexer.l"
+#line 163 "./src/lexer.l"
 
 int yywrap(){
     return 1;

@@ -50,11 +50,11 @@
 %token PTR_OP INC_OP DEC_OP LEFT_OP RIGHT_OP LE_OP GE_OP EQ_OP NE_OP
 %token AND_OP OR_OP MUL_ASSIGN DIV_ASSIGN MOD_ASSIGN ADD_ASSIGN
 %token SUB_ASSIGN LEFT_ASSIGN RIGHT_ASSIGN AND_ASSIGN
-%token XOR_ASSIGN OR_ASSIGN TYPE_NAME
+%token XOR_ASSIGN OR_ASSIGN 
 
-%token TYPEDEF EXTERN STATIC AUTO REGISTER
-%token CHAR SHORT INT LONG SIGNED UNSIGNED FLOAT DOUBLE CONST VOLATILE VOID SIZEOF
-%token STRUCT UNION ENUM CLASS ELLIPSIS
+%token EXTERN STATIC AUTO REGISTER
+%token CHAR SHORT INT LONG SIGNED UNSIGNED FLOAT DOUBLE CONST VOID SIZEOF
+%token STRUCT ELLIPSIS
 
 %token CASE DEFAULT IF ELSE SWITCH WHILE DO FOR GOTO CONTINUE BREAK RETURN UNTIL
 
@@ -121,7 +121,7 @@ postfix_expression  : primary_expression {
                         $$->type = decodeType($1->type->arr_or_pointer);   
                         $$->location = $1->location;  
                         $$->addr = symbolTable::gentemp(new typeSymbol("int")); 
-                        $$->arrType = "arr"; 
+                        $$->arrorptr = "arr"; 
 
                         if ($1->type != NULL && $1->type->base == "arr") {
                             int declaredSize = $1->type->width;
@@ -139,7 +139,7 @@ postfix_expression  : primary_expression {
                             }
                         }
 
-                        if ($1->arrType == "arr") { 
+                        if ($1->arrorptr == "arr") { 
                             symbol* temp = symbolTable::gentemp(new typeSymbol("int")); 
                             int sz = sizeOfType($$->type); 
                             emit("*", temp->name, $3->addr->name, convIntToStr(sz)); 
@@ -154,20 +154,19 @@ postfix_expression  : primary_expression {
                         
                     }
                     | postfix_expression '.' IDENTIFIER {
-                        if(!($1->addr->type->base.substr(0,6)!="struct"))
-                        symbolTable* structUnionTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
-                      
-                        if(!structUnionTable->lookupFordeclaration($3->name)){
-                            yyerror($3->name + " is not a member of " + $1->addr->type->base);
+                        if(!($1->addr->type->base.substr(0,6)!="struct")){
+                            symbolTable* structTable = globalSymbolTable->lookup($1->addr->type->base)->nestedTable;
+                            if(!structTable->lookupFordeclaration($3->name)){
+                                yyerror($3->name + " is not a member of " + $1->addr->type->base);
+                            }
+                            else{
+                            $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
+                            $1->addr->type = structTable->lookup($3->name)->type;
+                            $$ = new A();   
+                            $$->location = $1->addr;  
+                            $$->type = $1->addr->type;  
+                            $$->addr = $$->location;   
                         }
-                        else{
-                        $1->addr = currentSymbolTable->lookup($1->addr->name+"."+$3->name);
-                        $1->addr->type = structUnionTable->lookup($3->name)->type;
-                        $$ = new A();   
-                        $$->location = $1->addr;  
-                        $$->type = $1->addr->type;  
-                        $$->addr = $$->location;   
-                        
                         }
                     }
                     | postfix_expression PTR_OP IDENTIFIER {}
@@ -223,7 +222,7 @@ unary_expression    : postfix_expression { $$ = $1; }
                             emit("= &", $$->location->name, $2->location->name); 
                         }
                         else if ($1 == '*') {
-                            $$->arrType = "ptr";
+                            $$->arrorptr = "ptr";
                             $$->addr = symbolTable::gentemp(decodeType($2->location->type->arr_or_pointer)); 
                             $$->location = $2->location;   
                         }
@@ -262,10 +261,10 @@ cast_expression     : unary_expression {$$ =  $1;}
 
 multiplicative_expression : cast_expression {
                             $$ = new E(); 
-                            if ($1->arrType == "arr") {
+                            if ($1->arrorptr == "arr") {
                                 $$->addr = symbolTable::gentemp($1->addr->type); 
                             }
-                            else if($1->arrType == "ptr") {
+                            else if($1->arrorptr == "ptr") {
                                 $$->addr = $1->addr; 
                             }
                             else {$$->addr = $1->location;} 
@@ -353,6 +352,10 @@ relational_expression   : shift_expression { $$ = $1; }
                             if (checkType($1->addr, $3->addr)) {
                                 $$ = new E();
                                 $$->exprType = "bool";   
+                                $$->trueList = makelist(nextinstr()); 
+                                $$->falseList = makelist(nextinstr()+1); 
+                                emit("<", "", $1->addr->name, $3->addr->name); 
+                                emit("goto", ""); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -362,6 +365,10 @@ relational_expression   : shift_expression { $$ = $1; }
                             if (checkType($1->addr, $3->addr)) {
                                 $$ = new E();
                                 $$->exprType = "bool";   
+                                $$->trueList = makelist(nextinstr()); 
+                                $$->falseList = makelist(nextinstr()+1); 
+                                emit(">", "", $1->addr->name, $3->addr->name); 
+                                emit("goto", ""); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -370,7 +377,11 @@ relational_expression   : shift_expression { $$ = $1; }
                         | relational_expression LE_OP shift_expression {
                             if (checkType($1->addr, $3->addr)) {
                                 $$ = new E();
-                                $$->exprType = "bool";    
+                                $$->exprType = "bool";   
+                                $$->trueList = makelist(nextinstr()); 
+                                $$->falseList = makelist(nextinstr()+1); 
+                                emit("<=", "", $1->addr->name, $3->addr->name); 
+                                emit("goto", ""); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -380,6 +391,10 @@ relational_expression   : shift_expression { $$ = $1; }
                             if (checkType($1->addr, $3->addr)) {
                                 $$ = new E();
                                 $$->exprType = "bool";  
+                                $$->trueList = makelist(nextinstr()); 
+                                $$->falseList = makelist(nextinstr()+1); 
+                                emit(">=", "", $1->addr->name, $3->addr->name); 
+                                emit("goto", ""); 
                             }
                             else {
                                 yyerror("Type mismatch");
@@ -394,6 +409,10 @@ equality_expression : relational_expression {$$ = $1;}
                             convBoolToInt($3);
                             $$ = new E();
                             $$->exprType = "bool";   
+                            $$->trueList = makelist(nextinstr()); 
+                            $$->falseList = makelist(nextinstr()+1); 
+                            emit("==", "", $1->addr->name, $3->addr->name); 
+                            emit("goto", ""); 
                         }
                         else {
                             yyerror("Type mismatch");
@@ -401,8 +420,14 @@ equality_expression : relational_expression {$$ = $1;}
                     }
                     | equality_expression NE_OP relational_expression {
                         if (checkType($1->addr, $3->addr)) {
+                            convBoolToInt($1);
+                            convBoolToInt($3);
                             $$ = new E();
                             $$->exprType = "bool";   
+                            $$->trueList = makelist(nextinstr()); 
+                            $$->falseList = makelist(nextinstr()+1); 
+                            emit("!=", "", $1->addr->name, $3->addr->name); 
+                            emit("goto", "");
                         }
                         else {
                             yyerror("Type mismatch");
@@ -502,18 +527,9 @@ conditional_expression  : logical_OR_expression {$$ = $1;}
                         }
                         ;
 
-M: %empty { $$ = nextinstr(); }
-
-N: %empty { $$ = new S(); $$->nextList = makelist(nextinstr()); emit("goto", ""); } 
-
-B: %empty { $$ = new S(); $$->breakList = makelist(nextinstr()); emit("goto", ""); }
-
-C: %empty { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto", ""); }
-
-
 assignment_expression   : conditional_expression {$$ = $1;} 
                         | unary_expression assignment_operator assignment_expression {
-                            if ($1->arrType == "arr") { 
+                            if ($1->arrorptr == "arr") { 
                                 if(checkType($3->addr->type,$1->addr->type)) {
                                     emit("[]=", $1->location->name, $1->addr->name, $3->addr->name); 
                                 }
@@ -521,7 +537,7 @@ assignment_expression   : conditional_expression {$$ = $1;}
                                     yyerror("Type mismatch");
                                 }
                             }
-                            else if ($1->arrType == "ptr"){
+                            else if ($1->arrorptr == "ptr"){
                                 if(checkType($3->addr->type,$1->addr->type)){
                                     emit("*=", $1->location->name, $3->addr->name); 
                                 }  
@@ -533,6 +549,7 @@ assignment_expression   : conditional_expression {$$ = $1;}
                                 if(!checkType($3->addr->type,$1->addr->type)){
                                     yyerror("Type mismatch");
                                 }
+                                emit("=", $1->location->name, $3->addr->name); 
                             }
                          $$ = $3;
                         }
@@ -580,9 +597,7 @@ init_declarator_list: init_declarator_list ',' init_declarator {}
                     ;
 
 init_declarator : declarator {$$ = $1;} 
-                | declarator '=' initializer {
-                    
-                }
+                | declarator '=' initializer {}
                 ;
 
 storage_class_specifier : EXTERN {}
@@ -600,7 +615,7 @@ type_specifier  : VOID {data_type = "void";}
                 | DOUBLE {}
                 | SIGNED {}
                 | UNSIGNED {}
-                | struct_or_union_specifier {}
+                | struct_specifier {}
                 ;
 
 S1   : %empty {
@@ -613,22 +628,21 @@ S1   : %empty {
         currentSymbol = symbolFound;
 }
 
-struct_or_union_specifier
-	: struct_or_union direct_declarator S1 change_table '{' struct_declaration_list '}' {
+struct_specifier
+	: struct direct_declarator S1 change_table '{' struct_declaration_list '}' {
         switchTable(globalSymbolTable);
     }
-	| struct_or_union '{' struct_declaration_list '}'
-	| struct_or_union IDENTIFIER {
+	| struct '{' struct_declaration_list '}'
+	| struct IDENTIFIER {
         if(!globalSymbolTable->lookupFordeclaration(data_type+"("+$2->name+")")){
-            yyerror("struct/union not declared : " + $2->name);
+            yyerror("struct not declared : " + $2->name);
         }
         data_type = data_type+"(" + $2->name + ")";        
     }
 	;
 
-struct_or_union
+struct
 	: STRUCT {data_type = "struct";}
-	| UNION  {data_type = "union";}
 	;
 
 struct_declaration_list
@@ -659,9 +673,6 @@ struct_declarator
 	| declarator ':' constant_expression
 	;
 
-S2  : %empty {
-    data_type = "int";
-}
 
 type_qualifier  : CONST {}
                 ;
@@ -804,13 +815,15 @@ designator  : '[' constant_expression ']' {}
             ;
 
 
-statement   : labeled_statement {;}
-            | compound_statement { ;}
+statement   : labeled_statement {$$ = $1;}
+            | compound_statement { $$ = $1;}
             | expression_statement {
+                $$ = new S();
+                $$->nextList = $1->nextList;
             }
-            | selection_statement { ; }
-            | iteration_statement { ; }
-            | jump_statement { ;}
+            | selection_statement { $$ = $1; }
+            | iteration_statement { $$ = $1; }
+            | jump_statement { $$ = $1;}
             | error ';' { 
                 yyclearin;  
             }
@@ -818,13 +831,20 @@ statement   : labeled_statement {;}
 
 loop_statement: labeled_statement {}
             | expression_statement {
+                $$ = new S();
+                $$->nextList = $1->nextList;
             }
-            | selection_statement {  }
-            | iteration_statement {  }
-            | jump_statement {  }
+            | selection_statement { $$ = $1; }
+            | iteration_statement { $$ = $1; }
+            | jump_statement { $$ = $1; }
             ;
 
 case_expression: constant_expression {
+                    $$ = $1;
+                    $$->trueList = makelist(nextinstr());
+                    $$->falseList = makelist(nextinstr()+1);
+                    emit("==", "", "@", $1->addr->name);
+                    emit("goto", "");
                 }
 
 labeled_statement   : IDENTIFIER ':' M statement {
@@ -836,9 +856,15 @@ labeled_statement   : IDENTIFIER ':' M statement {
                         currentSymbolTable = tempSymbolTable;\
                     }
                     | CASE case_expression ':' M statement{
+                        $$ = new S();
+                        backpatch($2->trueList,$4);
+                        backpatch($2->falseList,nextinstr());
+                        $$->nextList = $5->nextList;
+                        $$->breakList = $5->breakList;
                     }
                     | DEFAULT ':' statement {
-                       
+                        $$ = new S();
+                        $$->nextList = $3->nextList;
                     }
                     ;
 
@@ -869,47 +895,145 @@ expression_statement    : expression ';' { $$ = $1; }
                         | ';' { $$ = new E(); }
                         ;
 
-selection_statement : IF '(' expression ')' M statement N %prec THEN {
-                    
+selection_statement : IF '(' expression ')' M statement N %prec THEN {              
+                        convIntToBool($3);
+                        $$ = new S();
+                        backpatch($3->trueList, $5);
+                        list<int> temp = merge($3->falseList, $6->nextList);
+                        $$->nextList = merge($7->nextList, temp);
+                        $$->breakList = $6->breakList;
+                        $$->continueList = $6->continueList;
                     }
                     | IF '(' expression ')' M statement N ELSE M statement {
+                        convIntToBool($3);
+                        $$ = new S();
+                        backpatch($3->trueList, $5);
+                        backpatch($3->falseList, $9);
+                        list<int> temp = merge($6->nextList, $7->nextList);
+                        $$->nextList = merge($10->nextList, temp);
+                        $$->breakList = merge($6->breakList,$10->breakList);
+                        $$->continueList = merge($6->continueList,$10->continueList);
                     }
                     | SWITCH '(' expression ')' statement {
-
+                        $$ = $5;
+                        for(auto &it:quadTable.array){
+                            if(it.arguement1=="@"){
+                                it.arguement1 = $3->addr->name;
+                            }
+                        }
+                        backpatch($5->breakList,nextinstr());
                     }
                     ;
 
 iteration_statement : WHILE W '(' X change_table M expression ')' M loop_statement {
                         $$ = new S();
-                        
+                        convIntToBool($7);
+                        backpatch($10->nextList, $6);
+                        backpatch($7->trueList, $9);
+                        $$->nextList = $7->falseList;
+                        emit("goto", convIntToStr($6));
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($10->breakList,nextinstr());
+                        backpatch($10->continueList,$6);
                     }
                     | WHILE W '(' X change_table M expression ')' '{' M block_item_list_opt '}' {
                         $$ = new S();
-                        
+                        convIntToBool($7);
+                        backpatch($11->nextList, $6);
+                        backpatch($7->trueList, $10);
+                        $$->nextList = $7->falseList;
+                        emit("goto", convIntToStr($6));
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($11->breakList,nextinstr());
+                        backpatch($11->continueList,$6);
                     }
                     | DO D X change_table M loop_statement M WHILE '(' expression ')' ';' {
                         $$ = new S();
-                        
+                        convIntToBool($10);
+                        backpatch($10->trueList, $5);
+                        backpatch($6->nextList, $7);
+                        $$->nextList = $10->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($6->breakList,nextinstr());
+                        backpatch($6->continueList,$7);
                     }
                     | DO D '{' X change_table M block_item_list_opt '}' M WHILE '(' expression ')' ';' {
                         $$ = new S();
-                        
+                        convIntToBool($12);
+                        backpatch($12->trueList, $6);
+                        backpatch($7->nextList, $9);
+                        $$->nextList = $12->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($7->breakList,nextinstr());
+                        backpatch($7->continueList,$9);
                     }
                     | FOR F '(' X change_table declaration M expression_statement M expression N ')' M loop_statement {
                         $$ = new S();
-                        
+                        convIntToBool($8);
+                        backpatch($8->trueList, $13);
+                        backpatch($11->nextList, $7);
+                        backpatch($14->nextList, $9);
+                        emit("goto", convIntToStr($9));
+                        $$->nextList = $8->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($14->breakList,nextinstr());
+                        backpatch($14->continueList,$9);
                     }
                     | FOR F '(' X change_table expression_statement M expression_statement M expression N ')' M loop_statement {
                         $$ = new S();
-                        
+                        convIntToBool($8);
+                        backpatch($8->trueList, $13);
+                        backpatch($11->nextList, $7);
+                        backpatch($14->nextList, $9);
+                        emit("goto", convIntToStr($9));
+                        $$->nextList = $8->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($14->breakList,nextinstr());
+                        backpatch($14->continueList,$9);
                     }
                     | FOR F '(' X change_table declaration M expression_statement M expression N ')' M '{' block_item_list_opt '}' {
                         $$ = new S();
-                        
+                        convIntToBool($8);
+                        backpatch($8->trueList, $13);
+                        backpatch($11->nextList, $7);
+                        backpatch($15->nextList, $9);
+                        emit("goto", convIntToStr($9));
+                        $$->nextList = $8->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($15->breakList,nextinstr());
+                        backpatch($15->continueList,$9);
                     }
                     | FOR F '(' X change_table expression_statement M expression_statement M expression N ')' M '{' block_item_list_opt '}' {
                         $$ = new S();
-                        
+                        convIntToBool($8);
+                        backpatch($8->trueList, $13);
+                        backpatch($11->nextList, $7);
+                        backpatch($15->nextList, $9);
+                        emit("goto", convIntToStr($9));
+                        $$->nextList = $8->falseList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($15->breakList,nextinstr());
+                        backpatch($15->continueList,$9);
+                    }
+                    | UNTIL U '(' X change_table M expression_statement ')' M loop_statement {
+                        $$=new S();
+                        convIntToBool($7);
+                        backpatch($7->falseList,$9);
+                        backpatch($10->nextList,$6);
+                        emit("goto",convIntToStr($6));
+                        $$->nextList = $7->trueList;
+                        blockName = "";
+                        switchTable(currentSymbolTable->parent);
+                        backpatch($10->breakList,nextinstr());
+                        backpatch($10->continueList,$6);
                     }
                     ;
 
@@ -918,6 +1042,8 @@ F   : %empty { blockName = "FOR"; }
 W   : %empty { blockName = "WHILE"; }
     ;
 D   : %empty { blockName = "DO"; }
+    ;
+U   : %empty { blockName = "UNTIL"; }
     ;
 X   : %empty { 
         string newSymbolTableName = currentSymbolTable->name + "." + blockName + "$" + to_string(SymbolTableCount++);
@@ -940,16 +1066,26 @@ change_table    : %empty {
                 }
                 ;
 
+M: %empty { $$ = nextinstr(); }
+
+N: %empty { $$ = new S(); $$->nextList = makelist(nextinstr()); emit("goto", ""); } 
+
+B: %empty { $$ = new S(); $$->breakList = makelist(nextinstr()); emit("goto", ""); }
+
+C: %empty { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto", ""); }
+
 jump_statement  : GOTO IDENTIFIER  ';' {
                     symbolTable* tempSymbolTable = currentSymbolTable;
                     while(currentSymbolTable->parent->name!="Global"){
                         currentSymbolTable = currentSymbolTable->parent;
                     }
-                    currentSymbolTable->gotoList[$2->name] = ;
+                    currentSymbolTable->gotoList[$2->name] = nextinstr();
                         currentSymbolTable = tempSymbolTable;
+                    emit("goto","");
+                    $$ = new S();
                 }
-                | CONTINUE C ';' { }
-                | BREAK B ';' {  }
+                | CONTINUE C ';' { $$ = $2; }
+                | BREAK B ';' { $$ = $2; }
                 | RETURN expression ';' {
                     symbolTable* tempSymbolTable = currentSymbolTable;
                     while(currentSymbolTable->parent->name!="Global"){
@@ -975,8 +1111,6 @@ jump_statement  : GOTO IDENTIFIER  ';' {
                 }
                 ;
 
-
-
 translation_unit    : external_declaration {}
                     | translation_unit external_declaration {}
                     | error {
@@ -989,9 +1123,7 @@ external_declaration    : function_definition {}
                         ;
 
 function_definition : declaration_specifiers declarator declaration_list_opt change_table '{' block_item_list_opt '}' {
-                        
                         currentSymbolTable->parent = globalSymbolTable;
-                      
                         for(auto it:currentSymbolTable->gotoList){
                             if(currentSymbolTable->labelList.find(it.first)!=currentSymbolTable->labelList.end()){
                                 quadTable.array[it.second].result = to_string(currentSymbolTable->labelList[it.first]);
@@ -1002,13 +1134,11 @@ function_definition : declaration_specifiers declarator declaration_list_opt cha
                         }
                         SymbolTableCount = 0;
                         switchTable(globalSymbolTable);  
-                        
                     }
                     | error '}' {
                         yyclearin;  
                     }
                     ;
-
 
 declaration_list_opt    : declaration_list {}
                         | %empty {}
@@ -1035,11 +1165,8 @@ void yyerror(const string& s) {
         cerr << "\033[1;31mError:\033[0m Unexpected end of input\n";
         exit(EXIT_FAILURE);
     }
-
     string msg = s.empty() ? "Unknown error" : s;
-
-    // Remove generic Bison prefix if present
-    const string prefix = "syntax error, ";
+    const string prefix = "Error, ";
     size_t pos = msg.find(prefix);
     if (pos != string::npos) {
         msg = msg.substr(pos + prefix.length());
@@ -1061,6 +1188,5 @@ void yyerror(const string& s) {
     } else {
         cerr << "  (Source line unavailable)\n";
     }
-
     cerr << endl;
 }
