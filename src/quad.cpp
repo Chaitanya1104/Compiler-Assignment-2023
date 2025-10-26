@@ -20,9 +20,12 @@ void quad::print(std::ostream &out) const
         out << result << " = " << arguement1 << "[" << arguement2 << "]";
     else if (opcode == "goto" || opcode == "param" || opcode == "return")
         out << opcode << " " << result;
-    else if (opcode == "call") 
-        out << result << " = "
-            << "call " << arguement1 << ", " << arguement2;
+    else if (opcode == "call"){ 
+        if(result!="")
+            out << result << " = " << "call " << arguement1 << ", " << arguement2;
+        else 
+            out << "call " << arguement1 << ", " << arguement2;
+    }
     else if (opcode == "label") 
         out << result << ": ";
     else if (opcode == "+" || opcode == "-" || opcode == "*" || opcode == "/" || opcode == "%" || opcode == "^" || opcode == "|" || opcode == "&" || opcode == "<<" || opcode == ">>") 

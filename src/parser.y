@@ -40,7 +40,6 @@
 }
 
 // TOKENS
-
 %token <symb> IDENTIFIER    
 %token <iValue> CONSTANT_INT    
 %token <sValue> CONSTANT_FLOAT  
@@ -173,7 +172,12 @@ postfix_expression  : primary_expression {
                         for (auto it = args->begin(); it != args->end(); ++it) {
                             emit("param", (*it)->name);
                         }
-                        emit("call", $$->location->name, $1->location->name, convIntToStr(args->size())); 
+                        if($1->type->base == "void" || $1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "malloc" ){
+                            emit("call", "", $1->location->name, convIntToStr(args->size()));
+                        }else{
+                            emit("call", $$->location->name, $1->location->name, convIntToStr(args->size()));
+                        }
+
                         if($1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "malloc"){
                             if(args->size()>0){
                                 if(args->front()->type->base != "ptr"){
@@ -629,7 +633,14 @@ init_declarator_list: init_declarator_list ',' init_declarator {}
                     ;
 
 init_declarator : declarator {$$ = $1;} 
-                | declarator '=' initializer {}
+                | declarator '=' initializer {
+                    if(!checkType($1,$3)){
+                            yyerror("Type mismatch");
+                        }
+                    if ($3->initValue != "") 
+                        $1->initValue = $3->initValue;
+                    emit("=", $1->name, $3->name);
+                }
                 ;
 
 storage_class_specifier : EXTERN {}
@@ -704,7 +715,6 @@ struct_declarator
 	| ':' constant_expression
 	| declarator ':' constant_expression
 	;
-
 
 type_qualifier  : CONST {}
                 ;
@@ -880,12 +890,13 @@ case_expression: constant_expression {
                 }
 
 labeled_statement   : IDENTIFIER ':' M statement {
+                         $$ = new S();
                          symbolTable* tempSymbolTable = currentSymbolTable;
                             while(currentSymbolTable->parent->name!="Global"){
                                 currentSymbolTable = currentSymbolTable->parent;
                             }
                             currentSymbolTable->labelList[$1->name] = $3;
-                        currentSymbolTable = tempSymbolTable;\
+                        currentSymbolTable = tempSymbolTable;
                     }
                     | CASE case_expression ':' M statement{
                         $$ = new S();
@@ -1129,6 +1140,7 @@ jump_statement  : GOTO IDENTIFIER  ';' {
                     }
                     currentFunctionReturn = globalSymbolTable->lookup(currentSymbolTable->name)->type->base;
                     currentSymbolTable = tempSymbolTable;
+                    emit("return", $2->addr->name);
                     if(currentFunctionReturn != $2->addr->type->base){
                         if(currentFunctionReturn!="void")yyerror("Function should return "+currentFunctionReturn);
                         else yyerror("Cannot return a value from a void function");
@@ -1142,6 +1154,7 @@ jump_statement  : GOTO IDENTIFIER  ';' {
                     }
                     currentFunctionReturn = globalSymbolTable->lookup(currentSymbolTable->name)->type->base;
                     currentSymbolTable = tempSymbolTable;
+                    emit("return", "");
                     if(currentFunctionReturn != "void"){
                         yyerror("Non-void function should return a value");
                     }
