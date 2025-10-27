@@ -3,18 +3,21 @@
 ===========================================================================
 0   :    fun: 
 1   :    temp0 = 0
-2   :    temp1 = count
-3   :    count = count + 1
-4   :    main: 
-5   :    temp1 = call fun, 0
-6   :    param temp0
-7   :    param temp1
-8   :    temp2 = call printf, 2
-9   :    temp4 = call fun, 0
-10  :    param temp3
-11  :    param temp4
-12  :    temp5 = call printf, 2
-13  :    temp6 = 0
+2   :    count = temp0
+3   :    temp1 = count
+4   :    count = count + 1
+5   :    return count
+6   :    main: 
+7   :    temp1 = call fun, 0
+8   :    param temp0
+9   :    param temp1
+10  :    call printf, 2
+11  :    temp4 = call fun, 0
+12  :    param temp3
+13  :    param temp4
+14  :    call printf, 2
+15  :    temp6 = 0
+16  :    return temp6
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

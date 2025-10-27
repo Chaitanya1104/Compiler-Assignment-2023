@@ -153,7 +153,7 @@ postfix_expression  : primary_expression {
                         $$ = new A();   
                         $$->location = symbolTable::gentemp($1->type);
                         vector<symbol*> *args = $3;
-                        if($1->location->name!="printf" && $1->location->name!="scanf" && $1->location->name!="malloc"){
+                        if($1->location->name!="printf" && $1->location->name!="scanf"){
                             symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
                             if (args->size() != functionSymbol->getArgumentCount() ) {
                                 yyerror("Function " + $1->location->name + 
@@ -172,7 +172,7 @@ postfix_expression  : primary_expression {
                         for (auto it = args->begin(); it != args->end(); ++it) {
                             emit("param", (*it)->name);
                         }
-                        if($1->type->base == "void" || $1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "malloc" ){
+                        if($1->type->base == "void" || $1->addr->name == "printf" || $1->addr->name == "scanf"){
                             emit("call", "", $1->location->name, convIntToStr(args->size()));
                         }else{
                             emit("call", $$->location->name, $1->location->name, convIntToStr(args->size()));
@@ -263,6 +263,7 @@ unary_expression    : postfix_expression { $$ = $1; }
                             $$->arrorptr = "ptr";
                             $$->addr = symbolTable::gentemp(decodeType($2->location->type->arr_or_pointer)); 
                             $$->location = $2->location;   
+                            emit("= *", $$->addr->name, $2->location->name); 
                         }
                         else if ($1 == '+') $$ = $2;
                         else if ($1 == '-') {
@@ -568,7 +569,7 @@ conditional_expression  : logical_OR_expression {$$ = $1;}
 assignment_expression   : conditional_expression {$$ = $1;} 
                         | unary_expression assignment_operator assignment_expression {
                             if ($1->arrorptr == "arr") { 
-                                if(checkType($3->addr->type,$1->addr->type)) {
+                                if(checkType($3->addr->type, $1->type)) {
                                     emit("[]=", $1->location->name, $1->addr->name, $3->addr->name); 
                                 }
                                 else{
@@ -636,9 +637,10 @@ init_declarator : declarator {$$ = $1;}
                 | declarator '=' initializer {
                     if(!checkType($1,$3)){
                             yyerror("Type mismatch");
-                        }
+                    }
                     if ($3->initValue != "") 
                         $1->initValue = $3->initValue;
+                    
                     emit("=", $1->name, $3->name);
                 }
                 ;
@@ -735,7 +737,6 @@ direct_declarator   : IDENTIFIER {
                         }
                         $$ = $1->update(new typeSymbol(data_type));
                         currentSymbol = $1;
-                        
                     }
                     | '(' declarator ')' { $$ = $2;} 
                     | direct_declarator '[' type_qualifier_list assignment_expression ']' {}
@@ -926,7 +927,6 @@ block_item_list : block_item { $$ = $1; }
                     $$ = $3;
                     $$->breakList = merge($1->breakList,$3->breakList);
                     $$->continueList = merge($1->continueList,$3->continueList);
-                    
                     backpatch($1->nextList, $2);
                 }
                 ;
@@ -1070,7 +1070,7 @@ iteration_statement : WHILE W '(' X change_table M expression ')' M loop_stateme
                         backpatch($15->breakList,nextinstr());
                         backpatch($15->continueList,$9);
                     }
-                    | UNTIL U '(' X change_table M expression_statement ')' M '{' loop_statement '}' {
+                    | UNTIL U '(' X change_table M expression ')' M '{' block_item_list_opt '}' {
                         $$=new S();
                         convIntToBool($7);
                         backpatch($7->falseList,$9);

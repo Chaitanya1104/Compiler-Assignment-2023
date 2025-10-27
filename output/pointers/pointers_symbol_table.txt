@@ -14,6 +14,7 @@
   | 1  | return                 | int                    | NULL                 |
   | 2  | a                      | int                    | NULL                 |
   | 3  | p                      | ptr(int)               | NULL                 |
-  | 4  | printf                 | int                    | NULL                 |
+  | 4  | b                      | int                    | NULL                 |
+  | 5  | printf                 | int                    | NULL                 |
   +----+------------------------+------------------------+----------------------+
 

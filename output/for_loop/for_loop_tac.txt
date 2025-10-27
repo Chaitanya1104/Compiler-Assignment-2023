@@ -4,25 +4,27 @@
 0   :    main: 
 1   :    main.FOR$0: 
 2   :    temp0 = 0
-3   :    temp1 = 5
-4   :    if i < temp1 goto 9
-5   :    goto 19
-6   :    temp2 = i
-7   :    i = i + 1
-8   :    goto 3
-9   :    temp3 = 3
-10  :    if i == temp3 goto 12
-11  :    goto 15
-12  :    main.FOR$0.FOR$1: 
-13  :    goto 19
-14  :    goto 15
-15  :    param temp4
-16  :    param i
-17  :    temp5 = call printf, 2
-18  :    goto 6
-19  :    param temp0
-20  :    temp1 = call printf, 1
-21  :    temp2 = 0
+3   :    i = temp0
+4   :    temp1 = 5
+5   :    if i < temp1 goto 10
+6   :    goto 20
+7   :    temp2 = i
+8   :    i = i + 1
+9   :    goto 4
+10  :    temp3 = 3
+11  :    if i == temp3 goto 13
+12  :    goto 16
+13  :    main.FOR$0.FOR$1: 
+14  :    goto 20
+15  :    goto 16
+16  :    param temp4
+17  :    param i
+18  :    call printf, 2
+19  :    goto 7
+20  :    param temp0
+21  :    call printf, 1
+22  :    temp2 = 0
+23  :    return temp2
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

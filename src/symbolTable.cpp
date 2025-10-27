@@ -18,7 +18,7 @@ string printType(typeSymbol *t)
         return "unknown";
 }
 
-static int sizeOfBaseType(const string &base)
+static int sizeOfBaseType(string base)
 {
     if (base == "void")
         return 0;

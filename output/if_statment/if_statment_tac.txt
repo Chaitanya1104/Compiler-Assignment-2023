@@ -3,39 +3,43 @@
 ===========================================================================
 0   :    main: 
 1   :    temp0 = 4
-2   :    temp1 = 2
-3   :    temp2 = n % temp1
-4   :    temp3 = 0
-5   :    if temp2 == temp3 goto 7
-6   :    goto 12
-7   :    main.$0: 
-8   :    param temp0
-9   :    param n
-10  :    temp1 = call printf, 2
-11  :    goto 12
-12  :    temp4 = 2
-13  :    temp5 = n % temp4
-14  :    temp6 = 0
-15  :    if temp5 != temp6 goto 17
-16  :    goto 22
-17  :    main.$1: 
-18  :    param temp0
-19  :    param n
-20  :    temp1 = call printf, 2
-21  :    goto 26
-22  :    main.$2: 
-23  :    param temp0
-24  :    param n
-25  :    temp1 = call printf, 2
-26  :    temp7 = 20
-27  :    temp8 = 18
-28  :    if x > y goto 30
-29  :    goto 34
-30  :    main.$3: 
-31  :    param temp0
-32  :    temp1 = call printf, 1
-33  :    goto 34
-34  :    temp9 = 0
+2   :    n = temp0
+3   :    temp1 = 2
+4   :    temp2 = n % temp1
+5   :    temp3 = 0
+6   :    if temp2 == temp3 goto 8
+7   :    goto 13
+8   :    main.$0: 
+9   :    param temp0
+10  :    param n
+11  :    call printf, 2
+12  :    goto 13
+13  :    temp4 = 2
+14  :    temp5 = n % temp4
+15  :    temp6 = 0
+16  :    if temp5 != temp6 goto 18
+17  :    goto 23
+18  :    main.$1: 
+19  :    param temp0
+20  :    param n
+21  :    call printf, 2
+22  :    goto 27
+23  :    main.$2: 
+24  :    param temp0
+25  :    param n
+26  :    call printf, 2
+27  :    temp7 = 20
+28  :    x = temp7
+29  :    temp8 = 18
+30  :    y = temp8
+31  :    if x > y goto 33
+32  :    goto 37
+33  :    main.$3: 
+34  :    param temp0
+35  :    call printf, 1
+36  :    goto 37
+37  :    temp9 = 0
+38  :    return temp9
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

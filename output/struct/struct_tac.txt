@@ -9,11 +9,12 @@
 5   :    s1.myLetter = temp1
 6   :    param temp2
 7   :    param s1.myNum
-8   :    temp3 = call printf, 2
+8   :    call printf, 2
 9   :    param temp4
 10  :    param s1.myLetter
-11  :    temp5 = call printf, 2
+11  :    call printf, 2
 12  :    temp6 = 0
+13  :    return temp6
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================
