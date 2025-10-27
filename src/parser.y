@@ -24,6 +24,7 @@
     extern int SymbolTableCount;  
     extern string blockName;   
     string currentFunctionReturn = "";
+    string is_static="no";
 %}
 
 %union {
@@ -614,9 +615,10 @@ expression  : assignment_expression {$$ = $1;}
 constant_expression : conditional_expression {$$ = $1;}
                     ;
 
-declaration : declaration_specifiers init_declarator_list ';' {}
-            | declaration_specifiers ';' {}
+declaration : declaration_specifiers init_declarator_list ';' { is_static = "no"; }
+            | declaration_specifiers ';' { is_static = "no"; }
             | error ';' {
+                is_static = "no";
                 yyclearin;  
             }
             ;
@@ -640,13 +642,15 @@ init_declarator : declarator {$$ = $1;}
                     }
                     if ($3->initValue != "") 
                         $1->initValue = $3->initValue;
-                    
-                    emit("=", $1->name, $3->name);
+
+                    if(!$1->isStatic) {
+                        emit("=", $1->name, $3->name);
+                    }
                 }
                 ;
 
 storage_class_specifier : EXTERN {}
-                        | STATIC {}
+                        | STATIC {is_static="yes";}
                         | AUTO {}
                         | REGISTER {}
                         ;
@@ -736,6 +740,9 @@ direct_declarator   : IDENTIFIER {
                             $1 = currentSymbolTable->lookup($1->name);
                         }
                         $$ = $1->update(new typeSymbol(data_type));
+                        if (is_static == "yes") {
+                            $1->isStatic = true;
+                        }
                         currentSymbol = $1;
                     }
                     | '(' declarator ')' { $$ = $2;} 

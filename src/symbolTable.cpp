@@ -2,8 +2,11 @@
 #include <iomanip>
 using namespace std;
 
+
+// Initialization for typeSymbol constructor
 typeSymbol::typeSymbol(string base_, string arr_or_pointer_, int width_) : base(base_), width(width_), arr_or_pointer(arr_or_pointer_) {}
 
+// Return the string representation of the type
 string printType(typeSymbol *t)
 {
     if (t == NULL)
@@ -18,6 +21,7 @@ string printType(typeSymbol *t)
         return "unknown";
 }
 
+//return the type size of the base type
 static int sizeOfBaseType(string base)
 {
     if (base == "void")
@@ -28,14 +32,11 @@ static int sizeOfBaseType(string base)
         return 4;
     else if (base == "float")
         return 8;
-    else if (base == "ptr")
-        return 4;
-    else if (base.rfind("ptr:", 0) == 0)
-        return 4;
     else
         return 0;
 }
 
+//return the type size of the symbol
 int sizeOfType(typeSymbol *t)
 {
     if (t == NULL)
@@ -49,6 +50,7 @@ int sizeOfType(typeSymbol *t)
     else
         return sizeOfBaseType(t->base);
 }
+
 
 string encodeType(typeSymbol *t)
 {
@@ -66,6 +68,7 @@ typeSymbol *decodeType(const string &repr)
     return new typeSymbol(repr);
 }
 
+//function to convert one type to another type
 symbol *convType(symbol *s, string t)
 {
     symbol *temp = symbolTable::gentemp(new typeSymbol(t));
@@ -114,6 +117,7 @@ symbol *convType(symbol *s, string t)
     return s;
 }
 
+//function to check if two types are same
 bool checkType(typeSymbol *t1, typeSymbol *t2)
 {
     if (t1 == NULL && t2 == NULL) {
@@ -132,13 +136,15 @@ bool checkType(typeSymbol *t1, typeSymbol *t2)
 }
 
 
-symbol::symbol(string name_, string type_, string arr_or_pointer, int width) : name(name_), initValue("-"), offset(0), nestedTable(NULL)
+// Initialization for symbol constructor
+symbol::symbol(string name_, string type_, string arr_or_pointer, int width) : name(name_), initValue("-"), offset(0), nestedTable(NULL), isStatic(false)
 {
     type = new typeSymbol(type_, arr_or_pointer, width);
     size = sizeOfType(type);
     arguments = {};
 }
 
+// Update the type of the symbol
 symbol *symbol::update(typeSymbol *t)
 {
     type = t;
@@ -146,6 +152,7 @@ symbol *symbol::update(typeSymbol *t)
     return this;
 }
 
+//function to check if two symbols have same type
 bool checkType(symbol *&s1, symbol *&s2)
 {
     typeSymbol *t1 = s1->type;
@@ -153,8 +160,10 @@ bool checkType(symbol *&s1, symbol *&s2)
     return checkType(t1, t2);
 }
 
+// Initialization for symbolTable constructor
 symbolTable::symbolTable(string name_) : name(name_), count(0), parent(NULL) {}
 
+// Lookup function to find a symbol in the symbol table and its parent tables
 symbol *symbolTable::lookup(string name)
 {
     for (list<symbol>::iterator it = table.begin(); it != table.end(); it++)
@@ -185,6 +194,7 @@ symbol *symbolTable::lookup(string name)
     return NULL;
 }
 
+// Global lookup function to find a symbol only in the current symbol table
 symbol *symbolTable::globalLookup(string name)
 {
     for (list<symbol>::iterator it = table.begin(); it != table.end(); it++)
@@ -200,6 +210,7 @@ symbol *symbolTable::globalLookup(string name)
     return sym;
 }
 
+// Lookup function to check for redeclaration in the current symbol table only
 bool symbolTable::lookupFordeclarationOnlyInTable(string name){
     for (list<symbol>::iterator it = table.begin(); it != table.end(); it++)
     {
@@ -211,6 +222,7 @@ bool symbolTable::lookupFordeclarationOnlyInTable(string name){
     return false;
 }
 
+// Lookup function to check for redeclaration in the current symbol table only
 bool symbolTable::lookupForRedeclaration(string name)
 {
     for (list<symbol>::iterator it = table.begin(); it != table.end(); it++)
@@ -223,7 +235,7 @@ bool symbolTable::lookupForRedeclaration(string name)
     return false;
 }
 
-
+// Lookup function to check for redeclaration in the current symbol table only
 bool symbolTable::lookupFordeclaration(string name)
 {
     for (list<symbol>::iterator it = table.begin(); it != table.end(); it++)
@@ -252,6 +264,7 @@ bool symbolTable::lookupFordeclaration(string name)
     return false;
 }
 
+// Function to generate a new temporary symbol
 symbol *symbolTable::gentemp(typeSymbol *t, string initValue)
 {
     string name = "temp" + convIntToStr(currentSymbolTable->count++);
@@ -259,10 +272,10 @@ symbol *symbolTable::gentemp(typeSymbol *t, string initValue)
     sym->type = t;
     sym->initValue = initValue;
     sym->size = sizeOfType(t);
-    // currentSymbolTable->table.push_back(*sym);
     return sym;
 }
 
+// Function to print the symbol table
 void symbolTable::print(ostream &out, int indentLevel)
 {
     string indent(indentLevel * 2, ' ');
@@ -270,15 +283,17 @@ void symbolTable::print(ostream &out, int indentLevel)
     const int width_num = 4;
     const int width_name = 24;
     const int width_type = 24;
+    const int width_static = 10;
     const int width_nested = 22;
 
-    const int total_width = width_num + width_name + width_type + width_nested + 5; 
+    const int total_width = width_num + width_name + width_type + width_static + width_nested + 6; 
 
     auto drawLine = [&](char left, char fill, char mid, char right) {
         out << indent << left
             << string(width_num, fill) << mid
             << string(width_name, fill) << mid
             << string(width_type, fill) << mid
+            << string(width_static, fill) << mid
             << string(width_nested, fill) << right << endl;
     };
 
@@ -292,6 +307,7 @@ void symbolTable::print(ostream &out, int indentLevel)
     out << indent << "| " << setw(width_num - 1) << left << "#"
         << "| " << setw(width_name - 1) << "Name"
         << "| " << setw(width_type - 1) << "Type"
+        << "| " << setw(width_static - 1) << "Static"
         << "| " << setw(width_nested - 1) << "Nested" << "|" << endl;
 
     drawLine('+', '-', '+', '+');
@@ -307,6 +323,7 @@ void symbolTable::print(ostream &out, int indentLevel)
         out << indent << "| " << setw(width_num - 1) << left << count++
             << "| " << setw(width_name - 1) << it.name
             << "| " << setw(width_type - 1) << printType(it.type)
+            << "| " << setw(width_static - 1) << (it.isStatic ? "yes" : "no")
             << "| " << setw(width_nested - 1) << nestedName << "|" << endl;
 
         if (it.nestedTable != NULL)
@@ -322,6 +339,7 @@ void symbolTable::print(ostream &out, int indentLevel)
     }
 }
 
+// Function to update offsets of symbols in the symbol table
 void symbolTable::update()
 {
     list<symbolTable *> tableList;
@@ -352,6 +370,7 @@ void symbolTable::update()
     }
 }
 
+// Function to convert boolean expression to integer expression
 E *convBoolToInt(E *expr)
 {
     if (expr->exprType == "bool")
@@ -366,11 +385,13 @@ E *convBoolToInt(E *expr)
     return expr;
 }
 
+// Function to switch the given symbol table
 void switchTable(symbolTable *newTable)
 {
     currentSymbolTable = newTable;
 }
 
+// Function to print the all symbol table
 void print_symbol_table(std::ostream &out)
 {
     if (globalSymbolTable != NULL)

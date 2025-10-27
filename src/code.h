@@ -36,9 +36,10 @@ class symbol {
     typeSymbol* type;   
     string initValue;   
     int size; 
-    int offset; 
+    int offset;
     symbolTable* nestedTable;  
     vector<symbol*> arguments; 
+    bool isStatic;
     
     void addArgument(symbol* arg) {
         arguments.push_back(arg);

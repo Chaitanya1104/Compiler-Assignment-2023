@@ -2,12 +2,16 @@
 #include <iomanip>
 using namespace std;
 
+// Initialization for quad constructors with string arguments
 quad::quad(string res, string arg1_, string operation, string arg2_) : result(res), arguement1(arg1_), opcode(operation), arguement2(arg2_) {}
 
+// Initialization for quad constructors with int arguments and convert int to string
 quad::quad(string res, int arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convIntToStr(arg1_); }
 
+// Initialization for quad constructors with float argument and convert float to string
 quad::quad(string res, float arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convFloatToStr(arg1_); }
 
+// Function to print a single quad representation
 void quad::print(std::ostream &out) const
 {
     if (opcode == "=") 
@@ -38,6 +42,7 @@ void quad::print(std::ostream &out) const
         out << "Unknown Operator";
 }
 
+// Function to print the entire quad list 
 void quadList::print(std::ostream &out)
 {
     string separator(75, '=');
@@ -56,41 +61,48 @@ void quadList::print(std::ostream &out)
     out << separator << endl;
 }
 
+// Function to emit a new quad and add it to the quad list
 void emit(string op, string result, string arguement1, string arguement2)
 {
     quad *q = new quad(result, arguement1, op, arguement2);
     quadTable.array.push_back(*q);
 }
 
+// Overloaded emit function for int arguement1
 void emit(string op, string result, int arguement1, string arguement2)
 {
     quad *q = new quad(result, arguement1, op, arguement2);
     quadTable.array.push_back(*q);
 }
 
+// Overloaded emit function for float arguement1
 void emit(string op, string result, float arguement1, string arguement2)
 {
     quad *q = new quad(result, arguement1, op, arguement2);
     quadTable.array.push_back(*q);
 }
 
+// Function to get the next instruction index
 int nextinstr()
 {
     return quadTable.array.size();
 }
 
+// Function to create a new list with a single integer
 list<int> makelist(int i)
 {
     list<int> l(1, i);
     return l;
 }
 
+// Function to merge two lists of integers
 list<int> merge(list<int> &list1, list<int> &list2)
 {
     list1.merge(list2);
     return list1;
 }
 
+// Function to backpatch a list of quads with a given address
 void backpatch(list<int> l, int address)
 {
     string str = convIntToStr(address);
@@ -100,16 +112,19 @@ void backpatch(list<int> l, int address)
     }
 }
 
+// Function to convert integer to string
 string convIntToStr(int i)
 {
     return to_string(i);
 }
 
+// Function to convert float to string
 string convFloatToStr(float f)
 {
     return to_string(f);
 }
 
+// Function to convert integer expression to boolean expression
 E *convIntToBool(E *expr)
 {
     if (expr->exprType != "bool")

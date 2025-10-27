@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
         cout << "  \033[1;33m--help\033[0m                   Display this help message.\n";
         cout << "  \033[1;33m--input=<input_file>\033[0m     Specify the input file to process.\n";
         cout << "                           Example: --input=./Testcases/array.cpp\n";
-        cout << "  \033[1;33m--output=<output_dir>\033[0m   Directory for outputs (default ./output).\n";
+        cout << "  \033[1;33m--output=<output_dir>\033[0m    Directory for outputs (default ./output).\n";
         cout << "                           Example: --output=./results\n";
         cout << "                           Then → ./results/array/array_tac.txt\n";
         cout << "                                ./results/array/array_symbol_table.txt\n\n";

@@ -164,4 +164,3 @@ L?\"(\\.|[^\\"])*\"      { prev_line_no = line_no; prev_col_no = col_no; col_no 
 int yywrap(){
     return 1;
 }
-/* "until"         { prev_line_no = line_no; prev_col_no = col_no; col_no += yyleng;  return(UNTIL); } */
