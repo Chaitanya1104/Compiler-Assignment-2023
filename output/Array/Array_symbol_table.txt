@@ -7,7 +7,7 @@
 +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
 
   +---------------------------------------------------------------------------------------------------------------------------+
-  | Symbol Table : main                 Parent : Global               Total Size : 88        |                                                                      
+  | Symbol Table : main                 Parent : Global               Total Size : 172       |                                                                      
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
   | #  | Name                   | Type                   | Size     | Offset   | Init Value    | Static   | Nested               |
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
@@ -29,6 +29,27 @@
   | 16 | main.temp13            | int                    | 4        | 72       | 4             | no       | NULL                 |
   | 17 | main.temp14            | int                    | 4        | 76       |               | no       | NULL                 |
   | 18 | main.temp15            | int                    | 4        | 80       | 4             | no       | NULL                 |
-  | 19 | main.temp16            | int                    | 4        | 84       | 0             | no       | NULL                 |
+  | 19 | printf                 | int                    | 4        | 84       | -             | no       | NULL                 |
+  | 20 | main.temp16            | int                    | 4        | 88       | 0             | no       | NULL                 |
+  | 21 | main.temp17            | int                    | 4        | 92       |               | no       | NULL                 |
+  | 22 | main.temp18            | int                    | 4        | 96       |               | no       | NULL                 |
+  | 23 | main.temp19            | int                    | 4        | 100      |               | no       | NULL                 |
+  | 24 | main.temp20            | int                    | 4        | 104      | 1             | no       | NULL                 |
+  | 25 | main.temp21            | int                    | 4        | 108      |               | no       | NULL                 |
+  | 26 | main.temp22            | int                    | 4        | 112      |               | no       | NULL                 |
+  | 27 | main.temp23            | int                    | 4        | 116      |               | no       | NULL                 |
+  | 28 | main.temp24            | int                    | 4        | 120      | 2             | no       | NULL                 |
+  | 29 | main.temp25            | int                    | 4        | 124      |               | no       | NULL                 |
+  | 30 | main.temp26            | int                    | 4        | 128      |               | no       | NULL                 |
+  | 31 | main.temp27            | int                    | 4        | 132      |               | no       | NULL                 |
+  | 32 | main.temp28            | int                    | 4        | 136      | 3             | no       | NULL                 |
+  | 33 | main.temp29            | int                    | 4        | 140      |               | no       | NULL                 |
+  | 34 | main.temp30            | int                    | 4        | 144      |               | no       | NULL                 |
+  | 35 | main.temp31            | int                    | 4        | 148      |               | no       | NULL                 |
+  | 36 | main.temp32            | int                    | 4        | 152      | 4             | no       | NULL                 |
+  | 37 | main.temp33            | int                    | 4        | 156      |               | no       | NULL                 |
+  | 38 | main.temp34            | int                    | 4        | 160      |               | no       | NULL                 |
+  | 39 | main.temp35            | int                    | 4        | 164      |               | no       | NULL                 |
+  | 40 | main.temp36            | int                    | 4        | 168      | 0             | no       | NULL                 |
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
 

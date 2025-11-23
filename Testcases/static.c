@@ -6,7 +6,7 @@ int fun(){
 }
 
 int main(){
-    printf("%d ", fun());
-    printf("%d ", fun());
+    printf(fun());
+    printf(fun());
     return 0;
 }

@@ -9,34 +9,80 @@
 [4]       num2 = main.temp1
 [5]       main.temp2 = num1 + num2
 [6]       result = main.temp2
-[7]       main.temp4 = call printf, 4
-[8]       main.temp5 = num1 - num2
-[9]       result = main.temp5
-[10]      main.temp7 = call printf, 4
-[11]      main.temp8 = num1 * num2
-[12]      result = main.temp8
-[13]      main.temp10 = call printf, 4
-[14]      main.temp11 = num1 / num2
-[15]      result = main.temp11
-[16]      main.temp13 = call printf, 4
-[17]      main.temp14 = num1 % num2
-[18]      result = main.temp14
-[19]      main.temp16 = call printf, 4
-[20]      main.temp17 = 10
-[21]      x = main.temp17
-[22]      main.temp19 = call printf, 2
-[23]      main.temp20 = x
-[24]      x = x + 1
-[25]      main.temp22 = call printf, 2
-[26]      main.temp23 = x
-[27]      x = x - 1
-[28]      main.temp25 = call printf, 2
-[29]      main.temp27 = call scanf, 2
-[30]      main.temp28 = num1 + num2
-[31]      a = main.temp28
-[32]      main.temp30 = call printf, 2
-[33]      main.temp31 = 0
-[34]      return main.temp31
+[7]       param main.temp3
+[8]       main.temp4 = call print_string, 1
+[9]       param result
+[10]      main.temp5 = call printf, 1
+[11]      param main.temp6
+[12]      main.temp7 = call print_string, 1
+[13]      main.temp8 = num1 - num2
+[14]      result = main.temp8
+[15]      param main.temp9
+[16]      main.temp10 = call print_string, 1
+[17]      param result
+[18]      main.temp11 = call printf, 1
+[19]      param main.temp12
+[20]      main.temp13 = call print_string, 1
+[21]      main.temp14 = num1 * num2
+[22]      result = main.temp14
+[23]      param main.temp15
+[24]      main.temp16 = call print_string, 1
+[25]      param result
+[26]      main.temp17 = call printf, 1
+[27]      param main.temp18
+[28]      main.temp19 = call print_string, 1
+[29]      main.temp20 = num1 / num2
+[30]      result = main.temp20
+[31]      param main.temp21
+[32]      main.temp22 = call print_string, 1
+[33]      param result
+[34]      main.temp23 = call printf, 1
+[35]      param main.temp24
+[36]      main.temp25 = call print_string, 1
+[37]      main.temp26 = num1 % num2
+[38]      result = main.temp26
+[39]      param main.temp27
+[40]      main.temp28 = call print_string, 1
+[41]      param result
+[42]      main.temp29 = call printf, 1
+[43]      param main.temp30
+[44]      main.temp31 = call print_string, 1
+[45]      main.temp32 = 10
+[46]      x = main.temp32
+[47]      param main.temp33
+[48]      main.temp34 = call print_string, 1
+[49]      param result
+[50]      main.temp35 = call printf, 1
+[51]      param main.temp36
+[52]      main.temp37 = call print_string, 1
+[53]      main.temp38 = x
+[54]      x = x + 1
+[55]      param main.temp39
+[56]      main.temp40 = call print_string, 1
+[57]      param x
+[58]      main.temp41 = call printf, 1
+[59]      param main.temp42
+[60]      main.temp43 = call print_string, 1
+[61]      main.temp44 = x
+[62]      x = x - 1
+[63]      param main.temp45
+[64]      main.temp46 = call print_string, 1
+[65]      param x
+[66]      main.temp47 = call printf, 1
+[67]      param main.temp48
+[68]      main.temp49 = call print_string, 1
+[69]      param a
+[70]      main.temp50 = call scanf, 1
+[71]      main.temp51 = num1 + num2
+[72]      a = main.temp51
+[73]      param main.temp52
+[74]      main.temp53 = call print_string, 1
+[75]      param a
+[76]      main.temp54 = call printf, 1
+[77]      param main.temp55
+[78]      main.temp56 = call print_string, 1
+[79]      main.temp57 = 0
+[80]      return main.temp57
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

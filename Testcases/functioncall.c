@@ -1,6 +1,6 @@
 // Void function definition
 void hello() {
-    printf("GeeksforGeeks\n");
+    print_string("GeeksforGeeks\n");
 }
 
 // Return-type function definition
@@ -15,7 +15,9 @@ int main() {
 
     // Calling the return-type function
     int result = square(5);
-    printf("Square of 5 is: %d", result);
+    print_string("Square of 5 is: ");
+    printf(result);
+    print_string("\n");
 
     return 0;
 }

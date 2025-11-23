@@ -15,7 +15,7 @@
   | 2  | i                      | int                    | 4        | 0        | 0             | no       | NULL                 |
   | 3  | main.temp0             | int                    | 4        | 4        | 0             | no       | NULL                 |
   | 4  | main.DO$0              | block                  | 20       | 8        | -             | no       | main.DO$0            |
-  | 5  | printf                 | int                    | 4        | 28       | -             | no       | NULL                 |
+  | 5  | print_string           | int                    | 4        | 28       | -             | no       | NULL                 |
   | 6  | main.temp1             | ptr(char)              | 4        | 32       | "\n"          | no       | NULL                 |
   | 7  | main.temp2             | int                    | 4        | 36       |               | no       | NULL                 |
   | 8  | main.temp3             | int                    | 4        | 40       | 0             | no       | NULL                 |
@@ -26,7 +26,7 @@
     +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
     | #  | Name                   | Type                   | Size     | Offset   | Init Value    | Static   | Nested               |
     +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
-    | 1  | printf                 | int                    | 4        | 8        | -             | no       | NULL                 |
+    | 1  | print_string           | int                    | 4        | 8        | -             | no       | NULL                 |
     | 2  | main.DO$0.temp0        | ptr(char)              | 4        | 12       | "Hello, Wor...| no       | NULL                 |
     | 3  | main.DO$0.temp1        | int                    | 4        | 16       |               | no       | NULL                 |
     | 4  | main.DO$0.temp2        | int                    | 4        | 20       |               | no       | NULL                 |

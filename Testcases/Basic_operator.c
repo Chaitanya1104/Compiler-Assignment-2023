@@ -6,37 +6,57 @@ int main() {
 
     // Addition
     result = num1 + num2;
-    printf("Addition: %d + %d = %d\n", num1, num2, result);
+    print_string("Addition:=\n");
+    printf(result);
+    print_string("\n");
 
     // Subtraction
     result = num1 - num2;
-    printf("Subtraction: %d - %d = %d\n", num1, num2, result);
+    print_string("Subtraction:\n");
+    printf(result);
+    print_string("\n");
 
     // Multiplication
     result = num1 * num2;
-    printf("Multiplication: %d * %d = %d\n", num1, num2, result);
+    print_string("Multiplication:\n");
+    printf(result);
+    print_string("\n");
 
     // Division
     // Note: Integer division truncates the decimal part.
     // For floating-point division, cast operands to float/double.
     result = num1 / num2;
-    printf("Division (integer): %d / %d = %d\n", num1, num2, result);
+    print_string("Division (integer):\n");
+    printf(result);
+    print_string("\n");
 
     // Modulo (Remainder)
     result = num1 % num2;
-    printf("Modulo: %d %% %d = %d\n", num1, num2, result);
-
+    print_string("Modulo:\n");
+    printf(result);
+    print_string("\n");
+    
     // Increment and Decrement operators
     int x = 10;
-    printf("Original x: %d\n", x);
+    print_string("Original x:\n");
+    printf(result);
+    print_string("\n");
+
     x++; // Increment x by 1
-    printf("After increment (x++): %d\n", x);
+    print_string("After increment (x++): %d\n");
+    printf(x);
+    print_string("\n");
+
     x--; // Decrement x by 1
-    printf("After decrement (x--): %d\n", x);
+    print_string("After decrement (x--):\n");
+    printf(x);
+    print_string("\n");
 
     int a;
-    scanf("Enter the value of a: %d \n",a);
+    scanf(a);
     a+=num1+num2;
-    printf("The value of x is %d",a);
+    print_string("The value of a is ");
+    printf(a);
+    print_string("\n");
     return 0;
 }

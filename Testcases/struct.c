@@ -9,8 +9,11 @@ int main() {
   s1.myNum = 13;
   s1.myLetter = 'B';
 
-  printf("My number: %d\n", s1.myNum);
-  printf("My letter: %c\n", s1.myLetter);
-
+  print_string("My number: ");
+  printf(s1.myNum);
+  print_string("\n");
+  print_string("My letter: ");
+  printf(s1.myLetter);
+  print_string("\n");
   return 0;
 }

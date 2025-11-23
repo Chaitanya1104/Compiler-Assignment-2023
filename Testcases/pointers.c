@@ -3,5 +3,5 @@ int main(){
     int *p;
     p=&a;
     int b=*p;
-    printf("%d",*p);
+    printf(*p);
 }

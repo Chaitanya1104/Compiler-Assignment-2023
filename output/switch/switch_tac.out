@@ -7,23 +7,27 @@
 3   :    main.$0: 
 4   :    main.$0.temp0 = 1
 5   :    if var == main.$0.temp0 goto 7
-6   :    goto 8
-7   :    main.$0.temp2 = call printf, 1
-8   :    goto 21
-9   :    main.$0.temp3 = 2
-10  :    if var == main.$0.temp3 goto 12
-11  :    goto 13
-12  :    main.$0.temp5 = call printf, 1
-13  :    goto 21
-14  :    main.$0.temp6 = 3
-15  :    if var == main.$0.temp6 goto 17
-16  :    goto 18
-17  :    main.$0.temp8 = call printf, 1
+6   :    goto 9
+7   :    param main.$0.temp1
+8   :    main.$0.temp2 = call print_string, 1
+9   :    goto 25
+10  :    main.$0.temp3 = 2
+11  :    if var == main.$0.temp3 goto 13
+12  :    goto 15
+13  :    param main.$0.temp4
+14  :    main.$0.temp5 = call print_string, 1
+15  :    goto 25
+16  :    main.$0.temp6 = 3
+17  :    if var == main.$0.temp6 goto 19
 18  :    goto 21
-19  :    main.$0.temp10 = call printf, 1
-20  :    goto 21
-21  :    main.temp1 = 0
-22  :    return main.temp1
+19  :    param main.$0.temp7
+20  :    main.$0.temp8 = call print_string, 1
+21  :    goto 25
+22  :    param main.$0.temp9
+23  :    main.$0.temp10 = call print_string, 1
+24  :    goto 25
+25  :    main.temp1 = 0
+26  :    return main.temp1
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

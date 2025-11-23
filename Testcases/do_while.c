@@ -1,9 +1,9 @@
 int main() {
     int i=0;
     do{
-        printf("Hello, World!\n");
+        print_string("Hello, World!\n");
         i++;
     }while(i<10);
-    printf("\n");
+    print_string("\n");
     return 0;
 }

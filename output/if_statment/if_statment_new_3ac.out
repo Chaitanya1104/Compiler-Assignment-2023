@@ -14,44 +14,54 @@
 [8]   L0: 
 
 [9]   main.$0: 
-[10]      main.$0.temp1 = call printf, 2
-[11]      goto L1
+[10]      param n
+[11]      main.$0.temp0 = call printf, 1
+[12]      param main.$0.temp1
+[13]      main.$0.temp2 = call print_string, 1
+[14]      goto L1
 
-[12]  L1: 
-[13]      main.temp4 = 2
-[14]      main.temp5 = n % main.temp4
-[15]      main.temp6 = 0
-[16]      if main.temp5 != main.temp6 goto L2
-[17]      goto L3
+[15]  L1: 
+[16]      main.temp4 = 2
+[17]      main.temp5 = n % main.temp4
+[18]      main.temp6 = 0
+[19]      if main.temp5 != main.temp6 goto L2
+[20]      goto L3
 
-[18]  L2: 
+[21]  L2: 
 
-[19]  main.$1: 
-[20]      main.$1.temp1 = call printf, 2
-[21]      goto L4
+[22]  main.$1: 
+[23]      param n
+[24]      main.$1.temp0 = call printf, 1
+[25]      param main.$1.temp1
+[26]      main.$1.temp2 = call print_string, 1
+[27]      goto L4
 
-[22]  L3: 
+[28]  L3: 
 
-[23]  main.$2: 
-[24]      main.$2.temp1 = call printf, 2
+[29]  main.$2: 
+[30]      param n
+[31]      main.$2.temp0 = call printf, 1
+[32]      param main.$2.temp1
+[33]      main.$2.temp2 = call print_string, 1
 
-[25]  L4: 
-[26]      main.temp7 = 20
-[27]      x = main.temp7
-[28]      main.temp8 = 18
-[29]      y = main.temp8
-[30]      if x > y goto L5
-[31]      goto L6
+[34]  L4: 
+[35]      main.temp7 = 20
+[36]      x = main.temp7
+[37]      main.temp8 = 18
+[38]      y = main.temp8
+[39]      if x > y goto L5
+[40]      goto L6
 
-[32]  L5: 
+[41]  L5: 
 
-[33]  main.$3: 
-[34]      main.$3.temp1 = call printf, 1
-[35]      goto L6
+[42]  main.$3: 
+[43]      param main.$3.temp0
+[44]      main.$3.temp1 = call print_string, 1
+[45]      goto L6
 
-[36]  L6: 
-[37]      main.temp9 = 0
-[38]      return main.temp9
+[46]  L6: 
+[47]      main.temp9 = 0
+[48]      return main.temp9
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

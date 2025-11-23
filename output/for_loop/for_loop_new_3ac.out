@@ -30,13 +30,15 @@
 [19]      goto L4
 
 [20]  L4: 
-[21]      main.FOR$0.temp5 = call printf, 2
-[22]      goto L5
+[21]      param i
+[22]      main.FOR$0.temp4 = call printf, 1
+[23]      goto L5
 
-[23]  L1: 
-[24]      main.temp1 = call printf, 1
-[25]      main.temp2 = 0
-[26]      return main.temp2
+[24]  L1: 
+[25]      param main.temp0
+[26]      main.temp1 = call print_string, 1
+[27]      main.temp2 = 0
+[28]      return main.temp2
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

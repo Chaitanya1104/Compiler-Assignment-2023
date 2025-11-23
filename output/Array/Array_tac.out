@@ -24,7 +24,27 @@
 20  :    main.temp15 = 4
 21  :    arr[main.temp14] = main.temp15
 22  :    main.temp16 = 0
-23  :    return main.temp16
+23  :    main.temp17 = main.temp16 * 4
+24  :    param main.temp18
+25  :    main.temp19 = call printf, 1
+26  :    main.temp20 = 1
+27  :    main.temp21 = main.temp20 * 4
+28  :    param main.temp22
+29  :    main.temp23 = call printf, 1
+30  :    main.temp24 = 2
+31  :    main.temp25 = main.temp24 * 4
+32  :    param main.temp26
+33  :    main.temp27 = call printf, 1
+34  :    main.temp28 = 3
+35  :    main.temp29 = main.temp28 * 4
+36  :    param main.temp30
+37  :    main.temp31 = call printf, 1
+38  :    main.temp32 = 4
+39  :    main.temp33 = main.temp32 * 4
+40  :    param main.temp34
+41  :    main.temp35 = call printf, 1
+42  :    main.temp36 = 0
+43  :    return main.temp36
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

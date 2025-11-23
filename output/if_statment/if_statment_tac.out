@@ -8,31 +8,41 @@
 4   :    main.temp2 = n % main.temp1
 5   :    main.temp3 = 0
 6   :    if main.temp2 == main.temp3 goto 8
-7   :    goto 11
+7   :    goto 14
 8   :    main.$0: 
-9   :    main.$0.temp1 = call printf, 2
-10  :    goto 11
-11  :    main.temp4 = 2
-12  :    main.temp5 = n % main.temp4
-13  :    main.temp6 = 0
-14  :    if main.temp5 != main.temp6 goto 16
-15  :    goto 19
-16  :    main.$1: 
-17  :    main.$1.temp1 = call printf, 2
-18  :    goto 21
-19  :    main.$2: 
-20  :    main.$2.temp1 = call printf, 2
-21  :    main.temp7 = 20
-22  :    x = main.temp7
-23  :    main.temp8 = 18
-24  :    y = main.temp8
-25  :    if x > y goto 27
-26  :    goto 30
-27  :    main.$3: 
-28  :    main.$3.temp1 = call printf, 1
-29  :    goto 30
-30  :    main.temp9 = 0
-31  :    return main.temp9
+9   :    param n
+10  :    main.$0.temp0 = call printf, 1
+11  :    param main.$0.temp1
+12  :    main.$0.temp2 = call print_string, 1
+13  :    goto 14
+14  :    main.temp4 = 2
+15  :    main.temp5 = n % main.temp4
+16  :    main.temp6 = 0
+17  :    if main.temp5 != main.temp6 goto 19
+18  :    goto 25
+19  :    main.$1: 
+20  :    param n
+21  :    main.$1.temp0 = call printf, 1
+22  :    param main.$1.temp1
+23  :    main.$1.temp2 = call print_string, 1
+24  :    goto 30
+25  :    main.$2: 
+26  :    param n
+27  :    main.$2.temp0 = call printf, 1
+28  :    param main.$2.temp1
+29  :    main.$2.temp2 = call print_string, 1
+30  :    main.temp7 = 20
+31  :    x = main.temp7
+32  :    main.temp8 = 18
+33  :    y = main.temp8
+34  :    if x > y goto 36
+35  :    goto 40
+36  :    main.$3: 
+37  :    param main.$3.temp0
+38  :    main.$3.temp1 = call print_string, 1
+39  :    goto 40
+40  :    main.temp9 = 0
+41  :    return main.temp9
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

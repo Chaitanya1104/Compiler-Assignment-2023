@@ -24,7 +24,7 @@
     | #  | Name                   | Type                   | Size     | Offset   | Init Value    | Static   | Nested               |
     +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
     | 1  | main.$0.temp0          | int                    | 4        | 8        | 1             | no       | NULL                 |
-    | 2  | printf                 | int                    | 4        | 12       | -             | no       | NULL                 |
+    | 2  | print_string           | int                    | 4        | 12       | -             | no       | NULL                 |
     | 3  | main.$0.temp1          | ptr(char)              | 4        | 16       | "Case 1 is ...| no       | NULL                 |
     | 4  | main.$0.temp2          | int                    | 4        | 20       |               | no       | NULL                 |
     | 5  | main.$0.temp3          | int                    | 4        | 24       | 2             | no       | NULL                 |

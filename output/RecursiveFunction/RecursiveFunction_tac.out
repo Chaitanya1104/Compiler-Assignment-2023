@@ -10,16 +10,20 @@
 6   :    goto 7
 7   :    factorial.temp2 = 1
 8   :    factorial.temp3 = n - factorial.temp2
-9   :    factorial.temp4 = call factorial, 1
-10  :    factorial.temp5 = n * factorial.temp4
-11  :    return factorial.temp5
-12  :    main: 
-13  :    main.temp0 = 5
-14  :    main.temp1 = call factorial, 1
-15  :    a = main.temp1
-16  :    main.temp3 = call printf, 2
-17  :    main.temp4 = 0
-18  :    return main.temp4
+9   :    param factorial.temp3
+10  :    factorial.temp4 = call factorial, 1
+11  :    factorial.temp5 = n * factorial.temp4
+12  :    return factorial.temp5
+13  :    main: 
+14  :    main.temp0 = 5
+15  :    param main.temp0
+16  :    main.temp1 = call factorial, 1
+17  :    a = main.temp1
+18  :    param main.temp2
+19  :    param a
+20  :    main.temp3 = call printf, 2
+21  :    main.temp4 = 0
+22  :    return main.temp4
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

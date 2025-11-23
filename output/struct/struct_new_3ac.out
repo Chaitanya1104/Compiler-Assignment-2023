@@ -9,10 +9,20 @@
 [3]       s1.myNum = main.temp0
 [4]       main.temp1 = 'B'
 [5]       s1.myLetter = main.temp1
-[6]       main.temp3 = call printf, 2
-[7]       main.temp5 = call printf, 2
-[8]       main.temp6 = 0
-[9]       return main.temp6
+[6]       param main.temp2
+[7]       main.temp3 = call print_string, 1
+[8]       param s1.myNum
+[9]       main.temp4 = call printf, 1
+[10]      param main.temp5
+[11]      main.temp6 = call print_string, 1
+[12]      param main.temp7
+[13]      main.temp8 = call print_string, 1
+[14]      param s1.myLetter
+[15]      main.temp9 = call printf, 1
+[16]      param main.temp10
+[17]      main.temp11 = call print_string, 1
+[18]      main.temp12 = 0
+[19]      return main.temp12
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

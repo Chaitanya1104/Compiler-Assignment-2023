@@ -133,12 +133,11 @@ int main(int argc, char* argv[]) {
     ofstream CodeGenOut(code_gen_output_file);
     ofstream newtacOut(new_tac_output_file);
     if (!symtabOut) {
-        cerr << "Failed to create symbol table output file: " << code_gen_output_file << "\n";
+        cerr << "Failed to create MIPS output file: " << code_gen_output_file << "\n";
     } else {
         generateMIPS(tac_output_file, newtacOut, code_gen_output_file);
-        cout << "\033[1;32mSymbol table saved in : \033[0m" << code_gen_output_file << "\n";
+        cout << "\033[1;32mMIPS File saved in : \033[0m" << code_gen_output_file << "\n";
     }
-
 
     fclose(yyin);
     return 0;

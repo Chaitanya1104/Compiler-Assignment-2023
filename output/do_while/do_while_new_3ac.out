@@ -9,17 +9,19 @@
 [3]   main.DO$0: 
 
 [4]   L0: 
-[5]       main.DO$0.temp1 = call printf, 1
-[6]       main.DO$0.temp2 = i
-[7]       i = i + 1
-[8]       main.DO$0.temp3 = 10
-[9]       if i < main.DO$0.temp3 goto L0
-[10]      goto L1
+[5]       param main.DO$0.temp0
+[6]       main.DO$0.temp1 = call print_string, 1
+[7]       main.DO$0.temp2 = i
+[8]       i = i + 1
+[9]       main.DO$0.temp3 = 10
+[10]      if i < main.DO$0.temp3 goto L0
+[11]      goto L1
 
-[11]  L1: 
-[12]      main.temp2 = call printf, 1
-[13]      main.temp3 = 0
-[14]      return main.temp3
+[12]  L1: 
+[13]      param main.temp1
+[14]      main.temp2 = call print_string, 1
+[15]      main.temp3 = 0
+[16]      return main.temp3
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

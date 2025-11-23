@@ -17,7 +17,7 @@
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
 
   +---------------------------------------------------------------------------------------------------------------------------+
-  | Symbol Table : main                 Parent : Global               Total Size : 37        |                                                                      
+  | Symbol Table : main                 Parent : Global               Total Size : 65        |                                                                      
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
   | #  | Name                   | Type                   | Size     | Offset   | Init Value    | Static   | Nested               |
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
@@ -27,11 +27,18 @@
   | 4  | main.temp0             | int                    | 4        | 4        | 13            | no       | NULL                 |
   | 5  | s1.myLetter            | char                   | 4        | 8        | -             | no       | NULL                 |
   | 6  | main.temp1             | char                   | 1        | 12       | 'B'           | no       | NULL                 |
-  | 7  | printf                 | int                    | 4        | 13       | -             | no       | NULL                 |
-  | 8  | main.temp2             | ptr(char)              | 4        | 17       | "My number:...| no       | NULL                 |
+  | 7  | print_string           | int                    | 4        | 13       | -             | no       | NULL                 |
+  | 8  | main.temp2             | ptr(char)              | 4        | 17       | "My number: " | no       | NULL                 |
   | 9  | main.temp3             | int                    | 4        | 21       |               | no       | NULL                 |
-  | 10 | main.temp4             | ptr(char)              | 4        | 25       | "My letter:...| no       | NULL                 |
-  | 11 | main.temp5             | int                    | 4        | 29       |               | no       | NULL                 |
-  | 12 | main.temp6             | int                    | 4        | 33       | 0             | no       | NULL                 |
+  | 10 | printf                 | int                    | 4        | 25       | -             | no       | NULL                 |
+  | 11 | main.temp4             | int                    | 4        | 29       |               | no       | NULL                 |
+  | 12 | main.temp5             | ptr(char)              | 4        | 33       | "\n"          | no       | NULL                 |
+  | 13 | main.temp6             | int                    | 4        | 37       |               | no       | NULL                 |
+  | 14 | main.temp7             | ptr(char)              | 4        | 41       | "My letter: " | no       | NULL                 |
+  | 15 | main.temp8             | int                    | 4        | 45       |               | no       | NULL                 |
+  | 16 | main.temp9             | int                    | 4        | 49       |               | no       | NULL                 |
+  | 17 | main.temp10            | ptr(char)              | 4        | 53       | "\n"          | no       | NULL                 |
+  | 18 | main.temp11            | int                    | 4        | 57       |               | no       | NULL                 |
+  | 19 | main.temp12            | int                    | 4        | 61       | 0             | no       | NULL                 |
   +----+------------------------+------------------------+----------+----------+---------------+----------+----------------------+
 

@@ -5,8 +5,8 @@ int main() {
             // Exit the loop when i equals 3
             break;  
         }
-        printf("%d ", i);
+        printf(i);
     }
-    printf("\n");
+    print_string("\n");
     return 0;
 }

@@ -5,16 +5,16 @@ int main() {
     // Switch statement
     switch (var) {
     case 1:
-        printf("Case 1 is Matched.");
+        print_string("Case 1 is Matched.");
         break;
     case 2:
-        printf("Case 2 is Matched.");
+        print_string("Case 2 is Matched.");
         break;
     case 3:
-        printf("Case 3 is Matched.");
+        print_string("Case 3 is Matched.");
         break;
     default:
-        printf("Default case is Matched.");
+        print_string("Default case is Matched.");
         break;
     }
     return 0;

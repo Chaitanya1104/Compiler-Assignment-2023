@@ -76,7 +76,7 @@
 
 
 primary_expression  : IDENTIFIER    {
-                        if(!currentSymbolTable->lookupFordeclaration($1->name) && ($1->name)!="printf" && ($1->name)!="scanf"){
+                        if(!currentSymbolTable->lookupFordeclaration($1->name) && ($1->name)!="printf" && ($1->name)!="scanf" && ($1->name)!="print_char" && ($1->name)!="scan_char" && ($1->name)!="print_string"){
                             yyerror("Variable not declared : " + $1->name);
                         }
                         $1 = currentSymbolTable->lookup($1->name);
@@ -154,32 +154,24 @@ postfix_expression  : primary_expression {
                         $$ = new A();   
                         $$->location = symbolTable::gentemp($1->type); 
                         if($1->location->name!="printf" && $1->location->name!="scanf" && $1->location->name!="print_char" && $1->location->name!="scan_char" && $1->location->name!="print_string"){
-                        symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
-                        
-                       
-                        if ($3->size() != functionSymbol->getArgumentCount() ) {
-                            yyerror("Function " + $1->location->name + 
-                                    " called with wrong number of arguments");
-                        }
-                        for (size_t i = 0; i < min($3->size(), functionSymbol->arguments.size()); i++) {
+                            symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
+                            if ($3->size() != functionSymbol->getArgumentCount() ) {
+                                yyerror("Function " + $1->location->name + 
+                                        " called with wrong number of arguments");
+                            }
+                            for (size_t i = 0; i < min($3->size(), functionSymbol->arguments.size()); i++) {
                                 symbol* provided = (*$3)[i];
                                 symbol* expected = functionSymbol->arguments[i];
-                                
                                 if (!checkType(provided->type, expected->type)) {
                                     yyerror("Type mismatch in argument " + to_string(i+1) + 
                                             " of function " + $1->location->name);
                                 }
-                        }
-                        }
-                        emit("call", $$->location->name, $1->location->name, convIntToStr($3->size())); 
-                        if($1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "print_char" || $1->addr->name == "scan_char"|| $1->addr->name == "print_string" ){
-                            if($3->size()>0){
-                                if($3->front()->type->base != "ptr"){
-                                }
-                                else{
-                                }
                             }
                         }
+                        for(symbol* arg : *$3){
+                            emit("param", arg->name);
+                        }
+                        emit("call", $$->location->name, $1->location->name, convIntToStr($3->size())); 
                     }
                     | postfix_expression '.' IDENTIFIER {
                         if(!($1->addr->type->base.substr(0,6)!="struct")){

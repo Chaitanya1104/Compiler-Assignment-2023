@@ -3,20 +3,27 @@
 ===========================================================================
 
 [0]   hello: 
-[1]       hello.temp1 = call printf, 1
+[1]       param hello.temp0
+[2]       hello.temp1 = call print_string, 1
 
-[2]   square: 
-[3]       square.temp0 = x * x
-[4]       return square.temp0
+[3]   square: 
+[4]       square.temp0 = x * x
+[5]       return square.temp0
 
-[5]   main: 
-[6]       main.temp0 = call hello, 0
-[7]       main.temp1 = 5
-[8]       main.temp2 = call square, 1
-[9]       result = main.temp2
-[10]      main.temp4 = call printf, 2
-[11]      main.temp5 = 0
-[12]      return main.temp5
+[6]   main: 
+[7]       main.temp0 = call hello, 0
+[8]       main.temp1 = 5
+[9]       param main.temp1
+[10]      main.temp2 = call square, 1
+[11]      result = main.temp2
+[12]      param main.temp3
+[13]      main.temp4 = call print_string, 1
+[14]      param result
+[15]      main.temp5 = call printf, 1
+[16]      param main.temp6
+[17]      main.temp7 = call print_string, 1
+[18]      main.temp8 = 0
+[19]      return main.temp8
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================
