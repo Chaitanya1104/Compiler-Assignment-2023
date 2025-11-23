@@ -267,12 +267,47 @@ bool symbolTable::lookupFordeclaration(string name)
 // Function to generate a new temporary symbol
 symbol *symbolTable::gentemp(typeSymbol *t, string initValue)
 {
-    string name = "temp" + convIntToStr(currentSymbolTable->count++);
+    string name = currentSymbolTable->name+".temp" + convIntToStr(currentSymbolTable->count++);
     symbol *sym = new symbol(name);
     sym->type = t;
     sym->initValue = initValue;
     sym->size = sizeOfType(t);
-    return sym;
+    currentSymbolTable->table.push_back(*sym);
+    return &(currentSymbolTable->table.back());
+}
+
+void symbolTable::removeStatic(){
+    for(auto it = this->table.begin();it!=this->table.end();){
+        if(it->isStatic){
+            globalSymbolTable->table.push_back(*it);
+            it = this->table.erase(it);
+        }
+        else{
+            if(it->nestedTable!=NULL){
+                it->nestedTable->removeStatic();
+            }
+            ++it;
+        }
+    }
+}
+
+void symbolTable::calculateOffset(int currentOffset,string functionName){
+    int startingOffset = currentOffset;
+    for (auto &it : this->table){
+        it.offset = currentOffset;
+        identiferToOffset[functionName][it.name] = currentOffset;
+        if(it.name=="return"){
+            it.size = 0;
+        }
+        else if(it.nestedTable!=NULL){
+            it.nestedTable->calculateOffset(currentOffset,functionName);
+            it.size = it.nestedTable->totalSize;
+        }
+        else{
+        }
+        currentOffset += it.size;
+    }
+    totalSize = currentOffset-startingOffset;
 }
 
 // Function to print the symbol table
@@ -284,15 +319,22 @@ void symbolTable::print(ostream &out, int indentLevel)
     const int width_name = 24;
     const int width_type = 24;
     const int width_static = 10;
+    const int width_size = 10;
+    const int width_offset = 10;
+    const int width_init = 15;
     const int width_nested = 22;
 
-    const int total_width = width_num + width_name + width_type + width_static + width_nested + 6; 
+    const int total_width = width_num + width_name + width_type + width_static + width_size + width_offset + 
+                           width_init + width_nested + 6; 
 
     auto drawLine = [&](char left, char fill, char mid, char right) {
         out << indent << left
             << string(width_num, fill) << mid
             << string(width_name, fill) << mid
             << string(width_type, fill) << mid
+            << string(width_size, fill) << mid
+            << string(width_offset, fill) << mid
+            << string(width_init, fill) << mid
             << string(width_static, fill) << mid
             << string(width_nested, fill) << right << endl;
     };
@@ -300,13 +342,17 @@ void symbolTable::print(ostream &out, int indentLevel)
     out << indent << "+" << string(total_width - 2, '-') << "+" << endl;
     out << indent << "| Symbol Table : " << setw(20) << left << this->name
         << " Parent : " << setw(20) << ((this->parent != NULL) ? this->parent->name : "NULL")
-        << setw(total_width - 45) << "|" << endl;
+        << " Total Size : " << setw(10) << this->totalSize
+        << setw(total_width - 54) << "|" << endl;
 
     drawLine('+', '-', '+', '+');
 
     out << indent << "| " << setw(width_num - 1) << left << "#"
         << "| " << setw(width_name - 1) << "Name"
         << "| " << setw(width_type - 1) << "Type"
+        << "| " << setw(width_size - 1) << "Size"
+        << "| " << setw(width_offset - 1) << "Offset"
+        << "| " << setw(width_init - 1) << "Init Value"
         << "| " << setw(width_static - 1) << "Static"
         << "| " << setw(width_nested - 1) << "Nested" << "|" << endl;
 
@@ -319,10 +365,17 @@ void symbolTable::print(ostream &out, int indentLevel)
         string nestedName = (it.nestedTable != NULL) ? it.nestedTable->name : "NULL";
         if (nestedName.length() > width_nested - 1)
             nestedName = nestedName.substr(0, width_nested - 4) + "...";
+        
+        string initValueStr = it.initValue;
+        if (initValueStr.length() > width_init - 1)
+            initValueStr = initValueStr.substr(0, width_init - 4) + "...";
 
         out << indent << "| " << setw(width_num - 1) << left << count++
             << "| " << setw(width_name - 1) << it.name
             << "| " << setw(width_type - 1) << printType(it.type)
+            << "| " << setw(width_size - 1) << it.size
+            << "| " << setw(width_offset - 1) << it.offset
+            << "| " << setw(width_init - 1) << initValueStr
             << "| " << setw(width_static - 1) << (it.isStatic ? "yes" : "no")
             << "| " << setw(width_nested - 1) << nestedName << "|" << endl;
 

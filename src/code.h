@@ -25,6 +25,7 @@ extern int yyparse();
 extern char* yytext;
 extern symbolTable *currentSymbolTable;
 extern symbolTable *globalSymbolTable;
+extern map<string,map<string,int>> identiferToOffset;
 extern quadList quadTable;
 extern string data_type;
 extern int SymbolTableCount;
@@ -70,6 +71,7 @@ class symbolTable {
     symbolTable* parent;    
     map<string,int> labelList;
     map<string,int> gotoList;
+    int totalSize;   
     symbolTable(string name_ = "NULL");  
     symbol* globalLookup(string name);
     symbol* lookup(string name);    
@@ -79,6 +81,8 @@ class symbolTable {
     static symbol* gentemp(typeSymbol* type_, string initValue_ = ""); 
     void update();  
     void print(std::ostream &out, int indentLevel = 0);   
+    void calculateOffset(int currentOffset,string functionName);
+    void removeStatic();
 };
 
 class quad {

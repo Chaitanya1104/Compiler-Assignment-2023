@@ -2,17 +2,17 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 10
-2   :    i = temp0
+1   :    main.temp0 = 10
+2   :    i = main.temp0
 3   :    main.WHILE$0: 
-4   :    temp0 = 15
-5   :    if i < temp0 goto 7
+4   :    main.WHILE$0.temp0 = 15
+5   :    if i < main.WHILE$0.temp0 goto 7
 6   :    goto 10
-7   :    temp1 = i
+7   :    main.WHILE$0.temp1 = i
 8   :    i = i + 1
 9   :    goto 4
-10  :    temp1 = 0
-11  :    return temp1
+10  :    main.temp1 = 0
+11  :    return main.temp1
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

@@ -36,7 +36,6 @@ intermediate: $(LEX_FILE) $(YACC_FILE) $(SRC_FILES) $(CODE_H)
 	$(CXX) $(CXXFLAGS) $(OBJ_FILES) -o $(TARGET)
 
 clean:
-	rm -f $(BUILD_DIR)/lex.yy.* $(BUILD_DIR)/y.tab.* \
-		  $(BUILD_DIR)/*.o $(TARGET)
+	rm -f $(BUILD_DIR)/lex.yy.* $(BUILD_DIR)/y.tab.* $(BUILD_DIR)/*.o $(TARGET)
 
 .PHONY: all clean intermediate

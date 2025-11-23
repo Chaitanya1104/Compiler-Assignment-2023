@@ -2,28 +2,28 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    factorial: 
-1   :    temp0 = 1
-2   :    if n <= temp0 goto 4
+1   :    factorial.temp0 = 1
+2   :    if n <= factorial.temp0 goto 4
 3   :    goto 7
-4   :    temp1 = 1
-5   :    return temp1
+4   :    factorial.temp1 = 1
+5   :    return factorial.temp1
 6   :    goto 7
-7   :    temp2 = 1
-8   :    temp3 = n - temp2
-9   :    param temp3
-10  :    temp4 = call factorial, 1
-11  :    temp5 = n * temp4
-12  :    return temp5
+7   :    factorial.temp2 = 1
+8   :    factorial.temp3 = n - factorial.temp2
+9   :    param factorial.temp3
+10  :    factorial.temp4 = call factorial, 1
+11  :    factorial.temp5 = n * factorial.temp4
+12  :    return factorial.temp5
 13  :    main: 
-14  :    temp0 = 5
-15  :    param temp0
-16  :    temp1 = call factorial, 1
-17  :    a = temp1
-18  :    param temp2
+14  :    main.temp0 = 5
+15  :    param main.temp0
+16  :    main.temp1 = call factorial, 1
+17  :    a = main.temp1
+18  :    param main.temp2
 19  :    param a
 20  :    call printf, 2
-21  :    temp4 = 0
-22  :    return temp4
+21  :    main.temp4 = 0
+22  :    return main.temp4
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

@@ -3,18 +3,18 @@
 ===========================================================================
 0   :    Global.struct$myStructure: 
 1   :    main: 
-2   :    temp0 = 13
-3   :    s1.myNum = temp0
-4   :    temp1 = 'B'
-5   :    s1.myLetter = temp1
-6   :    param temp2
+2   :    main.temp0 = 13
+3   :    s1.myNum = main.temp0
+4   :    main.temp1 = 'B'
+5   :    s1.myLetter = main.temp1
+6   :    param main.temp2
 7   :    param s1.myNum
 8   :    call printf, 2
-9   :    param temp4
+9   :    param main.temp4
 10  :    param s1.myLetter
 11  :    call printf, 2
-12  :    temp6 = 0
-13  :    return temp6
+12  :    main.temp6 = 0
+13  :    return main.temp6
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

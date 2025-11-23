@@ -2,26 +2,26 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 0
-2   :    i = temp0
+1   :    main.temp0 = 0
+2   :    i = main.temp0
 3   :    goto 17
 4   :    main.FOR$0: 
-5   :    temp0 = 0
-6   :    i = temp0
-7   :    temp1 = 5
-8   :    if i < temp1 goto 13
+5   :    main.FOR$0.temp0 = 0
+6   :    i = main.FOR$0.temp0
+7   :    main.FOR$0.temp1 = 5
+8   :    if i < main.FOR$0.temp1 goto 13
 9   :    goto 17
-10  :    temp2 = i
+10  :    main.FOR$0.temp2 = i
 11  :    i = i + 1
 12  :    goto 7
-13  :    param temp3
+13  :    param main.FOR$0.temp3
 14  :    param i
 15  :    call printf, 2
 16  :    goto 10
-17  :    param temp1
+17  :    param main.temp1
 18  :    call printf, 1
-19  :    temp3 = 0
-20  :    return temp3
+19  :    main.temp3 = 0
+20  :    return main.temp3
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

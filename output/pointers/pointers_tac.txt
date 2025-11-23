@@ -2,15 +2,15 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 1
-2   :    a = temp0
-3   :    temp1 = &a
-4   :    p = temp1
-5   :    temp2 = *p
-6   :    b = temp2
-7   :    temp4 = *p
-8   :    param temp3
-9   :    param temp4
+1   :    main.temp0 = 1
+2   :    a = main.temp0
+3   :    main.temp1 = &a
+4   :    p = main.temp1
+5   :    main.temp2 = *p
+6   :    b = main.temp2
+7   :    main.temp4 = *p
+8   :    param main.temp3
+9   :    param main.temp4
 10  :    call printf, 2
 ===========================================================================
          <<< End of TAC >>>

@@ -2,22 +2,22 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 0
-2   :    i = temp0
+1   :    main.temp0 = 0
+2   :    i = main.temp0
 3   :    main.UNTIL$0: 
-4   :    temp0 = 10
-5   :    if i == temp0 goto 13
+4   :    main.UNTIL$0.temp0 = 10
+5   :    if i == main.UNTIL$0.temp0 goto 13
 6   :    goto 7
-7   :    param temp1
+7   :    param main.UNTIL$0.temp1
 8   :    param i
 9   :    call printf, 2
-10  :    temp3 = i
+10  :    main.UNTIL$0.temp3 = i
 11  :    i = i + 1
 12  :    goto 4
-13  :    param temp1
+13  :    param main.temp1
 14  :    call printf, 1
-15  :    temp3 = 0
-16  :    return temp3
+15  :    main.temp3 = 0
+16  :    return main.temp3
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

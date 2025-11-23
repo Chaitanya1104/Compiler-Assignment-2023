@@ -2,70 +2,70 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 20
-2   :    num1 = temp0
-3   :    temp1 = 5
-4   :    num2 = temp1
-5   :    temp2 = num1 + num2
-6   :    result = temp2
-7   :    param temp3
+1   :    main.temp0 = 20
+2   :    num1 = main.temp0
+3   :    main.temp1 = 5
+4   :    num2 = main.temp1
+5   :    main.temp2 = num1 + num2
+6   :    result = main.temp2
+7   :    param main.temp3
 8   :    param num1
 9   :    param num2
 10  :    param result
 11  :    call printf, 4
-12  :    temp5 = num1 - num2
-13  :    result = temp5
-14  :    param temp6
+12  :    main.temp5 = num1 - num2
+13  :    result = main.temp5
+14  :    param main.temp6
 15  :    param num1
 16  :    param num2
 17  :    param result
 18  :    call printf, 4
-19  :    temp8 = num1 * num2
-20  :    result = temp8
-21  :    param temp9
+19  :    main.temp8 = num1 * num2
+20  :    result = main.temp8
+21  :    param main.temp9
 22  :    param num1
 23  :    param num2
 24  :    param result
 25  :    call printf, 4
-26  :    temp11 = num1 / num2
-27  :    result = temp11
-28  :    param temp12
+26  :    main.temp11 = num1 / num2
+27  :    result = main.temp11
+28  :    param main.temp12
 29  :    param num1
 30  :    param num2
 31  :    param result
 32  :    call printf, 4
-33  :    temp14 = num1 % num2
-34  :    result = temp14
-35  :    param temp15
+33  :    main.temp14 = num1 % num2
+34  :    result = main.temp14
+35  :    param main.temp15
 36  :    param num1
 37  :    param num2
 38  :    param result
 39  :    call printf, 4
-40  :    temp17 = 10
-41  :    x = temp17
-42  :    param temp18
+40  :    main.temp17 = 10
+41  :    x = main.temp17
+42  :    param main.temp18
 43  :    param x
 44  :    call printf, 2
-45  :    temp20 = x
+45  :    main.temp20 = x
 46  :    x = x + 1
-47  :    param temp21
+47  :    param main.temp21
 48  :    param x
 49  :    call printf, 2
-50  :    temp23 = x
+50  :    main.temp23 = x
 51  :    x = x - 1
-52  :    param temp24
+52  :    param main.temp24
 53  :    param x
 54  :    call printf, 2
-55  :    param temp26
+55  :    param main.temp26
 56  :    param a
 57  :    call scanf, 2
-58  :    temp28 = num1 + num2
-59  :    a = temp28
-60  :    param temp29
+58  :    main.temp28 = num1 + num2
+59  :    a = main.temp28
+60  :    param main.temp29
 61  :    param a
 62  :    call printf, 2
-63  :    temp31 = 0
-64  :    return temp31
+63  :    main.temp31 = 0
+64  :    return main.temp31
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

@@ -2,21 +2,21 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    fun: 
-1   :    temp0 = 0
-2   :    temp1 = count
+1   :    fun.temp0 = 0
+2   :    fun.temp1 = count
 3   :    count = count + 1
 4   :    return count
 5   :    main: 
-6   :    temp1 = call fun, 0
-7   :    param temp0
-8   :    param temp1
+6   :    main.temp1 = call fun, 0
+7   :    param main.temp0
+8   :    param main.temp1
 9   :    call printf, 2
-10  :    temp4 = call fun, 0
-11  :    param temp3
-12  :    param temp4
+10  :    main.temp4 = call fun, 0
+11  :    param main.temp3
+12  :    param main.temp4
 13  :    call printf, 2
-14  :    temp6 = 0
-15  :    return temp6
+14  :    main.temp6 = 0
+15  :    return main.temp6
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

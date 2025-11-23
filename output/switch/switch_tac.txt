@@ -2,32 +2,32 @@
     <<< Intermediate TAC Output >>>
 ===========================================================================
 0   :    main: 
-1   :    temp0 = 1
-2   :    var = temp0
+1   :    main.temp0 = 1
+2   :    var = main.temp0
 3   :    main.$0: 
-4   :    temp0 = 1
-5   :    if var == temp0 goto 7
+4   :    main.$0.temp0 = 1
+5   :    if var == main.$0.temp0 goto 7
 6   :    goto 9
-7   :    param temp1
+7   :    param main.$0.temp1
 8   :    call printf, 1
 9   :    goto 25
-10  :    temp3 = 2
-11  :    if var == temp3 goto 13
+10  :    main.$0.temp3 = 2
+11  :    if var == main.$0.temp3 goto 13
 12  :    goto 15
-13  :    param temp4
+13  :    param main.$0.temp4
 14  :    call printf, 1
 15  :    goto 25
-16  :    temp6 = 3
-17  :    if var == temp6 goto 19
+16  :    main.$0.temp6 = 3
+17  :    if var == main.$0.temp6 goto 19
 18  :    goto 21
-19  :    param temp7
+19  :    param main.$0.temp7
 20  :    call printf, 1
 21  :    goto 25
-22  :    param temp9
+22  :    param main.$0.temp9
 23  :    call printf, 1
 24  :    goto 25
-25  :    temp1 = 0
-26  :    return temp1
+25  :    main.temp1 = 0
+26  :    return main.temp1
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

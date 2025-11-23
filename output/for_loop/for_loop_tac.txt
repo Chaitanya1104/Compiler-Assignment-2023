@@ -3,28 +3,28 @@
 ===========================================================================
 0   :    main: 
 1   :    main.FOR$0: 
-2   :    temp0 = 0
-3   :    i = temp0
-4   :    temp1 = 5
-5   :    if i < temp1 goto 10
+2   :    main.FOR$0.temp0 = 0
+3   :    i = main.FOR$0.temp0
+4   :    main.FOR$0.temp1 = 5
+5   :    if i < main.FOR$0.temp1 goto 10
 6   :    goto 20
-7   :    temp2 = i
+7   :    main.FOR$0.temp2 = i
 8   :    i = i + 1
 9   :    goto 4
-10  :    temp3 = 3
-11  :    if i == temp3 goto 13
+10  :    main.FOR$0.temp3 = 3
+11  :    if i == main.FOR$0.temp3 goto 13
 12  :    goto 16
 13  :    main.FOR$0.FOR$1: 
 14  :    goto 20
 15  :    goto 16
-16  :    param temp4
+16  :    param main.FOR$0.temp4
 17  :    param i
 18  :    call printf, 2
 19  :    goto 7
-20  :    param temp0
+20  :    param main.temp0
 21  :    call printf, 1
-22  :    temp2 = 0
-23  :    return temp2
+22  :    main.temp2 = 0
+23  :    return main.temp2
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

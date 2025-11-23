@@ -1,4 +1,5 @@
 #include "code.h"
+#include<cstring>
 using namespace std;
 namespace fs = std::filesystem;
 
@@ -8,6 +9,7 @@ extern FILE* yyout;
 symbol *currentSymbol;
 symbolTable *currentSymbolTable;
 symbolTable *globalSymbolTable;
+map<string,map<string,int>> identiferToOffset;
 quadList quadTable;
 string data_type;
 int SymbolTableCount = 0; 
@@ -99,6 +101,14 @@ int main(int argc, char* argv[]) {
     if (!symtabOut) {
         cerr << "Failed to create symbol table output file: " << symtab_output_file << "\n";
     } else {
+        for(auto &it : globalSymbolTable->table){
+            if(it.nestedTable!=NULL){
+                if(it.nestedTable->name == it.name){
+                    it.nestedTable->calculateOffset(0,it.name);
+                    it.nestedTable->removeStatic();
+                }
+            }
+        }
         print_symbol_table(symtabOut);
         cout << "\033[1;32mSymbol table saved in : \033[0m" << symtab_output_file << "\n";
     }
