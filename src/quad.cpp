@@ -3,13 +3,13 @@
 using namespace std;
 
 // Initialization for quad constructors with string arguments
-quad::quad(string res, string arg1_, string operation, string arg2_) : result(res), arguement1(arg1_), opcode(operation), arguement2(arg2_) {}
+quad::quad(string res, string arg1_, string operation, string arg2_) : result(res), arguement1(arg1_), opcode(operation), arguement2(arg2_), quadIndentation(0) {}
 
 // Initialization for quad constructors with int arguments and convert int to string
-quad::quad(string res, int arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convIntToStr(arg1_); }
+quad::quad(string res, int arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_), quadIndentation(0) { arguement1 = convIntToStr(arg1_); }
 
 // Initialization for quad constructors with float argument and convert float to string
-quad::quad(string res, float arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_) { arguement1 = convFloatToStr(arg1_); }
+quad::quad(string res, float arg1_, string operation, string arg2_) : result(res), opcode(operation), arguement2(arg2_), quadIndentation(0) { arguement1 = convFloatToStr(arg1_); }
 
 // Function to print a single quad representation
 void quad::print(std::ostream &out) const
@@ -58,6 +58,75 @@ void quadList::print(std::ostream &out)
     }
     out << separator << endl;
     out << "         <<< End of TAC >>>" << endl;
+    out << separator << endl;
+}
+
+
+void quad::print1(std::ostream &out) const
+{
+    if (opcode == "=") 
+        out << result << " = " << arguement1;
+    else if (opcode == "*=") 
+        out << "*" << result << " = " << arguement1;
+    else if (opcode == "[]=") 
+        out << result << "[" << arguement1 << "]" << " = " << arguement2;
+    else if (opcode == "=[]") 
+        out << result << " = " << arguement1 << "[" << arguement2 << "]";
+    else if (opcode == "goto" || opcode == "param" || opcode == "return"){
+        out << opcode << " " << result;
+        if(opcode=="goto"){
+        }
+    }
+    else if (opcode == "call") 
+        out << result << " = " << "call " << arguement1 << ", " << arguement2;
+    else if (opcode == "label") 
+        out << result << ": ";
+    else if (opcode == "+" || opcode == "-" || opcode == "*" || opcode == "/" || opcode == "%" || opcode == "^" || opcode == "|" || opcode == "&" || opcode == "<<" || opcode == ">>") 
+        out << result << " = " << arguement1 << " " << opcode << " " << arguement2;
+    else if (opcode == "==" || opcode == "!=" || opcode == "<" || opcode == ">" || opcode == "<=" || opcode == ">=") 
+       {out << "if " << arguement1 << " " << opcode << " " << arguement2 << " goto " << result;}
+    else if (opcode == "= &" || opcode == "= *" || opcode == "= -" || opcode == "= ~" || opcode == "= !") 
+        out << result << " " << opcode << arguement1;
+    else 
+        out << "Unknown Operator";
+}
+
+void quadList::print1(std::ostream &out)
+{
+    int cnt = 0;
+    int prevIndentation = -2;
+    string separator(75, '=');
+    out << separator << endl;
+    out << "    <<< Intermediate New TAC Output >>>" << endl;
+    out << separator << endl;
+    for (vector<quad>::iterator it = this->array.begin(); it != this->array.end(); it++, cnt++)
+    {
+        // Format line numbers consistently with enough space
+        string lineNum = "[" + to_string(cnt) + "]";
+        // Create indentation string based on the quad's quadIndentation value
+        string indentStr(it->quadIndentation > 0 ? string(it->quadIndentation * 4, ' ') : "");
+        if (it->opcode == "label")
+        {
+            // Labels get special formatting with blank line before for clarity
+            out << endl;
+            out << left << setw(6) << lineNum<<indentStr;
+            it->print1(out);
+            out << endl;
+        }
+        else
+        {
+            if(prevIndentation-1==it->quadIndentation){
+                out<<endl;
+            }
+            out << left << setw(6) << lineNum<<indentStr;
+            it->print1(out);
+            out << endl;
+            
+        }
+        prevIndentation = it->quadIndentation;   
+    }   
+    out << separator << endl;
+    out << "         <<< End of New TAC >>>" << endl;
     out << separator << endl;
 }
 

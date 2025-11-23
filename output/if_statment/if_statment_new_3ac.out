@@ -1,0 +1,57 @@
+===========================================================================
+    <<< Intermediate New TAC Output >>>
+===========================================================================
+
+[0]   main: 
+[1]       main.temp0 = 4
+[2]       n = main.temp0
+[3]       main.temp1 = 2
+[4]       main.temp2 = n % main.temp1
+[5]       main.temp3 = 0
+[6]       if main.temp2 == main.temp3 goto L0
+[7]       goto L1
+
+[8]   L0: 
+
+[9]   main.$0: 
+[10]      main.$0.temp1 = call printf, 2
+[11]      goto L1
+
+[12]  L1: 
+[13]      main.temp4 = 2
+[14]      main.temp5 = n % main.temp4
+[15]      main.temp6 = 0
+[16]      if main.temp5 != main.temp6 goto L2
+[17]      goto L3
+
+[18]  L2: 
+
+[19]  main.$1: 
+[20]      main.$1.temp1 = call printf, 2
+[21]      goto L4
+
+[22]  L3: 
+
+[23]  main.$2: 
+[24]      main.$2.temp1 = call printf, 2
+
+[25]  L4: 
+[26]      main.temp7 = 20
+[27]      x = main.temp7
+[28]      main.temp8 = 18
+[29]      y = main.temp8
+[30]      if x > y goto L5
+[31]      goto L6
+
+[32]  L5: 
+
+[33]  main.$3: 
+[34]      main.$3.temp1 = call printf, 1
+[35]      goto L6
+
+[36]  L6: 
+[37]      main.temp9 = 0
+[38]      return main.temp9
+===========================================================================
+         <<< End of New TAC >>>
+===========================================================================

@@ -7,7 +7,7 @@
 3   :    i = main.FOR$0.temp0
 4   :    main.FOR$0.temp1 = 5
 5   :    if i < main.FOR$0.temp1 goto 10
-6   :    goto 20
+6   :    goto 18
 7   :    main.FOR$0.temp2 = i
 8   :    i = i + 1
 9   :    goto 4
@@ -15,16 +15,13 @@
 11  :    if i == main.FOR$0.temp3 goto 13
 12  :    goto 16
 13  :    main.FOR$0.FOR$1: 
-14  :    goto 20
+14  :    goto 18
 15  :    goto 16
-16  :    param main.FOR$0.temp4
-17  :    param i
-18  :    call printf, 2
-19  :    goto 7
-20  :    param main.temp0
-21  :    call printf, 1
-22  :    main.temp2 = 0
-23  :    return main.temp2
+16  :    main.FOR$0.temp5 = call printf, 2
+17  :    goto 7
+18  :    main.temp1 = call printf, 1
+19  :    main.temp2 = 0
+20  :    return main.temp2
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

@@ -152,42 +152,31 @@ postfix_expression  : primary_expression {
                     }
                     | postfix_expression '(' argument_expression_list_opt ')' {
                         $$ = new A();   
-                        $$->location = symbolTable::gentemp($1->type);
-                        vector<symbol*> *args = $3;
-                        if($1->location->name!="printf" && $1->location->name!="scanf"){
-                            symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
-                            if (args->size() != functionSymbol->getArgumentCount() ) {
-                                yyerror("Function " + $1->location->name + 
-                                        " called with wrong number of arguments");
-                            }
-                            for (size_t i = 0; i < min(args->size(), functionSymbol->arguments.size()); i++) {
-                                    symbol* provided = (*args)[i];
-                                    symbol* expected = functionSymbol->arguments[i];
-                                    
-                                    if (!checkType(provided->type, expected->type)) {
-                                        yyerror("Type mismatch in argument " + to_string(i+1) + 
-                                                " of function " + $1->location->name);
-                                    }
-                            }
+                        $$->location = symbolTable::gentemp($1->type); 
+                        if($1->location->name!="printf" && $1->location->name!="scanf" && $1->location->name!="print_char" && $1->location->name!="scan_char" && $1->location->name!="print_string"){
+                        symbol* functionSymbol = globalSymbolTable->lookup($1->location->name);
+                        
+                       
+                        if ($3->size() != functionSymbol->getArgumentCount() ) {
+                            yyerror("Function " + $1->location->name + 
+                                    " called with wrong number of arguments");
                         }
-                        for (auto it = args->begin(); it != args->end(); ++it) {
-                            emit("param", (*it)->name);
+                        for (size_t i = 0; i < min($3->size(), functionSymbol->arguments.size()); i++) {
+                                symbol* provided = (*$3)[i];
+                                symbol* expected = functionSymbol->arguments[i];
+                                
+                                if (!checkType(provided->type, expected->type)) {
+                                    yyerror("Type mismatch in argument " + to_string(i+1) + 
+                                            " of function " + $1->location->name);
+                                }
                         }
-                        if($1->type->base == "void" || $1->addr->name == "printf" || $1->addr->name == "scanf"){
-                            emit("call", "", $1->location->name, convIntToStr(args->size()));
-                        }else{
-                            emit("call", $$->location->name, $1->location->name, convIntToStr(args->size()));
                         }
-
-                        if($1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "malloc"){
-                            if(args->size()>0){
-                                if(args->front()->type->base != "ptr"){
-                                    yyerror("printf or scanf expects first argument of type char*");
+                        emit("call", $$->location->name, $1->location->name, convIntToStr($3->size())); 
+                        if($1->addr->name == "printf" || $1->addr->name == "scanf" || $1->addr->name == "print_char" || $1->addr->name == "scan_char"|| $1->addr->name == "print_string" ){
+                            if($3->size()>0){
+                                if($3->front()->type->base != "ptr"){
                                 }
                                 else{
-                                    if(args->front()->type->arr_or_pointer != "char"){
-                                        yyerror("printf or scanf expects first argument of type char*");
-                                    }
                                 }
                             }
                         }
@@ -226,7 +215,7 @@ postfix_expression  : primary_expression {
                     ;
 
 argument_expression_list_opt : argument_expression_list {$$ = $1;} 
-                            | %empty {
+                            | /* empty */ {
                                 $$ = new vector<symbol*>();
                             }   
                             ;
@@ -667,7 +656,7 @@ type_specifier  : VOID {data_type = "void";}
                 | struct_specifier {}
                 ;
 
-S1   : %empty {
+S1   : /* empty */ {
     string newSymbolTableName = currentSymbolTable->name + "." + data_type + "$" + currentSymbol->name;
         symbol* symbolFound = currentSymbolTable->lookup(currentSymbol->name);
         symbolFound->nestedTable = new symbolTable(newSymbolTableName);
@@ -708,7 +697,7 @@ specifier_qualifier_list    : type_specifier specifier_qualifier_list_opt {}
                             ;
 
 specifier_qualifier_list_opt    : specifier_qualifier_list {}
-                                | %empty {}
+                                | /* empty */ {}
                                 ;
 
 struct_declarator_list
@@ -805,7 +794,7 @@ direct_declarator   : IDENTIFIER {
                     ;
 
 type_qualifier_list_opt : type_qualifier_list {}
-                        | %empty {}
+                        | /* empty */ {}
                         ;
 
 pointer : '*' type_qualifier_list_opt {
@@ -850,7 +839,7 @@ initializer_list    : designation_opt initializer {}
                     ;
 
 designation_opt : designation {}
-                | %empty {}
+                | /* empty */ {}
                 ;
 
 designation : designator_list '=' {}
@@ -926,7 +915,7 @@ compound_statement  : '{' X change_table block_item_list_opt '}' {
                     ;
 
 block_item_list_opt : block_item_list { $$ = $1;}
-                    | %empty { $$ = new S();}
+                    | /* empty */ { $$ = new S();}
                     ;
 
 block_item_list : block_item { $$ = $1; }
@@ -1091,15 +1080,15 @@ iteration_statement : WHILE W '(' X change_table M expression ')' M loop_stateme
                     }
                     ;
 
-F   : %empty { blockName = "FOR"; }
+F   : /* empty */ { blockName = "FOR"; }
     ;
-W   : %empty { blockName = "WHILE"; }
+W   : /* empty */ { blockName = "WHILE"; }
     ;
-D   : %empty { blockName = "DO"; }
+D   : /* empty */ { blockName = "DO"; }
     ;
-U   : %empty { blockName = "UNTIL"; }
+U   : /* empty */ { blockName = "UNTIL"; }
     ;
-X   : %empty { 
+X   : /* empty */ { 
         string newSymbolTableName = currentSymbolTable->name + "." + blockName + "$" + to_string(SymbolTableCount++);
         symbol* symbolFound = currentSymbolTable->lookup(newSymbolTableName);
         symbolFound->nestedTable = new symbolTable(newSymbolTableName);
@@ -1109,7 +1098,7 @@ X   : %empty {
         currentSymbol = symbolFound;
     }
     ;
-change_table    : %empty {
+change_table    : /* empty */ {
                     if (currentSymbol->nestedTable != NULL) {
                         switchTable(currentSymbol->nestedTable);
                         emit("label", currentSymbolTable->name);
@@ -1120,13 +1109,13 @@ change_table    : %empty {
                 }
                 ;
 
-M: %empty { $$ = nextinstr(); }
+M: /* empty */ { $$ = nextinstr(); }
 
-N: %empty { $$ = new S(); $$->nextList = makelist(nextinstr()); emit("goto", ""); } 
+N: /* empty */ { $$ = new S(); $$->nextList = makelist(nextinstr()); emit("goto", ""); } 
 
-B: %empty { $$ = new S(); $$->breakList = makelist(nextinstr()); emit("goto", ""); }
+B: /* empty */ { $$ = new S(); $$->breakList = makelist(nextinstr()); emit("goto", ""); }
 
-C: %empty { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto", ""); }
+C: /* empty */ { $$ = new S(); $$->continueList = makelist(nextinstr()); emit("goto", ""); }
 
 jump_statement  : GOTO IDENTIFIER  ';' {
                     symbolTable* tempSymbolTable = currentSymbolTable;
@@ -1199,7 +1188,7 @@ function_definition : declaration_specifiers declarator declaration_list_opt cha
                     ;
 
 declaration_list_opt    : declaration_list {}
-                        | %empty {}
+                        | /* empty */ {}
                         ;
 
 declaration_list    : declaration {}

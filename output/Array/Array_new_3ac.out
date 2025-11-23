@@ -1,0 +1,31 @@
+===========================================================================
+    <<< Intermediate New TAC Output >>>
+===========================================================================
+
+[0]   main: 
+[1]       main.temp0 = 5
+[2]       main.temp1 = 0
+[3]       main.temp2 = main.temp1 * 4
+[4]       main.temp3 = 0
+[5]       arr[main.temp2] = main.temp3
+[6]       main.temp4 = 1
+[7]       main.temp5 = main.temp4 * 4
+[8]       main.temp6 = 1
+[9]       arr[main.temp5] = main.temp6
+[10]      main.temp7 = 2
+[11]      main.temp8 = main.temp7 * 4
+[12]      main.temp9 = 2
+[13]      arr[main.temp8] = main.temp9
+[14]      main.temp10 = 3
+[15]      main.temp11 = main.temp10 * 4
+[16]      main.temp12 = 3
+[17]      arr[main.temp11] = main.temp12
+[18]      main.temp13 = 4
+[19]      main.temp14 = main.temp13 * 4
+[20]      main.temp15 = 4
+[21]      arr[main.temp14] = main.temp15
+[22]      main.temp16 = 0
+[23]      return main.temp16
+===========================================================================
+         <<< End of New TAC >>>
+===========================================================================

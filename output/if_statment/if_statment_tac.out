@@ -1,0 +1,38 @@
+===========================================================================
+    <<< Intermediate TAC Output >>>
+===========================================================================
+0   :    main: 
+1   :    main.temp0 = 4
+2   :    n = main.temp0
+3   :    main.temp1 = 2
+4   :    main.temp2 = n % main.temp1
+5   :    main.temp3 = 0
+6   :    if main.temp2 == main.temp3 goto 8
+7   :    goto 11
+8   :    main.$0: 
+9   :    main.$0.temp1 = call printf, 2
+10  :    goto 11
+11  :    main.temp4 = 2
+12  :    main.temp5 = n % main.temp4
+13  :    main.temp6 = 0
+14  :    if main.temp5 != main.temp6 goto 16
+15  :    goto 19
+16  :    main.$1: 
+17  :    main.$1.temp1 = call printf, 2
+18  :    goto 21
+19  :    main.$2: 
+20  :    main.$2.temp1 = call printf, 2
+21  :    main.temp7 = 20
+22  :    x = main.temp7
+23  :    main.temp8 = 18
+24  :    y = main.temp8
+25  :    if x > y goto 27
+26  :    goto 30
+27  :    main.$3: 
+28  :    main.$3.temp1 = call printf, 1
+29  :    goto 30
+30  :    main.temp9 = 0
+31  :    return main.temp9
+===========================================================================
+         <<< End of TAC >>>
+===========================================================================

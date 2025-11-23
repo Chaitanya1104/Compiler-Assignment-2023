@@ -90,18 +90,21 @@ class quad {
     string opcode; 
     string arguement1;  
     string arguement2;  
-    string result; 
+    string result;   
+    int quadIndentation;
     quad(string res_, string arg1_, string op_ = "=", string arg2_ = ""); 
     quad(string res_, int arg1_, string op_ = "=", string arg2_ = ""); 
     quad(string res_, float arg1_, string op_ = "=", string arg2_ = ""); 
 
     void print(std::ostream &out = std::cout) const;   
+    void print1(std::ostream &out = std::cout) const;   
 };
 
 class quadList{
     public:
-    vector <quad> array;    
+    vector <quad> array;  
     void print(std::ostream &out = std::cout);  
+    void print1(std::ostream &out = std::cout);
 };
 
 void emit(string opcode, string res, string arg1 = "", string arg2 = ""); 
@@ -149,5 +152,6 @@ int sizeOfType(typeSymbol* t);
 void print_symbol_table(std::ostream &out);
 string encodeType(typeSymbol* t);
 typeSymbol* decodeType(const std::string &repr);
+void generateMIPS(const string &tac_output_file, ofstream &newtacOut, string &code_gen_output_file); 
 
 #endif

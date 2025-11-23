@@ -1,0 +1,45 @@
+===========================================================================
+    <<< Intermediate New TAC Output >>>
+===========================================================================
+
+[0]   main: 
+[1]       main.temp0 = 1
+[2]       var = main.temp0
+
+[3]   main.$0: 
+[4]       main.$0.temp0 = 1
+[5]       if var == main.$0.temp0 goto L0
+[6]       goto L1
+
+[7]   L0: 
+[8]       main.$0.temp2 = call printf, 1
+
+[9]   L1: 
+[10]      goto L2
+[11]      main.$0.temp3 = 2
+[12]      if var == main.$0.temp3 goto L3
+[13]      goto L4
+
+[14]  L3: 
+[15]      main.$0.temp5 = call printf, 1
+
+[16]  L4: 
+[17]      goto L2
+[18]      main.$0.temp6 = 3
+[19]      if var == main.$0.temp6 goto L5
+[20]      goto L6
+
+[21]  L5: 
+[22]      main.$0.temp8 = call printf, 1
+
+[23]  L6: 
+[24]      goto L2
+[25]      main.$0.temp10 = call printf, 1
+[26]      goto L2
+
+[27]  L2: 
+[28]      main.temp1 = 0
+[29]      return main.temp1
+===========================================================================
+         <<< End of New TAC >>>
+===========================================================================

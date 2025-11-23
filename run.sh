@@ -14,7 +14,7 @@ for file in ./Testcases/*.c; do
 
     echo "Processing $file -> $output_file"
 
-    ./bin/tac_generator --input="$file" --output="./output/"
+    ./bin/code_gen --input="$file" --output="./output/"
 done
 
 for file in ./Testcases/Advance/*.c; do
@@ -23,7 +23,7 @@ for file in ./Testcases/Advance/*.c; do
 
     echo "Processing $file -> $output_file"
 
-    ./bin/tac_generator --input="$file" --output="./output/"
+    ./bin/code_gen --input="$file" --output="./output/"
 done
 
 # Step 3: Clean build files

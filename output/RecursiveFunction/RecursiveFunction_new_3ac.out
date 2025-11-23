@@ -1,0 +1,31 @@
+===========================================================================
+    <<< Intermediate New TAC Output >>>
+===========================================================================
+
+[0]   factorial: 
+[1]       factorial.temp0 = 1
+[2]       if n <= factorial.temp0 goto L0
+[3]       goto L1
+
+[4]   L0: 
+[5]       factorial.temp1 = 1
+[6]       return factorial.temp1
+[7]       goto L1
+
+[8]   L1: 
+[9]       factorial.temp2 = 1
+[10]      factorial.temp3 = n - factorial.temp2
+[11]      factorial.temp4 = call factorial, 1
+[12]      factorial.temp5 = n * factorial.temp4
+[13]      return factorial.temp5
+
+[14]  main: 
+[15]      main.temp0 = 5
+[16]      main.temp1 = call factorial, 1
+[17]      a = main.temp1
+[18]      main.temp3 = call printf, 2
+[19]      main.temp4 = 0
+[20]      return main.temp4
+===========================================================================
+         <<< End of New TAC >>>
+===========================================================================

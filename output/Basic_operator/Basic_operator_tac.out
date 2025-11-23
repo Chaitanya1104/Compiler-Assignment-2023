@@ -1,0 +1,41 @@
+===========================================================================
+    <<< Intermediate TAC Output >>>
+===========================================================================
+0   :    main: 
+1   :    main.temp0 = 20
+2   :    num1 = main.temp0
+3   :    main.temp1 = 5
+4   :    num2 = main.temp1
+5   :    main.temp2 = num1 + num2
+6   :    result = main.temp2
+7   :    main.temp4 = call printf, 4
+8   :    main.temp5 = num1 - num2
+9   :    result = main.temp5
+10  :    main.temp7 = call printf, 4
+11  :    main.temp8 = num1 * num2
+12  :    result = main.temp8
+13  :    main.temp10 = call printf, 4
+14  :    main.temp11 = num1 / num2
+15  :    result = main.temp11
+16  :    main.temp13 = call printf, 4
+17  :    main.temp14 = num1 % num2
+18  :    result = main.temp14
+19  :    main.temp16 = call printf, 4
+20  :    main.temp17 = 10
+21  :    x = main.temp17
+22  :    main.temp19 = call printf, 2
+23  :    main.temp20 = x
+24  :    x = x + 1
+25  :    main.temp22 = call printf, 2
+26  :    main.temp23 = x
+27  :    x = x - 1
+28  :    main.temp25 = call printf, 2
+29  :    main.temp27 = call scanf, 2
+30  :    main.temp28 = num1 + num2
+31  :    a = main.temp28
+32  :    main.temp30 = call printf, 2
+33  :    main.temp31 = 0
+34  :    return main.temp31
+===========================================================================
+         <<< End of TAC >>>
+===========================================================================

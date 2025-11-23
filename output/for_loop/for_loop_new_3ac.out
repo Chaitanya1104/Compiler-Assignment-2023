@@ -1,0 +1,42 @@
+===========================================================================
+    <<< Intermediate New TAC Output >>>
+===========================================================================
+
+[0]   main: 
+
+[1]   main.FOR$0: 
+[2]       main.FOR$0.temp0 = 0
+[3]       i = main.FOR$0.temp0
+
+[4]   L2: 
+[5]       main.FOR$0.temp1 = 5
+[6]       if i < main.FOR$0.temp1 goto L0
+[7]       goto L1
+
+[8]   L5: 
+[9]       main.FOR$0.temp2 = i
+[10]      i = i + 1
+[11]      goto L2
+
+[12]  L0: 
+[13]      main.FOR$0.temp3 = 3
+[14]      if i == main.FOR$0.temp3 goto L3
+[15]      goto L4
+
+[16]  L3: 
+
+[17]  main.FOR$0.FOR$1: 
+[18]      goto L1
+[19]      goto L4
+
+[20]  L4: 
+[21]      main.FOR$0.temp5 = call printf, 2
+[22]      goto L5
+
+[23]  L1: 
+[24]      main.temp1 = call printf, 1
+[25]      main.temp2 = 0
+[26]      return main.temp2
+===========================================================================
+         <<< End of New TAC >>>
+===========================================================================

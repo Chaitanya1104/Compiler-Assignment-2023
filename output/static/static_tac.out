@@ -8,15 +8,11 @@
 4   :    return count
 5   :    main: 
 6   :    main.temp1 = call fun, 0
-7   :    param main.temp0
-8   :    param main.temp1
-9   :    call printf, 2
-10  :    main.temp4 = call fun, 0
-11  :    param main.temp3
-12  :    param main.temp4
-13  :    call printf, 2
-14  :    main.temp6 = 0
-15  :    return main.temp6
+7   :    main.temp2 = call printf, 2
+8   :    main.temp4 = call fun, 0
+9   :    main.temp5 = call printf, 2
+10  :    main.temp6 = 0
+11  :    return main.temp6
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

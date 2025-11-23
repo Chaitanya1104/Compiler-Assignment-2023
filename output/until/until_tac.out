@@ -4,18 +4,17 @@
 0   :    main: 
 1   :    main.temp0 = 0
 2   :    i = main.temp0
-3   :    main.DO$0: 
-4   :    param main.DO$0.temp0
-5   :    call printf, 1
-6   :    main.DO$0.temp2 = i
-7   :    i = i + 1
-8   :    main.DO$0.temp3 = 10
-9   :    if i < main.DO$0.temp3 goto 4
-10  :    goto 11
-11  :    param main.temp1
-12  :    call printf, 1
-13  :    main.temp3 = 0
-14  :    return main.temp3
+3   :    main.UNTIL$0: 
+4   :    main.UNTIL$0.temp0 = 10
+5   :    if i == main.UNTIL$0.temp0 goto 11
+6   :    goto 7
+7   :    main.UNTIL$0.temp2 = call printf, 2
+8   :    main.UNTIL$0.temp3 = i
+9   :    i = i + 1
+10  :    goto 4
+11  :    main.temp2 = call printf, 1
+12  :    main.temp3 = 0
+13  :    return main.temp3
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================
