@@ -8,9 +8,16 @@
 4   :    p = main.temp1
 5   :    main.temp2 = *p
 6   :    b = main.temp2
-7   :    main.temp3 = *p
-8   :    param main.temp3
-9   :    main.temp4 = call printf, 1
+7   :    param p
+8   :    main.temp3 = call printf, 1
+9   :    param main.temp4
+10  :    main.temp5 = call print_string, 1
+11  :    param b
+12  :    main.temp6 = call printf, 1
+13  :    param main.temp7
+14  :    main.temp8 = call print_string, 1
+15  :    main.temp9 = 0
+16  :    return main.temp9
 ===========================================================================
          <<< End of TAC >>>
 ===========================================================================

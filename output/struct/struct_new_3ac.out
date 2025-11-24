@@ -18,7 +18,7 @@
 [12]      param main.temp7
 [13]      main.temp8 = call print_string, 1
 [14]      param s1.myLetter
-[15]      main.temp9 = call printf, 1
+[15]      main.temp9 = call print_char, 1
 [16]      param main.temp10
 [17]      main.temp11 = call print_string, 1
 [18]      main.temp12 = 0

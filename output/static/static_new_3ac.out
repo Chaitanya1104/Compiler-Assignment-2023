@@ -12,11 +12,15 @@
 [6]       main.temp0 = call fun, 0
 [7]       param main.temp0
 [8]       main.temp1 = call printf, 1
-[9]       main.temp2 = call fun, 0
-[10]      param main.temp2
-[11]      main.temp3 = call printf, 1
-[12]      main.temp4 = 0
-[13]      return main.temp4
+[9]       param main.temp2
+[10]      main.temp3 = call print_string, 1
+[11]      main.temp4 = call fun, 0
+[12]      param main.temp4
+[13]      main.temp5 = call printf, 1
+[14]      param main.temp6
+[15]      main.temp7 = call print_string, 1
+[16]      main.temp8 = 0
+[17]      return main.temp8
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

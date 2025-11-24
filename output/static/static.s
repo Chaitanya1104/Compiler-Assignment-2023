@@ -1,5 +1,7 @@
 .data
 count:  .word 0
+main_temp2:  .asciiz "\n"
+main_temp6:  .asciiz "\n"
 
 .text
 .globl main
@@ -52,7 +54,7 @@ jr $ra
 main:
 addi $sp, $sp, -4
 sw $ra, 0($sp)
-addi $sp, $sp, -24
+addi $sp, $sp, -44
 move $fp, $sp
 move $sp, $fp
 # Function call: fun
@@ -62,18 +64,26 @@ lw $a0, 4($sp)
 move $sp, $fp
 # Function call: printf
 jal printf
+la $a0, main_temp2
+move $sp, $fp
+# Function call: print_string
+jal print_string
 move $sp, $fp
 # Function call: fun
 jal fun
-sw $v0, 12($sp)
-lw $a0, 12($sp)
+sw $v0, 24($sp)
+lw $a0, 24($sp)
 move $sp, $fp
 # Function call: printf
 jal printf
+la $a0, main_temp6
+move $sp, $fp
+# Function call: print_string
+jal print_string
 li $t0, 0
-sw $t0, 20($sp)
-lw $v0, 20($sp)
-addi $sp, $sp, 24
+sw $t0, 40($sp)
+lw $v0, 40($sp)
+addi $sp, $sp, 44
 lw $ra, 0($sp)
 addi $sp, $sp, 4
 move $fp, $sp

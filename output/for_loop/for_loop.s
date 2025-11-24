@@ -75,10 +75,6 @@ lw $a0, 0($sp)
 move $sp, $fp
 # Function call: printf
 jal printf
-la $a0, main_temp0
-move $sp, $fp
-# Function call: print_string
-jal print_string
 j L5
 
 L1:

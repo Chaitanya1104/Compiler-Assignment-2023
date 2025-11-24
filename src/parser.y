@@ -283,7 +283,9 @@ cast_expression     : unary_expression {$$ =  $1;}
 multiplicative_expression : cast_expression {
                             $$ = new E(); 
                             if ($1->arrorptr == "arr") {
-                                $$->addr = symbolTable::gentemp($1->addr->type); 
+                                typeSymbol* valueType = new typeSymbol($1->type->base, $1->type->arr_or_pointer, $1->type->width);
+                                $$->addr = symbolTable::gentemp(valueType); 
+                                emit("=[]", $$->addr->name, $1->location->name, $1->addr->name);
                             }
                             else if($1->arrorptr == "ptr") {
                                 $$->addr = $1->addr; 

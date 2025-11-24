@@ -3,5 +3,9 @@ int main(){
     int *p;
     p=&a;
     int b=*p;
-    printf(*p);
+    printf(p);
+    print_string("\n");
+    printf(b);
+    print_string("\n");
+    return 0;
 }

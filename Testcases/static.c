@@ -7,6 +7,8 @@ int fun(){
 
 int main(){
     printf(fun());
+    print_string("\n");
     printf(fun());
+    print_string("\n");
     return 0;
 }

@@ -602,6 +602,73 @@ private:
             // Reset parameter count for next function call
             paramCount = 0;
         }
+        else if(q.opcode == "[]="){
+            if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()) emit("lw $t0, "+DataMemberMapping[q.arguement1]);
+            else emit("lw $t0, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()) emit("la $t1, "+DataMemberMapping[q.result]);
+            else emit("la $t1, "+to_string(identiferToOffset[currentFunction][q.result])+"($sp)");
+            emit("add $t2, $t0, $t1");
+            if(!q.result.empty() && q.arguement2[0]=='\''){
+                char tempChar = q.arguement1[1];
+                emit("li $t0, "+to_string(int(tempChar))); 
+            }
+            else if(identiferToOffset[currentFunction].find(q.arguement2)==identiferToOffset[currentFunction].end()) emit("lw $t0, "+DataMemberMapping[q.arguement2]);
+            else emit("lw $t0, " + to_string(identiferToOffset[currentFunction][q.arguement2]) + "($sp)");
+            emit("sw $t0, 0($t2)");
+        }
+        else if(q.opcode == "=[]"){
+            if(identiferToOffset[currentFunction].find(q.arguement2)==identiferToOffset[currentFunction].end()) emit("lw $t0, "+DataMemberMapping[q.arguement2]);
+            else emit("lw $t0, "+to_string(identiferToOffset[currentFunction][q.arguement2])+"($sp)");
+            if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()) emit("la $t1, "+DataMemberMapping[q.arguement1]);
+            else emit("la $t1, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            emit("add $t2, $t0, $t1");
+            emit("lw $t0, 0($t2)");
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()) emit("sw $t0,"+DataMemberMapping[q.result]);
+            else emit("sw $t0, " + to_string(identiferToOffset[currentFunction][q.result]) + "($sp)");
+            
+        }
+        else if(q.opcode == "= &"){
+            if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()) emit("la $t0, "+DataMemberMapping[q.arguement1]);
+            else emit("la $t0, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()) emit("sw $t0, "+DataMemberMapping[q.result]);
+            else emit("sw $t0, "+to_string(identiferToOffset[currentFunction][q.result])+"($sp)");
+        }
+        else if(q.opcode == "= *"){
+            if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()) emit("lw $t1, "+DataMemberMapping[q.arguement1]);
+            else emit("lw $t1, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            emit("lw $t0, 0($t1)");
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()) emit("sw $t0, "+DataMemberMapping[q.result]);
+            else emit("sw $t0, "+to_string(identiferToOffset[currentFunction][q.result])+"($sp)");
+        }
+        else if(q.opcode == "= -"){
+            if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()) emit("lw $t1, "+DataMemberMapping[q.arguement1]);
+            else emit("lw $t1, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            emit("sub $t0, $zero, $t1");
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()) emit("sw $t0, "+DataMemberMapping[q.result]);
+            else emit("sw $t0, "+to_string(identiferToOffset[currentFunction][q.result])+"($sp)");
+        }
+        else if(q.opcode == "*="){
+            if(identiferToOffset[currentFunction].find(q.result)==identiferToOffset[currentFunction].end()){
+                emit("lw $t0, "+DataMemberMapping[q.result]);
+            }
+            else{
+                emit("lw $t0, "+to_string(identiferToOffset[currentFunction][q.result])+"($sp)");
+            }
+            if(!q.result.empty() && q.arguement1[0]=='\''){
+                char tempChar = q.arguement1[1];
+                emit("li $t1, "+to_string(int(tempChar))); 
+            }
+            else if(isNumber(q.arguement1)){
+                emit("li $t1, "+q.arguement1);
+            }
+            else if(identiferToOffset[currentFunction].find(q.arguement1)==identiferToOffset[currentFunction].end()){
+                emit("lw $t1, "+DataMemberMapping[q.arguement1]);
+            }
+            else{
+                emit("lw $t1, "+to_string(identiferToOffset[currentFunction][q.arguement1])+"($sp)");
+            }
+            emit("sw $t1, 0($t0)");
+        }
     }
 
     

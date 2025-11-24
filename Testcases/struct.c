@@ -13,7 +13,7 @@ int main() {
   printf(s1.myNum);
   print_string("\n");
   print_string("My letter: ");
-  printf(s1.myLetter);
+  print_char(s1.myLetter);
   print_string("\n");
   return 0;
 }

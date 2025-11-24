@@ -36,7 +36,7 @@ jr $ra
 main:
 addi $sp, $sp, -4
 sw $ra, 0($sp)
-addi $sp, $sp, -65
+addi $sp, $sp, -69
 move $fp, $sp
 li $t0, 13
 sw $t0, 4($sp)
@@ -64,16 +64,16 @@ move $sp, $fp
 jal print_string
 lw $a0, 8($sp)
 move $sp, $fp
-# Function call: printf
-jal printf
+# Function call: print_char
+jal print_char
 la $a0, main_temp10
 move $sp, $fp
 # Function call: print_string
 jal print_string
 li $t0, 0
-sw $t0, 61($sp)
-lw $v0, 61($sp)
-addi $sp, $sp, 65
+sw $t0, 65($sp)
+lw $v0, 65($sp)
+addi $sp, $sp, 69
 lw $ra, 0($sp)
 addi $sp, $sp, 4
 move $fp, $sp
