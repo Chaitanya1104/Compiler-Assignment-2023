@@ -14,18 +14,19 @@
 [7]       goto L1
 
 [8]   L1: 
-[9]       param main.UNTIL$0.temp1
-[10]      param i
-[11]      main.UNTIL$0.temp2 = call printf, 2
-[12]      main.UNTIL$0.temp3 = i
-[13]      i = i + 1
-[14]      goto L2
+[9]       param i
+[10]      main.UNTIL$0.temp1 = call printf, 1
+[11]      param main.UNTIL$0.temp2
+[12]      main.UNTIL$0.temp3 = call print_string, 1
+[13]      main.UNTIL$0.temp4 = i
+[14]      i = i - 1
+[15]      goto L2
 
-[15]  L0: 
-[16]      param main.temp1
-[17]      main.temp2 = call printf, 1
-[18]      main.temp3 = 0
-[19]      return main.temp3
+[16]  L0: 
+[17]      param main.temp1
+[18]      main.temp2 = call print_string, 1
+[19]      main.temp3 = 0
+[20]      return main.temp3
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

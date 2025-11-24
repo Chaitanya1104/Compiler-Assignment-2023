@@ -26,10 +26,13 @@
 [18]      main.temp1 = call factorial, 1
 [19]      a = main.temp1
 [20]      param main.temp2
-[21]      param a
-[22]      main.temp3 = call printf, 2
-[23]      main.temp4 = 0
-[24]      return main.temp4
+[21]      main.temp3 = call print_string, 1
+[22]      param a
+[23]      main.temp4 = call printf, 1
+[24]      param main.temp5
+[25]      main.temp6 = call print_string, 1
+[26]      main.temp7 = 0
+[27]      return main.temp7
 ===========================================================================
          <<< End of New TAC >>>
 ===========================================================================

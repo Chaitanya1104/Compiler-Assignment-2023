@@ -1,0 +1,35 @@
+C like language to MIPS Compiler: 
+    This project uses Flex for lexing, Bison for parsing, a semantic layer that builds hierarchical symbol tables plus three-address code (TAC), and a backend that emits runnable MIPS32 assembly. Given a '.c' file, the pipeline produces TAC dumps, a readable “new TAC”, symbol tables, and a '.s' file that can be executed inside a MIPS simulator.
+
+Directory :
+    - 'src/lexer.l' – Flex specification for the tokenizer.
+    - 'src/parser.y' – Bison grammar + semantic actions for direct TAC emission.
+    - 'src/code.h' – Shared declarations for symbol/type structures and quad helpers.
+    - 'src/main.cpp' – CLI entry point that wires together parsing, TAC serialization, symbol-table printing, and MIPS generation.
+    - 'src/quad.cpp', 'src/symbolTable.cpp', 'src/mips.cpp' – Semantic routines, TAC utilities, and backend logic.
+    - 'Makefile' – Builds the compiler into './bin/code_gen'.
+    - 'run.sh' – Helper script that builds, runs every testcase, and cleans up.
+    - 'Testcases/', 'Testcases/Advance/' – Sample programs grouped by difficulty.
+    - 'output/' – Default destination for generated TAC/symbol tables/assembly (organized into per-input subfolders).
+
+Requirements:
+    - 'flex' and 'bison'
+    - 'g++' with C++20 support
+    - Standard POSIX build tools ('make', 'bash')
+
+Building:
+    -run the command 'make' in the terminal to build         
+    -Intermediate files will be stored in the directory './bin/'. Run 'make clean' to remove generated sources, objects, and the compiler binary.
+
+CLI Usage:
+    -To run the testcase enter the following command
+        './bin/code_gen --help'
+        './bin/code_gen --input=./Testcases/sample.c'
+        './bin/code_gen --input=./Testcases/sample.c --output=./results'
+    - '--input' (required): path to a '.c' file.
+    - '--output' (optional): base directory for all artifacts; defaults to './output'.
+
+Running the Generated MIPS Assembly instruction:
+    - Target ISA: MIPS32. The emitted '.s' already contains helper routines ('printf', 'scanf', 'print_char', 'print_string', 'scan_char'), so no extra runtime needs to be linked.
+    - Recommended simulators:
+        SPIM simulator: example 'spim -file ./output/foo/foo.s' to assemble and execute directly.

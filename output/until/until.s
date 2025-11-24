@@ -1,5 +1,5 @@
 .data
-main_UNTIL_0_temp1:  .asciiz "%d "
+main_UNTIL_0_temp2:  .asciiz "\n"
 main_temp1:  .asciiz "\n"
 
 .text
@@ -33,7 +33,7 @@ jr $ra
 main:
 addi $sp, $sp, -4
 sw $ra, 0($sp)
-addi $sp, $sp, -44
+addi $sp, $sp, -52
 move $fp, $sp
 li $t0, 0
 sw $t0, 4($sp)
@@ -50,28 +50,31 @@ beq $t0, $t1, L0
 j L1
 
 L1:
-la $a0, main_UNTIL_0_temp1
-lw $a1, 0($sp)
+lw $a0, 0($sp)
 move $sp, $fp
 # Function call: printf
 jal printf
+la $a0, main_UNTIL_0_temp2
+move $sp, $fp
+# Function call: print_string
+jal print_string
 lw $t0, 0($sp)
-sw $t0, 24($sp)
+sw $t0, 32($sp)
 lw $t0, 0($sp)
 li $t1, 1
-add $t2, $t0, $t1
+sub $t2, $t0, $t1
 sw $t2, 0($sp)
 j L2
 
 L0:
 la $a0, main_temp1
 move $sp, $fp
-# Function call: printf
-jal printf
+# Function call: print_string
+jal print_string
 li $t0, 0
-sw $t0, 40($sp)
-lw $v0, 40($sp)
-addi $sp, $sp, 44
+sw $t0, 48($sp)
+lw $v0, 48($sp)
+addi $sp, $sp, 52
 lw $ra, 0($sp)
 addi $sp, $sp, 4
 move $fp, $sp

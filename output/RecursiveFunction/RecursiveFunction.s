@@ -1,5 +1,6 @@
 .data
-main_temp2:  .asciiz "Factorial of 5: %d\n"
+main_temp2:  .asciiz "Factorial of 5: "
+main_temp5:  .asciiz "\n"
 
 .text
 .globl main
@@ -79,7 +80,7 @@ jr $ra
 main:
 addi $sp, $sp, -4
 sw $ra, 0($sp)
-addi $sp, $sp, -28
+addi $sp, $sp, -44
 move $fp, $sp
 li $t0, 5
 sw $t0, 4($sp)
@@ -91,14 +92,21 @@ sw $v0, 8($sp)
 lw $t0, 8($sp)
 sw $t0, 0($sp)
 la $a0, main_temp2
-lw $a1, 0($sp)
+move $sp, $fp
+# Function call: print_string
+jal print_string
+lw $a0, 0($sp)
 move $sp, $fp
 # Function call: printf
 jal printf
+la $a0, main_temp5
+move $sp, $fp
+# Function call: print_string
+jal print_string
 li $t0, 0
-sw $t0, 24($sp)
-lw $v0, 24($sp)
-addi $sp, $sp, 28
+sw $t0, 40($sp)
+lw $v0, 40($sp)
+addi $sp, $sp, 44
 lw $ra, 0($sp)
 addi $sp, $sp, 4
 move $fp, $sp

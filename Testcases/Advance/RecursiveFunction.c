@@ -5,6 +5,8 @@ int factorial(int n) {
 
 int main() {
     int a=factorial(5);
-    printf("Factorial of 5: %d\n", a);
+    print_string("Factorial of 5: ");
+    printf(a);
+    print_string("\n");
     return 0;
 }
